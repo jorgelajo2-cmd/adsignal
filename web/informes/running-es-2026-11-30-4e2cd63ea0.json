@@ -1,0 +1,831 @@
+{
+  "solicitud": {
+    "industria": "Running",
+    "pais": "ES",
+    "marcas": [],
+    "id": "4e2cd63ea09044a29c0894dc3a560856",
+    "fecha": "2026-11-30"
+  },
+  "ejemplo": false,
+  "metricas": {
+    "antiguedad": [
+      {
+        "nombre": "Esta semana",
+        "n": 90,
+        "pct": 56
+      },
+      {
+        "nombre": "8-30 días",
+        "n": 71,
+        "pct": 44
+      },
+      {
+        "nombre": "1-3 meses",
+        "n": 0,
+        "pct": 0
+      },
+      {
+        "nombre": "Más de 3 meses",
+        "n": 0,
+        "pct": 0
+      }
+    ],
+    "max_serie": 47,
+    "fecha_ref": "2026-11-30",
+    "total_anuncios": 161,
+    "n_marcas": 6,
+    "nuevos": 90,
+    "mediana_dias": 2,
+    "plataformas": [
+      {
+        "nombre": "Instagram",
+        "pct": 100
+      },
+      {
+        "nombre": "Facebook",
+        "pct": 80
+      },
+      {
+        "nombre": "Threads",
+        "pct": 80
+      },
+      {
+        "nombre": "Audience Network",
+        "pct": 66
+      },
+      {
+        "nombre": "WhatsApp",
+        "pct": 28
+      },
+      {
+        "nombre": "Messenger",
+        "pct": 1
+      }
+    ],
+    "marcas": [
+      {
+        "page_id": "365604620536",
+        "nombre": "Zalando",
+        "activos": 81,
+        "cuota": 50,
+        "nuevos": 10,
+        "mediana_dias": 11,
+        "max_dias": 29,
+        "mas_longevo": {
+          "dias": 29,
+          "texto": "@letsgetflashy caught up with artist @dylanlongcho to break down his customization designs for our The Corner bags #zalando #streetwear #thecorner",
+          "url": "https://www.facebook.com/ads/library/?id=1090778320246904",
+          "id": "1090778320246904"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 59
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 59
+          },
+          {
+            "nombre": "Threads",
+            "pct": 59
+          },
+          {
+            "nombre": "Messenger",
+            "pct": 1
+          }
+        ],
+        "creatividades": 27,
+        "alcance_ue": 78468501,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "@letsgetflashy caught up with artist @dylanlongcho to break down his customization designs for our The Corner bags #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 29
+          },
+          {
+            "texto": "High waisted shorts are out, all black is in and a tight tank top is non negotiable. Sam Salter’s gym fit rules are not up for debate. @sammsalter #ThePerfectGuest #ThePerfectX #Zalando",
+            "titulo": "",
+            "dias": 29
+          },
+          {
+            "texto": "Not your average warm up. @sammsalter and @camillecharriere are getting ready differently. #ThePerfectX #Zalando",
+            "titulo": "",
+            "dias": 29
+          },
+          {
+            "texto": "Class is in session! @chani__ra is back with her third lesson: the history of the tracksuit. Better take some notes because you're watching 'Check This!' #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 28
+          },
+          {
+            "texto": "We sat down with @troyesivan on the set of his new music video for PARTY! to chat about the perfect thirst trap and bush doofs #ThePerfectX #Zalando",
+            "titulo": "",
+            "dias": 28
+          },
+          {
+            "texto": "It's time for @teahacic to confess! What's her strongest fashion hot take and what advice can she share with the Corner community? #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 28
+          },
+          {
+            "texto": "Too oversized, or just borrowed from your dad? @raven__smith and @camillecharriere settle it. #ThePerfectX #Zalando",
+            "titulo": "",
+            "dias": 21
+          },
+          {
+            "texto": "In case you missed it: here’s what went down at the @lorealpro x @zalando Hair Transformation Pop-up in Berlin with @lucidleslie \n\nShop the look – search these codes on Zalando:\n\nDesigual Top: DE121D1F3-E11\nKoi Footwear Boots: KOF11N07G-T11\n\n#BeautyByZalando #LOréalProfessionnel #HairTransformation",
+            "titulo": "",
+            "dias": 21
+          },
+          {
+            "texto": "Спортно облекло и още: поглези се и спести в Black Friday Week!",
+            "titulo": "Sunnei STRETCHY COMBINED 2-IN-1 - Топ - jade green · Sunnei MULTITASKING UNISEX - Чанта за пазаруване - black · Sunnei CLASSIC - Обикновена тениска - yellow meadowlark · Stronger SIGNATURE SHORTS - Клин - black · Stronger ETNA LEGGINGS - Клин - black",
+            "dias": 19
+          },
+          {
+            "texto": "Celebrating the launch of the new ASICS utility pack in style #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 17
+          },
+          {
+            "texto": "¿Qué os parece uno de mis entrenos para el maratón? 👀\nMe habéis pillado en plena faena. \n\nCuando @Zalando me propuso el reto de correr el Maratón de Valencia, no lo dudé ni un segundo: a estos retos no se les dice que noo 💪\n\nAhora toca sumar kilómetros!!!\n\n#maratonvalencia #Zalando #chemamartinez #running #publi",
+            "titulo": "",
+            "dias": 14
+          },
+          {
+            "texto": "Madrugones, viento, tráfico...Que nada te frene: encuentra el equipamiento perfecto.",
+            "titulo": "La carrera empieza aquí",
+            "dias": 14
+          },
+          {
+            "texto": "How do you find your people? If you share the same taste, you’re already halfway there. Welcome to 'City Crews' - our new series where we show what makes a crew really special, while sharing some of their favorite stories. Watch the full episode via link in our bio #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 14
+          },
+          {
+            "texto": "How many ways can you wear a leather wrap skirt? @janneaunan has five, and not one of them is predictable. #X5Ways #Zalando",
+            "titulo": "",
+            "dias": 13
+          },
+          {
+            "texto": "Is a trench the cheat code to looking expensive? @camillecharriere picks up the line and gives it to you straight. #ThePerfectX #Zalando",
+            "titulo": "",
+            "dias": 12
+          },
+          {
+            "texto": "Date un capricho: prendas deportivas, belleza y mucho más por menos durante la Semana Black Friday.",
+            "titulo": "Semana Black Friday · Swedemount CERVINIA JACKET W - Chaqueta de esquí - seaweed green dk olive green · Swedemount GLITTERTIND ZIP-OFF - Pantalones montañeros largos - dk navy blue · Swedemount ST. ANTON JACKET SR - Chaqueta de esquí - burned orange black · Swedemount Zapatillas de trail running - black white",
+            "dias": 11
+          },
+          {
+            "texto": "Treat yourself and save on sportswear, designer styles, and more this Black Friday Week.",
+            "titulo": "Swedemount LAMMÖ - Parka - black · Swedemount Sports shorts - black charcoal · Swedemount FOREST HOOD - Hoodie - black chantarelle · Swedemount THERMAL INSULATION PANTS - Trousers - black charcoal · Swedemount LOFOTEN - Outdoor trousers - dk navy denim blue",
+            "dias": 11
+          },
+          {
+            "texto": "November, ordered and styled. @johannawolday picks from Bella Freud’s board. #Zalando #MonthlyOrders",
+            "titulo": "",
+            "dias": 7
+          },
+          {
+            "texto": "A new coat every winter, confidence in any trench and a compliment that keeps him guessing. Raven Smith has his own rules. #ThePerfectGuest #ThePerfectX #Zalando",
+            "titulo": "",
+            "dias": 7
+          },
+          {
+            "texto": "publi. Oficialmente, empieza la cuenta atrás para @maratonvalencia 🤭🥹🧑🏼‍🩰!!!! Os he grabado el entreno más tranquilito de la semana y os dejo refes de mi look de @zalando :\nShorts: LLS41E0P7-C11\nCamiseta: LLS41D014-M11\nZapatos: N1241A1EA-D11",
+            "titulo": "",
+            "dias": 6
+          },
+          {
+            "texto": "publi. 2 semanas para mi primera maratón en valencia waltrassss 😬🐇\n\nhoy el entrenamiento ha sido algo especial, he practicado la labor de una liebre en una carrera (creo que prefiero las series jajajaj)\n\neso sí por lo menos vamos bien peluuuches🧸 gracias al tremendo look de @zalando jejejj\n\nnos vemos en valencia waltrassss <3\n\n#waltrapateam #maraton #maratonvalencia #correr #running",
+            "titulo": "",
+            "dias": 6
+          },
+          {
+            "texto": "Preparar una maratón no es tan bonito como parece, pero cruzar la meta es de lo más emocionante. \nAllá vamos Valencia! 🤍💘🏃🏽‍♀️ \n\nTotal look @zalando\npantalones: UN241E0YW-Q11\ncamiseta manga larga: UN241D0WR-C11\nZapatillas: NE241A0IO-E11\nCortaviento: NE241F03A-B11",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "Cada vez más cerca de correr la maratón de Valencia de la mano de @zalando !! Aquí os dejo uno de mis últimos entrenamientos <3\n\nOs dejo las refes:\nzapatillas: AD541A2JJ-F11\ncamiseta larga: ADQ41D04S-A11\nshorts: AD541E2TG-I12",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "When the nails understood the assignment. The styling is in the details. @seisaikobo \n\n#BeautyByZalando #AutumnNails",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "It was time for our Corner Gang in Munich to confess and they surely brought some Bavarian hot takes 🔥 #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "Built on shared taste and tight bonds.\nWelcome to Episode 1 of City Crews: our new series unpacking the stories, friendships, and shared taste that turn a group into a real crew #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "Another week, another confession. This time it's @olouwa.g and @loukamrn_ turn to share their hottest take on all things streetwear #zalando #streetwear #thecorner",
+            "titulo": "",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          12,
+          1,
+          1,
+          47,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          3,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "page_id": "1027803607085484",
+        "nombre": "Gabriellao Renee Mariet",
+        "activos": 27,
+        "cuota": 17,
+        "nuevos": 27,
+        "mediana_dias": 1,
+        "max_dias": 1,
+        "mas_longevo": {
+          "dias": 1,
+          "texto": "Un joven llega a un mundo habitado por una tribu de gigantas, que lo reciben como el salvador anunciado por una antigua profecía. Con sus conocimientos modernos, les enseña a hacer fuego, forjar armas, almacenar alimentos y construir fortificaciones. A medida que la tribu prospera, el joven la lidera en la lucha contra un clan invasor. Sin embargo, tras la victoria, nuevos desafíos pondrán a prueba sus vínculos y su futuro.",
+          "url": "https://www.facebook.com/ads/library/?id=1669945111294309",
+          "id": "1669945111294309"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 100
+          },
+          {
+            "nombre": "WhatsApp",
+            "pct": 100
+          },
+          {
+            "nombre": "Threads",
+            "pct": 100
+          }
+        ],
+        "creatividades": 1,
+        "alcance_ue": 2066,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Un joven llega a un mundo habitado por una tribu de gigantas, que lo reciben como el salvador anunciado por una antigua profecía. Con sus conocimientos modernos, les enseña a hacer fuego, forjar armas, almacenar alimentos y construir fortificaciones. A medida que la tribu prospera, el joven la lidera en la lucha contra un clan invasor. Sin embargo, tras la victoria, nuevos desafíos pondrán a prueba sus vínculos y su futuro.",
+            "titulo": "Spoiler del Ep 22: ¡La boda era una trampa! Mira las consecuencias. · Entra al club de élite de los dramas en Stardust TV. · Esos \"cinco minutitos\" que se convirtieron en cinco horas de maratón.",
+            "dias": 1
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          25,
+          2
+        ]
+      },
+      {
+        "page_id": "1507823242406525",
+        "nombre": "Wexo Pax Sara",
+        "activos": 22,
+        "cuota": 14,
+        "nuevos": 22,
+        "mediana_dias": 1,
+        "max_dias": 1,
+        "mas_longevo": {
+          "dias": 1,
+          "texto": "This Series Is Unbelievably Good – You Won’t Be Able to Pause!🎬",
+          "url": "https://www.facebook.com/ads/library/?id=29603982795899818",
+          "id": "29603982795899818"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 100
+          },
+          {
+            "nombre": "Threads",
+            "pct": 100
+          },
+          {
+            "nombre": "WhatsApp",
+            "pct": 68
+          }
+        ],
+        "creatividades": 10,
+        "alcance_ue": 287,
+        "edades": "24 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "¡Cada episodio te enganchará! ¡Mírala ahora!🎬",
+            "titulo": "¡Obra maestra alucinante! · 10/10 ¡Volvería a devorarla!",
+            "dias": 1
+          },
+          {
+            "texto": "This Series Is Unbelievably Good – You Won’t Be Able to Pause!🎬",
+            "titulo": "Mind-Blowing Masterpiece！",
+            "dias": 1
+          },
+          {
+            "texto": "This Series is Too Good – Prepare to Binge!🎬",
+            "titulo": "Not Watching? You're Being Robbed!",
+            "dias": 1
+          },
+          {
+            "texto": "¡No podrás dejar de ver esta adictiva serie!🎬",
+            "titulo": "Maratón nocturna, cero arrepentimientos",
+            "dias": 1
+          },
+          {
+            "texto": "¡Esta serie es tan atrapante que cada episodio te dejará con ganas de más!🎬",
+            "titulo": "10/10 ¡Volvería a devorarla!",
+            "dias": 1
+          },
+          {
+            "texto": "Can’t Get Enough of This Show – Each Episode Is a Thrill!🎬",
+            "titulo": "This Show Stole My Soul！",
+            "dias": 1
+          },
+          {
+            "texto": "You Won’t Be Able to Stop Watching This Addictive Series!🎬",
+            "titulo": "This Show is My Emotional Support Animal",
+            "dias": 1
+          },
+          {
+            "texto": "¡No me canso de esta serie! ¡Cada capítulo es una emoción!🎬",
+            "titulo": "¡Absolutamente digna de maratón! · ¿No la ves? ¡Te están robando!",
+            "dias": 0
+          },
+          {
+            "texto": "Every Episode Will Have You Hooked – Watch Now!🎬",
+            "titulo": "This Show Stole My Soul！",
+            "dias": 0
+          },
+          {
+            "texto": "¡Esta serie es demasiado buena! ¡Prepárate para el maratón!🎬",
+            "titulo": "¡Esta serie me robó el alma!",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          10
+        ]
+      },
+      {
+        "page_id": "189476765929897",
+        "nombre": "Matmut Marathon de Biarritz -  Pays Basque",
+        "activos": 14,
+        "cuota": 9,
+        "nuevos": 14,
+        "mediana_dias": 2,
+        "max_dias": 2,
+        "mas_longevo": {
+          "dias": 2,
+          "texto": "🌊 Euskal Herria, ozeanoaren aldetik\n\n2027ko apirilaren 24an eta 25ean, etorri korrika egitera Miarritzen, Iparraldean, itsasbazterra, hondartzak, labarrak eta herri tipikoekin.\n\n☀️ Korrika eta ihes egiteko asteburu bat, etxetik hurbil-hurbil. Hator! 🏃",
+          "url": "https://www.facebook.com/ads/library/?id=1157880980398001",
+          "id": "1157880980398001"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Threads",
+            "pct": 100
+          }
+        ],
+        "creatividades": 2,
+        "alcance_ue": 74255,
+        "edades": "27 - 58",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "☀️ Un fin de semana vasco, versión océano.\n\nLos días 24 y 25 de abril de 2027, descubre Biarritz corriendo: el paseo marítimo, las playas míticas y el encanto de un destino balneario único\n\n🌊 Correr por la mañana 🏃, y después, una terraza frente al mar ☀️",
+            "titulo": "🏃 Miarritzeko maratoia: hautsi zure marka! · 🌊 Biarritz, el fin de semana de running que te mereces",
+            "dias": 2
+          },
+          {
+            "texto": "🌊 Euskal Herria, ozeanoaren aldetik\n\n2027ko apirilaren 24an eta 25ean, etorri korrika egitera Miarritzen, Iparraldean, itsasbazterra, hondartzak, labarrak eta herri tipikoekin.\n\n☀️ Korrika eta ihes egiteko asteburu bat, etxetik hurbil-hurbil. Hator! 🏃",
+            "titulo": "🌊 Egin korrika Euskal Herrian, ozeanoari begira, 2027ko apirilaren 24an eta 25ean",
+            "dias": 2
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          6,
+          0
+        ]
+      },
+      {
+        "page_id": "1319894357883824",
+        "nombre": "Reliable News Network Jones",
+        "activos": 10,
+        "cuota": 6,
+        "nuevos": 10,
+        "mediana_dias": 1,
+        "max_dias": 1,
+        "mas_longevo": {
+          "dias": 1,
+          "texto": "¡Esta serie es tan atrapante que cada episodio te dejará con ganas de más!🎬",
+          "url": "https://www.facebook.com/ads/library/?id=2221357325171855",
+          "id": "2221357325171855"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 100
+          },
+          {
+            "nombre": "Threads",
+            "pct": 100
+          },
+          {
+            "nombre": "WhatsApp",
+            "pct": 30
+          }
+        ],
+        "creatividades": 5,
+        "alcance_ue": 119,
+        "edades": "24 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "¡Esta serie es demasiado buena! ¡Prepárate para el maratón!🎬",
+            "titulo": "10/10 ¡Volvería a devorarla! · ¡Esta serie me robó el alma!",
+            "dias": 1
+          },
+          {
+            "texto": "¡Esta serie es tan atrapante que cada episodio te dejará con ganas de más!🎬",
+            "titulo": "¿No la ves? ¡Te están robando!",
+            "dias": 1
+          },
+          {
+            "texto": "This Series Is Too Good to Stop Watching – Every Episode is Amazing！🎬",
+            "titulo": "Absolutely Binge-Worthy!",
+            "dias": 1
+          },
+          {
+            "texto": "¡No podrás dejar de ver esta adictiva serie!🎬",
+            "titulo": "¡Absolutamente digna de maratón!",
+            "dias": 1
+          },
+          {
+            "texto": "¡Cada episodio te enganchará! ¡Mírala ahora!🎬",
+            "titulo": "¡Obra maestra alucinante!",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          3
+        ]
+      },
+      {
+        "page_id": "1162426600283864",
+        "nombre": "cobbr.app",
+        "activos": 7,
+        "cuota": 4,
+        "nuevos": 7,
+        "mediana_dias": 0,
+        "max_dias": 0,
+        "mas_longevo": {
+          "dias": 0,
+          "texto": "Si corres la Maratón de Valencia el 6 de diciembre, el km 35 va a llegar 😮‍💨 ¿Con o sin la voz de los tuyos? Con Cobbr te dejan audios en los km que quieran: suenan en tus auriculares en el km justo, por encima de tu música.",
+          "url": "https://www.facebook.com/ads/library/?id=1174576115040570",
+          "id": "1174576115040570"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Threads",
+            "pct": 100
+          }
+        ],
+        "creatividades": 7,
+        "alcance_ue": 361,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Si corres la Maratón de Valencia el 6 de diciembre, el km 35 va a llegar 😮‍💨 ¿Con o sin la voz de los tuyos? Con Cobbr te dejan audios en los km que quieran: suenan en tus auriculares en el km justo, por encima de tu música.",
+            "titulo": "El km 35, ¿con o sin ellos?",
+            "dias": 0
+          },
+          {
+            "texto": "¿Corres la Maratón de Valencia el 6 de diciembre y los tuyos no pueden venir? 🎧 Con Cobbr te dejan audios de ánimo en los km que quieran. El día de la carrera, cada audio suena en tus auriculares justo en ese km. La paella, después de la meta 😋",
+            "titulo": "¿Corres Valencia el 6? Llévate sus voces",
+            "dias": 0
+          },
+          {
+            "texto": "POV: le has mandado tu link de Cobbr a toda la familia antes de la Maratón de Valencia del 6 de diciembre. Álvaro, ya sabemos que piensas que estamos fatal 😂 Audios en cada km, y te siguen en directo sin descargarse nada.",
+            "titulo": "Cada km tiene una voz. Hasta la de Álvaro",
+            "dias": 0
+          },
+          {
+            "texto": "Lo que oyes en el km 35 de la Maratón de Valencia [CC] 🎧 Y de repente, la voz de tu hermana. El 6 de diciembre, con Cobbr, los tuyos te dejan audios que suenan en tus auriculares justo en el km que eligen.",
+            "titulo": "[silencio]… y la voz de Nuria",
+            "dias": 0
+          },
+          {
+            "texto": "El 6 de diciembre corres la Maratón de Valencia. Los tuyos están lejos… pero sus ánimos no 🎧 Con Cobbr te dejan audios que suenan en el km justo. Y durante la carrera, también pueden mandarte audios en directo.",
+            "titulo": "Los tuyos están lejos. Sus ánimos, no",
+            "dias": 0
+          },
+          {
+            "texto": "La Maratón de Valencia, hora a hora: salida a las 8:15, alfombra azul a las 11:33. A las 10:58 la voz de tu colega, a las 11:27 la de tu abuela 🎧 El 6 de diciembre, con Cobbr, los tuyos te dejan audios en los km que quieran.",
+            "titulo": "10:58, km 35: una voz que conoces",
+            "dias": 0
+          },
+          {
+            "texto": "Maratón de Valencia el 6 de diciembre: dorsal ✅ zapatillas ✅ pasta ✅… ¿y los audios de tu gente? 📝 Mándales tu link de Cobbr: te dejan audios en los km que quieran, antes de la carrera e incluso en directo.",
+            "titulo": "Te falta lo más importante 👀",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      }
+    ],
+    "avisos": [
+      "Marcas detectadas automáticamente buscando «zapatillas de running», «carrera popular», «maratón» en los anuncios: puede colarse alguna que no sea del sector."
+    ]
+  },
+  "analisis": {
+    "fuente": "reglas",
+    "titular": "Zalando publica el 50 % de los anuncios de las marcas analizadas.",
+    "subtitulo": "161 anuncios activos de 6 marcas en España. 90 empezaron en los últimos 7 días.",
+    "tendencias": [
+      {
+        "titulo": "Novedad es el argumento más usado",
+        "detalle": "Aparece en 4 % de las creatividades distintas."
+      },
+      {
+        "titulo": "Instagram manda",
+        "detalle": "El 100 % de los anuncios se publica en Instagram."
+      },
+      {
+        "titulo": "Gabriellao Renee Mariet acelera",
+        "detalle": "Es la marca con más anuncios nuevos: 27 en 7 días."
+      }
+    ],
+    "marcas": {
+      "365604620536": {
+        "angulos": [
+          "Resultados",
+          "Local"
+        ],
+        "ofertas": [
+          "black friday"
+        ],
+        "tono": "",
+        "conclusion": "81 anuncios activos (50 % del total), 10 nuevos esta semana. Apuesta sobre todo por resultados y local. Su anuncio más longevo lleva 29 días activo."
+      },
+      "1027803607085484": {
+        "angulos": [
+          "Novedad"
+        ],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "27 anuncios activos (17 % del total), 27 nuevos esta semana. Apuesta sobre todo por novedad. Su anuncio más longevo lleva 1 días activo."
+      },
+      "1507823242406525": {
+        "angulos": [],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "22 anuncios activos (14 % del total), 22 nuevos esta semana. Su anuncio más longevo lleva 1 días activo."
+      },
+      "189476765929897": {
+        "angulos": [
+          "Novedad"
+        ],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "14 anuncios activos (9 % del total), 14 nuevos esta semana. Apuesta sobre todo por novedad. Su anuncio más longevo lleva 2 días activo."
+      },
+      "1319894357883824": {
+        "angulos": [],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "10 anuncios activos (6 % del total), 10 nuevos esta semana. Su anuncio más longevo lleva 1 días activo."
+      },
+      "1162426600283864": {
+        "angulos": [],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "7 anuncios activos (4 % del total), 7 nuevos esta semana."
+      }
+    }
+  }
+}

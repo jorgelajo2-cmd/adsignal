@@ -1,0 +1,937 @@
+{
+  "solicitud": {
+    "industria": "Perfumes",
+    "pais": "ES",
+    "marcas": [],
+    "id": "caaac291649a4ac3a70481f25b936c68",
+    "fecha": "2026-11-30"
+  },
+  "ejemplo": false,
+  "metricas": {
+    "antiguedad": [
+      {
+        "nombre": "Esta semana",
+        "n": 175,
+        "pct": 23
+      },
+      {
+        "nombre": "8-30 días",
+        "n": 443,
+        "pct": 59
+      },
+      {
+        "nombre": "1-3 meses",
+        "n": 51,
+        "pct": 7
+      },
+      {
+        "nombre": "Más de 3 meses",
+        "n": 79,
+        "pct": 11
+      }
+    ],
+    "max_serie": 78,
+    "fecha_ref": "2026-11-30",
+    "total_anuncios": 748,
+    "n_marcas": 3,
+    "nuevos": 175,
+    "mediana_dias": 15,
+    "plataformas": [
+      {
+        "nombre": "Instagram",
+        "pct": 100
+      },
+      {
+        "nombre": "Facebook",
+        "pct": 99
+      },
+      {
+        "nombre": "Threads",
+        "pct": 59
+      },
+      {
+        "nombre": "Audience Network",
+        "pct": 22
+      },
+      {
+        "nombre": "Messenger",
+        "pct": 22
+      }
+    ],
+    "marcas": [
+      {
+        "page_id": "394853787003",
+        "nombre": "Primor",
+        "activos": 465,
+        "cuota": 62,
+        "nuevos": 68,
+        "mediana_dias": 15,
+        "max_dias": 466,
+        "mas_longevo": {
+          "dias": 466,
+          "texto": "Protege tu piel del sol ☀ \nElige tus esenciales en esta época para evitar manchas y luce una piel radiante 🧡\n\n📦 Envío gratis por pedidos > 25€",
+          "url": "https://www.facebook.com/ads/library/?id=772271518853209",
+          "id": "772271518853209"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 99
+          },
+          {
+            "nombre": "Threads",
+            "pct": 55
+          },
+          {
+            "nombre": "Messenger",
+            "pct": 11
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 9
+          }
+        ],
+        "creatividades": 99,
+        "alcance_ue": 38196596,
+        "edades": "18 - 65",
+        "genero": "Women",
+        "textos": [
+          {
+            "texto": "Protege tu piel del sol ☀ \nElige tus esenciales en esta época para evitar manchas y luce una piel radiante 🧡\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "Crema color anti-manchas spf 50+ · Sun spray bruma protege - refresca 200 ml · Sunnique sport spray protector solar 250 ml · Soothing aloe after sun gel 237 ml · Luminous 630 fluido solar antimanchas fps50 40 ml",
+            "dias": 466
+          },
+          {
+            "texto": "¿Quieres lucir pelazo? \nDescubre los mejores productos de las marcas capilares más top y cuida tu cabello sin salir de casa. \n \n¡Protege, nutre, repara y dale brillo a tu melena! ❤️",
+            "titulo": "Blond absolu cicaflash acondicionador para cabello rubio dañado ácido hialurónico 250 ml · Elixir ultime champú 250 ml kerastase · Curl manifesto crema de peinado rizos 150 ml · Frizz dismiss acondicionador 300 ml · Curl expression leave in mousse en crema 10 en 1 250 ml",
+            "dias": 308
+          },
+          {
+            "texto": "💥 ¡Bienvenidos al #OUTLET de Primor!💥 \nHazte con las últimas unidades de muchos productos en liquidación 😍\n\n¿A qué esperas para conseguir las mejores ofertas de Primor? 👀\n\n¡Corre, qué vuelan! 💨 ⏰",
+            "titulo": "Hasta agotar stock | OUTLET 💥",
+            "dias": 285
+          },
+          {
+            "texto": "🔥 ¡¡Corre y arrasa!!🔥 𝗛𝗮𝘀𝘁𝗮 𝟴𝟲% 𝗗𝗘𝗦𝗖𝗨𝗘𝗡𝗧𝗢 en muchas marcas, productos y categorías de nuestra web 💥\n\n¡Entra y descubre los mejores descuentos! ❤️\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "💥 DESCUENTOS en toda la web 💥 -86% dto",
+            "dias": 285
+          },
+          {
+            "texto": "Descubre el #OUTLET de Primor!💥 \nEncuentra las últimas unidades de muchos productos en liquidación o productos a precios de IN-FAR-TO con el descuento máximo 🖤\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "Hasta agotar stock | OUTLET ⚡",
+            "dias": 285
+          },
+          {
+            "texto": "¡Sabemos que tu bebé es lo primero! 👶 con 𝗵𝗮𝘀𝘁𝗮 -𝟱𝟳% 𝗗𝗘 𝗗𝗘𝗦𝗖𝗨𝗘𝗡𝗧𝗢 en una amplia gama de productos ✨\n\nTodo lo que necesitas para tu peque lo tenemos en Primor 🧸 ¡Mímalo como se merece! ❤️\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "¡Descubre su universo! 👶",
+            "dias": 285
+          },
+          {
+            "texto": "¡Sabemos que tu bebé es lo primero! 👶 Descubre una amplia selección de productos hasta con -57% DE DESCUENTO ✨\nTodo lo que necesitas para tu peque lo tenemos en Primor 🧸 ¡Mímalo como se merece! ❤️\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "Crema solar infantil spf50 pa++++ 50 ml · Sun sensitive spray protector solar para niños spf50 150 ml · Leche corporal calendula 200 ml. 200 ml · Acondicionador gotas de brillo 400 ml · Champú gotas de brillo 500 ml johnson - johnson",
+            "dias": 285
+          },
+          {
+            "texto": "OOHHH....😈 ¿Aún no has descubierto el lado más picante y divertido de Primor? 🍑🍌👩‍❤️‍💋‍👨\n¡Con tentadores descuentos en una amplia gama de productos, para que disfrutes a solas o en compañía 💗\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "¿Con cuál te animas? 😜 Encuentra tu favorito",
+            "dias": 285
+          },
+          {
+            "texto": "¿Por qué esperar? Date prisa y no te quedes sin stock 🔥\n⚡ Envío gratis por compras > 25€ y a tienda por compras > 15€",
+            "titulo": "Armani - Stronger with you emporio armani - eau de toilette para hombre 30 ml🔥 · Adolfo Dominguez - Agua fresca eau de toilette 60 ml🔥 · Tom Ford - Signature costa azzurra 50 ml tom ford🔥 · Calvin Klein - Ck in2u for him eau de toilette 100 ml🔥 · Carolina Herrera - 212 vip men eau de toilette 100 ml🔥",
+            "dias": 285
+          },
+          {
+            "texto": "⏰ Productos rebajados cada día hasta -80% DE DESCUENTO ¡Sólo durante 24H! \nDescubre los favoritos del día que hemos seleccionado como OFERTAS FLASH 🔥\n\n¿De verdad lo vas a dejar pasar? Descubre si están tus imprescindibles ❤️\n\n⚡ Envío gratis por compras > 25€",
+            "titulo": "¡Date prisa y elige tus favoritos! 🔥 ¡Sólo hoy!",
+            "dias": 284
+          },
+          {
+            "texto": "⏰ Productos rebajados cada día 𝗵𝗮𝘀𝘁𝗮 -𝟴𝟬% 𝗗𝗘 𝗗𝗘𝗦𝗖𝗨𝗘𝗡𝗧𝗢 ¡Sólo durante 24H! \nDescubre los favoritos del día que hemos seleccionado como OFERTAS FLASH 🔥\n\n¿De verdad lo vas a dejar pasar? Descubre si están tus imprescindibles ❤️\n\n⚡ Envío gratis por compras > 25€",
+            "titulo": "¡Date prisa y elige tus favoritos! 🔥 ¡Sólo hoy!",
+            "dias": 283
+          },
+          {
+            "texto": "¿Aún tienes tus productos en carrito? 😮🛒 Aprovecha este para hacer tu compra y no te quedes sin stock de tus favoritos 🖤🔥\n\n⚡ Envío gratis por compras > 25€ y a tienda por compras > 15€",
+            "titulo": "Shiseido - Technosatin gel lipstick barra de labios 3.3 gr · Maybelline New York - Super stay vinyl ink barra de labios líquida · Guerlain - Kiss kiss shine bloom barra de labios · Estée Lauder - Lápiz de labios double wear con aceite 24h resistente a la transferencia · Elizabeth Arden - Lip color labiales elizabeth arden",
+            "dias": 276
+          },
+          {
+            "texto": "Disfruta de tus marcas favoritas en perfumes a precios muy especiales 🤩\n¿A qué esperas para conseguir las mejores ofertas de Primor? ❤️\n\n¡Corre, qué vuelan!💨 ⏰",
+            "titulo": "Hasta 86% de descuento en Outlet ✨",
+            "dias": 276
+          },
+          {
+            "texto": "¡Estos productos están arrasando con los DESCUENTAZOS en las últimas 24 horas! 📣👀\nDescubre todas las ofertas que tenemos este en nuestra web y no te quedes sin stock de esos productos que llevas haciéndole ojitos desde hace tiempo... 😍\n\n⚡ Envío gratis por compras > 25€ y a tienda por compras > 15€",
+            "titulo": "Shiseido - Technosatin gel lipstick barra de labios 3.3 gr · Maybelline New York - Super stay vinyl ink barra de labios líquida · Guerlain - Kiss kiss shine bloom barra de labios · Estée Lauder - Lápiz de labios double wear con aceite 24h resistente a la transferencia · Elizabeth Arden - Lip color labiales elizabeth arden",
+            "dias": 276
+          },
+          {
+            "texto": "¡Sabemos que tu bebé es lo primero! 👶 Descubre una amplia selección de productos hasta con -𝟱𝟳% 𝗗𝗘 𝗗𝗘𝗦𝗖𝗨𝗘𝗡𝗧𝗢 ✨\n\nTodo lo que necesitas para tu peque lo tenemos en Primor 🧸 ¡Mímalo como se merece! ❤️\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "Sun sensitive spray protector solar para niños spf50 150 ml · Bruma protector solar infantil spf 50 200 ml · Leche corporal calendula 200 ml. 200 ml · Acondicionador gotas de brillo 400 ml · Champú gotas de brillo 500 ml johnson - johnson",
+            "dias": 229
+          },
+          {
+            "texto": "Conoce los productos de belleza que mejor valoran los consumidores. ¡Que no se te escapen! 📷 Cómpralos en Primor 📷 Envíos gratis desde 25€ ✨",
+            "titulo": "Super stay vinyl ink barra de labios líquida · Color riche lipliner couture lápiz delineador de labios · Butter gloss nyx professional make up · Duck plump gloss voluminizador nyx professional make up · Color riche intense volume mate barra de labios",
+            "dias": 221
+          },
+          {
+            "texto": "¡No te lo pierdas! ✨",
+            "titulo": "Rouge pur couture the slim vibing nudes barra de labios · L'absolue rouge drama ink labial líquido · Barra de labios rouge pur couture the slim · Lancôme l'absolu rouge intimatte barra de labios mate sedosa · Barra de labios l'absolu rouge cream",
+            "dias": 221
+          },
+          {
+            "texto": "Confía la salud de tu piel a los mejores productos recomendados por expertos 👩🏻‍🔬👨🏻‍🔬\n \n📦 Envíos Gratis a partir de 25€.",
+            "titulo": "Liftactiv flexilift base de maquillaje · Dermablend base de maquillaje correctora 30 ml · Effaclar agua micelar 400 ml la roche-posay",
+            "dias": 200
+          },
+          {
+            "texto": "¡Sabemos que tu bebé es lo primero! 👶 Descubre las mejores ofertas en solares ☀️\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "¡Protege a los más peques de la casa! ⛱️",
+            "dias": 189
+          },
+          {
+            "texto": "¿Aún no has descubierto el lado más atrevido y picante de Primor? 🍑🍌👩‍❤️‍💋‍👨\n¡Con tentadores descuentos en una amplia gama de productos, para que disfrutes a solas o en compañía 💗\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "¿Con cuál te animas? 😜 Encuentra tu favorito",
+            "dias": 90
+          },
+          {
+            "texto": "🥳 ¡¡SORPRESA!!🥳 𝗛𝗮𝘀𝘁𝗮 𝟴𝟲% 𝗗𝗘𝗦𝗖𝗨𝗘𝗡𝗧𝗢 en muchas marcas, productos y categorías de nuestra web 💥\n\n¡Entra y descubre los mejores descuentos! ❤️\n\n📦 Envío gratis por pedidos > 25€",
+            "titulo": "💥 DESCUENTOS en toda la web 💥 -86% dto",
+            "dias": 90
+          },
+          {
+            "texto": "✨💇‍♀️ ¿Aún perdida con tu rutina capilar? Guarda esta guía definitiva y descubre de una vez por todas los productos que sacarán el máximo partido a tu melena 🧴👇",
+            "titulo": "",
+            "dias": 84
+          },
+          {
+            "texto": "Da igual cuál sea el plan del día: necesitamos una base que lo aguante absolutamente todo, y si encima cuida la piel con un extra de vitaminas, el combo es de 10 💧✨\n\nPor eso hemos seleccionado las bases todoterreno que no pueden faltar en nuestro neceser, directo desde los fichajes clave hasta algún que otro tesoro low cost que te va a encantar 😍",
+            "titulo": "",
+            "dias": 82
+          },
+          {
+            "texto": "Estamos 100% seguros que estos productos vuelan de las estanterías de Primor porque son los favoritos indiscutibles de todo el mundo. Si los ves, agárralos rápido porque literal que desaparecen🛒💨\n\n¿Qué otro fichaje infalible meterías sí o sí en esta categoría? ¡Te leemos en comentarios! 👇✨",
+            "titulo": "",
+            "dias": 82
+          },
+          {
+            "texto": "Renovar tus favoritos o darte un capricho sin que tu bolsillo sufra es posible. En este vídeo te enseñamos una selección de productos top que cuestan menos de 20 euros y que, te lo aseguramos, valen cada céntimo 💸💖",
+            "titulo": "",
+            "dias": 82
+          },
+          {
+            "texto": "Estas joyitas de maquillaje por 1,99 € son la prueba definitiva de que en Primor nos encantan los buenos fichajes. Etiqueta a esa amiga que necesita ver esto ya mismo 👯‍♀️✨",
+            "titulo": "",
+            "dias": 82
+          },
+          {
+            "texto": "📣 Vols treballar amb Nosaltres? 📣\nEnvia'ns el teu CV A cv@primor.eu amb el assumpte \"Andorra\" i tant aviat com sigui possible ens posarem en contacte amb tu ❤️\nEstem desitjant conèixer-te!!\n\n📣 ¿Quieres trabajar con nosotros? 📣 Envíanos tu CV a cvprimor@primor.eu con el asunto \"ANDORRA\" y nos pondremos en contacto contigo lo más rápido posible ❤️\n¡Estamos deseando conocerte!",
+            "titulo": "",
+            "dias": 63
+          },
+          {
+            "texto": "📣 ¿Quieres trabajar con nosotros? 📣 Envíanos tu CV a cvprimor@primor.eu con el asunto \"𝗟𝗔𝗡𝗭𝗔𝗥𝗢𝗧𝗘\" y nos pondremos en contacto contigo lo más rápido posible ❤️\n¡Estamos deseando conocerte!",
+            "titulo": "",
+            "dias": 54
+          },
+          {
+            "texto": "No te pierdas el nuevo Ralph's Club New York Parfum de Ralph Lauren. Intensa, sofisticada y con una marcada presencia que la hace ideal para la noche y ocasiones especiales.",
+            "titulo": "Ralph's Club New York Parfum de Ralph Lauren",
+            "dias": 53
+          },
+          {
+            "texto": "No es cuestión de suerte, es cuestión de voluntad. Descubre I WILL, la nueva fragancia recargable de Giorgio Armani.",
+            "titulo": "I WILL Giorgio Armani",
+            "dias": 46
+          },
+          {
+            "texto": "¿Pestañas definidas o volumen XL? 🖤 Tú decides. Descubre Lash Princess de essence.",
+            "titulo": "¿Cuál es tu favorita?",
+            "dias": 29
+          },
+          {
+            "texto": "Volumen, longitud o curvatura. 👑 Una Lash Princess para cada mirada. ¿Cuál eliges?",
+            "titulo": "¿Cuál es tu favorita?",
+            "dias": 29
+          },
+          {
+            "texto": "Más volumen, longitud y definición. 💜 Dale a tus pestañas todo el protagonismo.",
+            "titulo": "Pestañas a otro nivel",
+            "dias": 29
+          },
+          {
+            "texto": "💜 Descubre las nuevas fragancias Born in Roma Purple Melancholia. Con acorde de ciruela para Donna y acorde de coco para Uomo.",
+            "titulo": "Born in Roma Purple Melancholia",
+            "dias": 25
+          },
+          {
+            "texto": "Decubre el nuevo La vie est belle Very Cherry, el primer perfume con cereza amaderada de la maison. Ser tu misma nunca ha sido tan irresistible",
+            "titulo": "La vie est belle Very Cherry",
+            "dias": 25
+          },
+          {
+            "texto": "Descubra el nuevo Prada Paradoxe Sweet Chemistry, reinterpreta la dulzura y construye un reflejo de la paradójica feminidad moderna.",
+            "titulo": "Prada Paradoxe Sweet Chemistry",
+            "dias": 25
+          },
+          {
+            "texto": "POV: hueles a maracuyá y vainilla y todo el mundo te lo pregunta. Power of You de Emporio Armani. Corre a por él.",
+            "titulo": "Power of You de Emporio Armani",
+            "dias": 25
+          },
+          {
+            "texto": "Mugler Alien Eau de Parfum: una fragancia femenina luminosa y magnética. Una joya recargable que deja una huella inolvidable.",
+            "titulo": "Mugler Alien Eau de Parfum",
+            "dias": 25
+          },
+          {
+            "texto": "🔥 ¡El Black Sale de Avène ya está aquí!🔥\nDisfruta de -3€ de descuento en tus cuidados expertos favoritos y dale a tu piel todo lo que necesita 🤩",
+            "titulo": "Cuida tu piel con Avène 🤩",
+            "dias": 25
+          },
+          {
+            "texto": "💙 Hidratación para rostro, cuerpo e higiene con CeraVe ✨ Consigue un -40% en la 2ª unidad y completa tu rutina en Primor",
+            "titulo": "2ª unidad al -40% 🔥",
+            "dias": 24
+          }
+        ],
+        "serie_30d": [
+          18,
+          0,
+          0,
+          0,
+          32,
+          8,
+          0,
+          0,
+          46,
+          16,
+          8,
+          24,
+          0,
+          0,
+          24,
+          78,
+          15,
+          22,
+          2,
+          23,
+          0,
+          24,
+          23,
+          0,
+          0,
+          21,
+          5,
+          0,
+          8,
+          11
+        ]
+      },
+      {
+        "page_id": "134434606628582",
+        "nombre": "SEPHORA",
+        "activos": 235,
+        "cuota": 31,
+        "nuevos": 97,
+        "mediana_dias": 20,
+        "max_dias": 117,
+        "mas_longevo": {
+          "dias": 117,
+          "texto": "Descubre la selección de los productos de Fenty Hair en Sephora.",
+          "url": "https://www.facebook.com/ads/library/?id=1227824159456668",
+          "id": "1227824159456668"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Threads",
+            "pct": 60
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 51
+          },
+          {
+            "nombre": "Messenger",
+            "pct": 48
+          }
+        ],
+        "creatividades": 43,
+        "alcance_ue": 25980049,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Descubre la selección de los productos de Fenty Hair en Sephora.",
+            "titulo": "Fenty Hair",
+            "dias": 117
+          },
+          {
+            "texto": "Conoce la gama capilar de Fenty Hair diseñada para cuidar, reparar y proteger tu cabello.",
+            "titulo": "Fenty Hair · Makeup By Mario",
+            "dias": 115
+          },
+          {
+            "texto": "Descubre la selección de los productos de Fenty Hair en Sephora",
+            "titulo": "Fenty Hair en Sephora",
+            "dias": 115
+          },
+          {
+            "texto": "Descubre tus productos favoritos en Sephora y hazte con ofertas únicas y regalos por compra.",
+            "titulo": "CLARINS - Clarinsmen - Champú Ideal - 200 ml · ESTÉE LAUDER - White Linen - Eau De Parfum 60 ml - Perfume para Mujer · ESTÉE LAUDER - Knowing - Eau De Parfum 75 ml - Perfume para Mujer · ESTÉE LAUDER - Pleasures Intense - Eau De Parfum Intense 100 ml - Perfume para Mujer · CLINIQUE - Desodorante Aromatics Elixir - Antitranspirante Roll On - 75 ml",
+            "dias": 95
+          },
+          {
+            "texto": "¡Disfruta de tus productos favoritos de belleza en la APP de Sephora!",
+            "titulo": "Clarins - Clarinsmen - Gel De Afeitar Espumoso - 150 ml · Lancôme Le Crayon Khôl - Lápiz De Ojos Tono Negro · MUGLER - Angel - Eau De Parfum Perfume De Mujer - Vaporizador Recargable 100 ml · Nuxe - Poudre Éclat Prodigieux® - Polvos Bronceadores · CLINIQUE - Dramatically Different™ Moisturizing - Gel Hidratante - 50ml",
+            "dias": 91
+          },
+          {
+            "texto": "Makeup by Mario: la técnica profesional del maquillaje al alcance de todos los niveles.",
+            "titulo": "Makeup by Mario en Sephora",
+            "dias": 67
+          },
+          {
+            "texto": "Encuentra tu rutina coreana ideal en Sephora ✨",
+            "titulo": "Glow Recipe - Watermelon Glow Pink Juice - Hidratante - 25 ml · Beauty of Joseon - Revive Eye Serum: Ginseng + Retinal - Revitaliza El Contorno De Los Ojos · Beauty of Joseon - Dynasty Cream - Crema Nutritiva Con Beneficios Antiedad · Yepoda - The Porefect Pad - Almohadillas Exfoliantes Tonificantes Aha, Bha, Pha · Erborian - Cc Crème - Tratamiento Corrector Con Color Efecto Saludable & Luminosidad - Clair (15ml)",
+            "dias": 32
+          },
+          {
+            "texto": "Consigue la cobertura perfecta en Sephora ✨",
+            "titulo": "Nars - Light Reflecting Foundation - Base De Maquillaje Fluida · Rare Beauty - True To Myself - Base De Maquillaje Hidratante & Natural · Charlotte Tilbury - Airbrush Flawless Foundation – Base Ligera De Cobertura Total · Fenty Beauty - Pro Filt'r Fluid Flex - Base De Maquillaje Mate Natural De Larga Duración · Estée Lauder - Double Wear Stay-in-place Makeup - Base De Maquillaje 36h De Duración",
+            "dias": 32
+          },
+          {
+            "texto": "Consigue tus productos favoritos al mejor precio. Sólo en Sephora.",
+            "titulo": "Fenty Beauty - Killawatt Freestyle Highlighter - Iluminador Facial · Benefit Cosmetics - Badgal Bang! - Volumizing Mascara · Benefit Cosmetics - Benetint – Tinte Líquido Para Mejillas Y Labios - 6 ml · Kérastase - Genesis Serum Aminexil - Sérum · Kiehl's Since 1851 - Creamy Eye Treatment With Avocado - Crema Contorno De Ojos Hidratante",
+            "dias": 32
+          },
+          {
+            "texto": "Encuentra el regalo perfecto para tus seres queridos con Givenchy.",
+            "titulo": "Navidad con Givenchy",
+            "dias": 27
+          },
+          {
+            "texto": "Explora la línea de maquillaje de Givenchy y consigue un look perfecto y luminoso.",
+            "titulo": "Los imprescindibles de Givenchy",
+            "dias": 27
+          },
+          {
+            "texto": "Encuentra la tuya. Sólo en Sephora.",
+            "titulo": "MAISON MARGIELA - Replica Jazz Club - Eau De Toilette - 100ml · Yves Saint Laurent - Black Opium - Perfume De Mujer - Eau de Parfum Vaporizador 90 ml · Carolina Herrera - Good Girl - Eau De Parfum - Notas De Jazmín, Almendra Y Haba Tonka - Rozprašovač 30 ml · Yves Saint Laurent - Y - Eau De Parfum De Hombre - Eau de Parfum Vaporizador 100 ml · Armani - Emporio Armani Stronger With You Intensely - Eau De Parfum - Vaporizador 100 ml",
+            "dias": 26
+          },
+          {
+            "texto": "Encuentra la mejor selección para ti. Sólo en Sephora.",
+            "titulo": "Drunk Elephant - Protini™ Polypeptide Cream - Crema Hidratante Con Péptidos · Erborian - Cc Eye A La Centella Asiática - Tratamiento Iluminador Para El Contorno De Ojos - Clair (10 ml) · Kiehl's Since 1851 - Creamy Eye Treatment With Avocado - Crema Contorno De Ojos Hidratante · Sol de Janeiro - Bum Bum Jet Set - Estuche Tratamiento Cuerpo · Dr. Dennis Gross - Faceware Pro - Mascarilla Facial Led",
+            "dias": 26
+          },
+          {
+            "texto": "Crea looks infinitos. Sólo en Sephora.",
+            "titulo": "Fenty Beauty - Killawatt Freestyle Highlighter - Iluminador Facial · Benefit Cosmetics - Badgal Bang! - Volumizing Mascara · Huda Beauty - Easy Bake Loose Baking & Setting Powder - Polvos Sueltos · Benefit Cosmetics - Benetint – Tinte Líquido Para Mejillas Y Labios - 6 ml",
+            "dias": 26
+          },
+          {
+            "texto": "Tus favoritos, ahora en formato mini. Llévalos siempre contigo✈️",
+            "titulo": "Rare Beauty - Soft Pinch - Colorete Líquido · Charlotte Tilbury - Magic Vanish Fair - Polvos Matificantes Mini · Sol de Janeiro - Brazilian Crush Cheirosa 68 - Bruma Corporal Aromática · Charlotte Tilbury - Pillow Talk Duo Set - Set De Labios · REFY - Lip Gloss - Brillo Labial Ultrabrillante No Pegajoso Con Ácido Hialurónico",
+            "dias": 25
+          },
+          {
+            "texto": "Alivia la piel sensible y la tirantez con ceramidas patentadas. Cómprala en Sephora.",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "La Cosmética Coreana Líder para Piel Sensible Disponible en Sephora",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "Compra Aestura en Sephora: alta eficacia y nutrición intensiva para tu piel sensible.",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "Fórmulas clínicas coreanas para pieles reactivas. Descubre Aestura hoy en Sephora.",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "Repara y Calma tu Barrera Cutánea con la Gama Oficial de Aestura",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "Descubre Aestura Atobarrier: Hidratación Profunda con Ceramidas.",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "Aestura llega a Sephora: dermocosmética nº 1 en Corea para reparar tu barrera cutánea.",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "Compra Aestura en Sephora: El Cuidado Clínico que tu Piel Necesita.",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "La gama Atobarrier 365 hidrata en profundidad y calma rojeces. Disponible en Sephora.",
+            "titulo": "Aestura",
+            "dias": 20
+          },
+          {
+            "texto": "Cinnamon Glaze, un look de tonos miel y canela para lucir en esta temporada festiva.​ Acompañe las novedades con los esenciales Dior. #diormakeup",
+            "titulo": "COLECCIÓN DE MAQUILLAJE NAVIDAD 2026​",
+            "dias": 20
+          },
+          {
+            "texto": "Brumas Sol de Janeiro | Navidad",
+            "titulo": "El regalo viral de esta Navidad huele a verano. Descubre las brumas Cheirosa de Sol de Janeiro en Sephora.es.",
+            "dias": 10
+          },
+          {
+            "texto": "Sol de Janeiro - Jet Sets",
+            "titulo": "Acierto seguro bajo el árbol: regala los sets de viaje más deseados de Sol de Janeiro en Sephora.es",
+            "dias": 7
+          },
+          {
+            "texto": "¡Es ahora o nunca! 🖤 Aprovecha Black Friday en Sephora y disfruta de un -30% por compras >90€. Descubre tus próximas obsesiones beauty. ✨",
+            "titulo": "¡Black Friday en Sephora! 🖤",
+            "dias": 5
+          },
+          {
+            "texto": "¡Disfruta del Black Friday en Sephora!🖤",
+            "titulo": "ESTÉE LAUDER - Knowing - Eau De Parfum 75 ml - Perfume para Mujer · Clarins - Clarinsmen - Gel De Afeitar Espumoso - 150 ml · MUGLER - Angel - Eau De Parfum Perfume De Mujer - Vaporizador Recargable 100 ml · Nuxe - Poudre Éclat Prodigieux® - Polvos Bronceadores · Sisley - Lyslait - Leche Desmaquillante - 250 ml",
+            "dias": 4
+          },
+          {
+            "texto": "Ir de compras puede resultar abrumador para muchas personas, pero iniciativas como Quiet Hours de @sephora_spain hacen que la experiencia sea mucho más agradable e inclusiva.💗Durante la primera hora de apertura de los martes y sábados, Sephora reduce la música y atenúa las luces para ofrecer un entorno más tranquilo, cómodo y adaptado a las necesidades de todos <3",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "-25% en más marcas + -5% extra en APP🖤",
+            "titulo": "Código: BF",
+            "dias": 4
+          },
+          {
+            "texto": "¡Brilla como Aitana!\n \n-25%* en sephora.es y en la APP de SEPHORA. \n Consulta condiciones en sephora.es\n \nCódigo: BF",
+            "titulo": "Yves Saint Laurent",
+            "dias": 3
+          },
+          {
+            "texto": "25%* + -5%* EXTRA EN APP 📱",
+            "titulo": "CÓDIGO: CYBER",
+            "dias": 1
+          },
+          {
+            "texto": "-25% + 5% en APP sin valor mínimo de compra 💄",
+            "titulo": "Código: CYBER📱🛒",
+            "dias": 1
+          },
+          {
+            "texto": "Sin mínimo de compra",
+            "titulo": "Código: CYBER📱🛒",
+            "dias": 1
+          },
+          {
+            "texto": "-25% + 5% APP sin mínimo de compra💄",
+            "titulo": "Código: CYBER",
+            "dias": 1
+          },
+          {
+            "texto": "-25% + -5% APP sin mínimo de compra",
+            "titulo": "Código: CYBER",
+            "dias": 1
+          },
+          {
+            "texto": "¡Es ahora o nunca! :black_heart:Aprovecha el Cyber Monday en la App de Sephora y disfruta de un -30%* usando el código: CYBER. Descubre tus próximas obsesiones beauty.",
+            "titulo": "¡Cyber Monday en Sephora!",
+            "dias": 1
+          },
+          {
+            "texto": "¡Brilla como Aitana!\n \n-25%* en sephora.es y en la APP de SEPHORA. \n Consulta condiciones en sephora.es\n \nCódigo: CYBER",
+            "titulo": "Yves Saint Laurent",
+            "dias": 1
+          },
+          {
+            "texto": "Acierto seguro bajo el árbol: hazte con los cofres de maquillaje y cuidado más deseados en Sephora.es.",
+            "titulo": "",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          6,
+          6,
+          2,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          39,
+          0,
+          4,
+          5,
+          2,
+          0,
+          16,
+          31
+        ]
+      },
+      {
+        "page_id": "202081839850988",
+        "nombre": "Druni",
+        "activos": 48,
+        "cuota": 6,
+        "nuevos": 10,
+        "mediana_dias": 25,
+        "max_dias": 122,
+        "mas_longevo": {
+          "dias": 122,
+          "texto": "🔥 ¡NOVEDADES! 🔥 Descubre los nuevos lanzamientos en #belleza y #cosmética disponibles en Druni. 😱 ¿A qué esperas?",
+          "url": "https://www.facebook.com/ads/library/?id=1601129888031761",
+          "id": "1601129888031761"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 90
+          },
+          {
+            "nombre": "Threads",
+            "pct": 90
+          }
+        ],
+        "creatividades": 38,
+        "alcance_ue": 10512554,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "🔥 ¡NOVEDADES! 🔥 Descubre los nuevos lanzamientos en #belleza y #cosmética disponibles en Druni. 😱 ¿A qué esperas?",
+            "titulo": "Crema de día facial natural de rose otto · The menstrual cup 1ud · Le vernis color y brillo · Joues contraste colorete · Lash sensational sky high black",
+            "dias": 122
+          },
+          {
+            "texto": "🎉 ¡VETE A LAPONIA GRATIS!\n\nEn DRUNI queremos premiar a TODXS nuestros seguidores por todo el apoyo que nos brindáis cada día, ¡y qué mejor manera de hacerlo que con una experiencia única e inolvidable! 💚\n\nSORTEAMOS:\n✈️ Un viaje a LAPONIA para 2 personas, donde podrás conocer a Papá Noel 🎅\n\n¿Qué tienes que hacer para participar?\n💘 Síguenos en Instagram @druni_perfumerias\n🤞🏼 Menciona a esa persona con la que te irías de viaje en comentarios, cuantas más veces mejor\n🏷️ Participación extra si compartes en stories\n\n¿Preparado para ganar? 🤯 ¡Es muy fácil!\n¡NO TE PIERDAS ESTA GRAN OPORTUNIDAD! Finaliza el 9 de enero de 2027 a las 23:59 para participar. El/La ganador/a del sorteo se anunciará en este post el 11 de enero de 2027🍀 MUCHA SUERTE 🍀 Consulta las BBLL en nuestro perfil",
+            "titulo": "",
+            "dias": 40
+          },
+          {
+            "texto": "✨Descubre las últimas Novedades en Druni y no te pierdas nuestros productos más TOP.✨🤩 Descuentos nuevos cada día. 📦 Envíos gratuitos a partir de 20€.",
+            "titulo": "Vinohydra · Intensive repair mask · Cica-calm serum · Infalible laque resistance 215 · Paradise big deal waterproof",
+            "dias": 26
+          },
+          {
+            "texto": "🔥 Descubre los productos de belleza más VIRALES de Internet en Druni. 🔥🤩 Descuentos nuevos cada día.",
+            "titulo": "Perfumes, Maquillaje y Cosmética Online",
+            "dias": 26
+          },
+          {
+            "texto": "✨Descubre los productos MÁS VIRALES al mejor precio.✨🤩 Descuentos nuevos cada día. 📦",
+            "titulo": "Cream 345 · Rice 7 + ceramide · Freck please waterproof fawn smudge · Glow bloom vanilla frost · Sun sculpt soft tan",
+            "dias": 26
+          },
+          {
+            "texto": "✨ Descubre las marcas de Cosmética Coreana más virales que van a revolucionar tu rutina de Skincare. 🙌🏻",
+            "titulo": "Hyalu-cica silky-fit sun stick · Vital hydra solution lip mask 20ml · Vital hydra solution · Aha-bha-pha 30 days miracle crema · Aha-bha-pha 30 days miracle sérum",
+            "dias": 26
+          },
+          {
+            "texto": "💕 Descuentos Exclusivos 🛒🏃‍♀️ Aprovecha ahora y consigue tus favoritos al mejor precio antes de que se agoten. ⏳",
+            "titulo": "€3.99 · €5.99 · €6.99 · €4.95 · €3.95",
+            "dias": 26
+          },
+          {
+            "texto": "¿Buscas la rutina perfecta de #skincare? ✨ Encuentra en Druni los cosméticos que tu piel necesita. 😍 ¡Hasta 50% DTO en cosmética! 🙌🏻",
+            "titulo": "Revitalift noche · Crema día antiarrugas doble acción · Cuidado de dia hidratante · Moisturiser face cream · Cuidado de dia nutritivo",
+            "dias": 25
+          },
+          {
+            "texto": "✨ Descubre las marcas de cosmética coreana más virales que van a revolucionar tu rutina de skincare. 🙌🏻",
+            "titulo": "Hyalu-cica silky-fit sun stick · Tone brightening cleansing gel foam · Tone brightening boosting toner · Porehizing light gel cream · Daily tinted fluid sunscreen spf 30 lp110",
+            "dias": 25
+          },
+          {
+            "texto": "✨ Descubre las mejores marcas de Parafarmacia a precios íncreibles. ⚡¡𝗛𝗮𝘀𝘁𝗮 𝟯𝟵% 𝗱𝗲 𝗱𝗲𝘀𝗰𝘂𝗲𝗻𝘁𝗼! ⚡🥰",
+            "titulo": "Limpiador control acné 473ml · Vinohydra · Agua micelar acniben · Mousse limpiador · Gel limpiador essential scrub",
+            "dias": 25
+          },
+          {
+            "texto": "✨ Descubre nuestros Mejores Precios. ✨\n🤩 Descuentos nuevos cada día.",
+            "titulo": "Tónico limpiador facial suave · Revitalift noche · Crema día antiarrugas doble acción · Crema de manos neutrogena · Protector solar facial spf 50+",
+            "dias": 25
+          },
+          {
+            "texto": "✨Hasta 53% de DESCUENTO en Maquillaje Profesional. 💄 ¡Aprovecha y hazte con tus marcas favoritas en Druni! 😍",
+            "titulo": "Brow powder granite · Brow powder soft brown · Brow powder blonde · Brow powder dark brown · Brow powder medium brown",
+            "dias": 25
+          },
+          {
+            "texto": "Encuentra tu perfume favorito al mejor precio.⚡¡𝗛𝗮𝘀𝘁𝗮 𝟲𝟲% 𝗱𝗲 𝗱𝗲𝘀𝗰𝘂𝗲𝗻𝘁𝗼!⚡",
+            "titulo": "L.12.12 silver rose · Scandal intense 80ml · Light blue eau de toilette · Narciso 90ml · Scandal intense 30ml",
+            "dias": 25
+          },
+          {
+            "texto": "Encuentra tu perfume favorito al mejor precio.⚡¡𝗛𝗮𝘀𝘁𝗮 𝟳𝟭% 𝗱𝗲 𝗱𝗲𝘀𝗰𝘂𝗲𝗻𝘁𝗼! ⚡",
+            "titulo": "Invictus victory absolu 50ml · Light blue pour homme 50ml · Amg silver · Scandal intense 150ml · Scandal intense",
+            "dias": 25
+          },
+          {
+            "texto": "✨Hasta 30% de DESCUENTO en Maquillaje Low-cost. ⏳ ¡Tus imprescindibles de Maquillaje al mejor precio! 😍",
+            "titulo": "Mega stay extreme hold brow gel · Xxr bronzer lovelorn deep · Highlighter wand with applicator · Sweet pastel liquid eyeshadow · Sea gems eye set",
+            "dias": 25
+          },
+          {
+            "texto": "✨ Encuentra tu perfume al mejor precio en #Druni ✨ Ahora también puedes hacer tu pedido para Canarias ✈ Envíos en 24/72h.",
+            "titulo": "Desincrustant visage · Noir 200ml · Noir 50ml · Original 200ml · Noir 100ml",
+            "dias": 25
+          },
+          {
+            "texto": "✨Descubre las marcas más TOP y al mejor precio en Druni 😍 Envíos en 24/72h. 📦",
+            "titulo": "Effacernes longue tenue · L'homme · Mon paris · Specifique masque rehydratant · Specifique potentialiste",
+            "dias": 25
+          },
+          {
+            "texto": "✨ ¡Lo NUEVO ya está en Druni! 😍 Descubre las últimas NOVEDADES en belleza y hazte con tus nuevos favoritos. 💄",
+            "titulo": "NOVEDADES en Druni",
+            "dias": 25
+          },
+          {
+            "texto": "✨ Tu mejor piel empieza con una buena rutina. Descubre en Druni tus nuevos aliados de skincare y dale a tu piel el cuidado que se merece. 💗\n🧴 ¿Cuál no puede faltar en tu rutina?",
+            "titulo": "Parafarmacia en Druni",
+            "dias": 25
+          },
+          {
+            "texto": "💥 ¡Tus favoritos al MEJOR PRECIO en Druni! 😍 Perfumes, Maquillaje, Cosmética y mucho más con precios que no querrás dejar escapar. 🛍️✨📦",
+            "titulo": "Encuentra la etiqueta de mejor precio 🏷️",
+            "dias": 25
+          },
+          {
+            "texto": "✨ Tu mejor piel empieza con una buena rutina. Descubre en Druni tus nuevos aliados de skincare y dale a tu piel el cuidado que se merece. 💗🧴 ¿Cuál no puede faltar en tu rutina?",
+            "titulo": "Parafarmacia en Druni",
+            "dias": 25
+          },
+          {
+            "texto": "✨ ¡Lo NUEVO ya está en Druni! 😍 Descubre las últimas NOVEDADES en belleza y hazte con tus nuevos favoritos. 💄🔥",
+            "titulo": "NOVEDADES en Druni",
+            "dias": 25
+          },
+          {
+            "texto": "💥 ¡Tus favoritos al MEJOR PRECIO en Druni! 😍 Perfumes, maquillaje, cosmética y mucho más con precios que no querrás dejar escapar. 🛍️✨",
+            "titulo": "Encuentra la etiqueta de mejor precio 🏷️",
+            "dias": 25
+          },
+          {
+            "texto": "Tu piel evoluciona con el tiempo. Tu rutina antiedad también. ✨\nDescubre el protocolo Eucerin +Elasticity con Sérum 3D y Crema de Día FPS 30, que actúa sobre la pérdida de elasticidad y las manchas de la edad.\n¡Hazte con ella!",
+            "titulo": "EUCERIN - Elasticity",
+            "dias": 19
+          },
+          {
+            "texto": "¿Notas manchas oscuras o un tono desigual? Descubre la gama Mela B3 de La Roche-Posay y el nuevo Mela B3 Doble Dose, su fórmula combina Melasyl™, Proxylane y niacinamida para actuar sobre la hiperpigmentación y mejorar la firmeza de la piel 🧴✨",
+            "titulo": "Descubre la gama en Druni",
+            "dias": 19
+          },
+          {
+            "texto": "hay nuevo fichaje en la roche-posay 💙👀\n\nllega una novedad a la gama mela b3, nuestra aliada contra las manchas. y te lo contamos todo sobre ella!!!! ✨🧴\n\n#druni #druniperfumerias #larocheposay #melaB3 #skincare",
+            "titulo": "",
+            "dias": 19
+          },
+          {
+            "texto": "¿Manchas? 👋\n\nDescubre la rutina Anti-Pigment de Eucerin con Thiamidol® patentado, diseñada para ayudar a reducir las manchas y prevenir su reaparición.\n\n✅ Hasta un 98% de eficacia en la reducción de manchas*\n\n🔬 Tecnología patentada Thiamidol®\n✨ Rutina completa para una piel más uniforme y luminosa",
+            "titulo": "Eucerin Anti-Pigment | La solución nº1 contra las manchas",
+            "dias": 19
+          },
+          {
+            "texto": "FOMO navideño: ¡no te quedes sin tus favoritos! 🎄✨ Llévate 2 productos Maybelline con un 50 % de descuento en Druni. ¡Aprovecha la promoción mientras esté disponible!*",
+            "titulo": "2 productos Maybelline con un 50 % de descuento",
+            "dias": 13
+          },
+          {
+            "texto": "🔥 Aprovecha el Black Sale de Avène en los cuidados expertos.",
+            "titulo": "BLACK SALE - Cleanance + Antiedad",
+            "dias": 13
+          },
+          {
+            "texto": "¡NOVEDADES! ⚡💖 Descubre en Druni los últimos lanzamientos en belleza. ¿A qué esperas? 😍",
+            "titulo": "€6.95 · €21.50 · €15.21 · €45 · €35.90",
+            "dias": 12
+          },
+          {
+            "texto": "amore el black friday también es para adelantar los regalos de navidad!!! 🎁🖤\n\nhemos fichado algunos estuches de cabello, perfumes y cosmética que merecen muchísimo la pena, vienen con varios productos y salen mejor de precio que comprándolos por separado 👀🛍️\n\ny recuerda, si te registras en el acceso anticipado podrás fichar tus favoritos antes que nadie y evitar quedarte sin ellos, te dejamos el link por aquii: druni.es/black-friday\n\n#druni #druniperfumerias #blackfriday #blackfridaydruni #blackfridaydeals",
+            "titulo": "",
+            "dias": 12
+          },
+          {
+            "texto": "Nars, maquillaje que potencia y embellece las facciones del rostro, consiguiendo un acabado natural y profesional.",
+            "titulo": "NARS",
+            "dias": 8
+          },
+          {
+            "texto": "¡La Navidad se acerca! 🎄✨ Estuches, cofres y packs por menos de 30€.💄😍 ¡El REGALO ideal lo encontrarás en Druni! 🎁",
+            "titulo": "Beauty wash bag set · Sea gems eye set · Double time brush + lash set · Set 4 tweezer pastel · Cherry on top a brighter hue base set",
+            "dias": 7
+          },
+          {
+            "texto": "Estuches, cofres y packs REGALO de las mejores marcas. 😍✨ ¡Elige el REGALO perfecto para estas Navidades! 🎄🎁",
+            "titulo": "Cofre ever bronze compact · Cofre y men · Cofre diorshow overvolume · Kit protección solar & hidratación · Contour kit light powder",
+            "dias": 7
+          },
+          {
+            "texto": "hoy toca renovar tu neceser de cosmética!!! 🧴✨\n\nnuevo día, nuevo descuento... hoy desbloqueamos un 10% y un 20% de descuento en cosmética, desde tus tratamientos favoritos hasta ese skincare que llevas tiempo fichando 🖤\n\nes el momento de mimar tu piel, descubrir nuevos productos y aprovechar para hacerte con tus imprescindibles a mejor precio✨\n\n💫 Algunos productos pueden no incluir descuento en Black Friday\n\n#druni #druniperfumerias #blackweekdruni #cosmetica #blackfriday",
+            "titulo": "",
+            "dias": 6
+          },
+          {
+            "texto": "si estabas esperando una señal para renovar tu rutina eco… aquí está, amore 🌿🖤\n\nsolo por BLACK FRIDAY DRUNI, toda la sección ECOLÓGICA tiene un 15% de DESCUENTO en la APP y la WEB de DRUNI\n\nproductos naturales, fórmulas respetuosas, cuidado sostenible y marcas que aman tu piel tanto como tú\nentra en druni.es o la App y llévate tus esenciales ecológicos al mejor precio 🔥✨\n\n#druni #druniperfumerias #blackweekdruni #ecologico #blackfriday",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "🚨 ¡ROMPE en caso de OFERTÓN! 🚨⚡ Las OFERTAS FLASH han llegado a Druni con precios que duran muy poco.⏰ ¡SOLO HOY! Corre a por tus favoritos antes de que vuelen. 💄🔥",
+            "titulo": "OFERTAS FLASH",
+            "dias": 1
+          },
+          {
+            "texto": "quién dijo que tus favoritos beauty solo se pueden disfrutar en tamaño grande?? ✨\n\ndescubre tus productos favoritos de Clinique, Estée Lauder y Dr. Jart+ ahora en formato mini: perfectos para probarlos, llevarlos siempre contigo o darte ese caprichito sin ocupar demasiado espacio en el neceser\n\n#druni #druniperfumerias #clinique #esteelauder #drjart+",
+            "titulo": "",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          7,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          1,
+          2,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "avisos": [
+      "Marcas: anunciantes conocidos del sector con anuncios activos. No es una lista completa: puedes pedir las marcas que quieras comparar."
+    ]
+  },
+  "analisis": {
+    "fuente": "reglas",
+    "titular": "Primor publica el 62 % de los anuncios de las marcas analizadas.",
+    "subtitulo": "748 anuncios activos de 3 marcas en España. 175 empezaron en los últimos 7 días.",
+    "tendencias": [
+      {
+        "titulo": "Precio es el argumento más usado",
+        "detalle": "Aparece en 47 % de las creatividades distintas."
+      },
+      {
+        "titulo": "Instagram manda",
+        "detalle": "El 100 % de los anuncios se publica en Instagram."
+      },
+      {
+        "titulo": "SEPHORA acelera",
+        "detalle": "Es la marca con más anuncios nuevos: 97 en 7 días."
+      }
+    ],
+    "marcas": {
+      "394853787003": {
+        "angulos": [
+          "Precio",
+          "Novedad",
+          "Urgencia"
+        ],
+        "ofertas": [
+          "25 €",
+          "envío gratis por",
+          "15 €"
+        ],
+        "tono": "",
+        "conclusion": "465 anuncios activos (62 % del total), 68 nuevos esta semana. Apuesta sobre todo por precio y novedad. Su anuncio más longevo lleva 466 días activo."
+      },
+      "134434606628582": {
+        "angulos": [
+          "Precio",
+          "Conveniencia",
+          "Novedad"
+        ],
+        "ofertas": [
+          "-25%",
+          "-5%",
+          "-30%"
+        ],
+        "tono": "",
+        "conclusion": "235 anuncios activos (31 % del total), 97 nuevos esta semana. Apuesta sobre todo por precio y conveniencia. Su anuncio más longevo lleva 117 días activo."
+      },
+      "202081839850988": {
+        "angulos": [
+          "Precio",
+          "Novedad",
+          "Urgencia"
+        ],
+        "ofertas": [
+          "black friday",
+          "vete a laponia gratis",
+          "20 €"
+        ],
+        "tono": "",
+        "conclusion": "48 anuncios activos (6 % del total), 10 nuevos esta semana. Apuesta sobre todo por precio y novedad. Su anuncio más longevo lleva 122 días activo."
+      }
+    }
+  }
+}
