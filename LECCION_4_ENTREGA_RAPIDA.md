@@ -30,21 +30,31 @@ El programador se queda como respaldo: si el aviso falla, la solicitud se atiend
 
 ## Paso 2: el módulo en Make (10 min)
 
-1. Abre el escenario del formulario y añade, **después** de *Google Sheets → Add a Row*, el módulo **HTTP → Make a request**. Si pregunta por la autenticación, elige sin autenticación: la clave va en una cabecera.
-2. Rellénalo así:
+1. Abre el escenario del formulario y añade, **después** de *Google Sheets → Add a Row*, el módulo **HTTP → Make a request**.
+2. En **Authentication type** elige **API key** y pulsa **Create a connection**. Así la clave se guarda cifrada y no se ve en el módulo:
+
+| Campo de la conexión | Valor |
+|---|---|
+| Connection name | `GitHub adsignal` |
+| API Key | `Bearer`, un espacio y tu clave |
+| API key placement | *In the header* |
+| API key parameter name | `Authorization` |
+| Allowed service origins | `https://api.github.com` |
+
+3. Rellena el resto del módulo:
 
 | Campo | Valor |
 |---|---|
 | URL | `https://api.github.com/repos/jorgelajo2-cmd/adsignal/actions/workflows/adsignal.yml/dispatches` |
 | Method | `POST` |
-| Header `Authorization` | `Bearer ` seguido de tu clave |
 | Header `Accept` | `application/vnd.github+json` |
 | Header `X-GitHub-Api-Version` | `2022-11-28` |
-| Body type | *Raw*, tipo *JSON (application/json)* |
-| Request content | `{"ref":"main"}` |
+| Body content type | `application/json` |
+| Body input method | *JSON string* |
+| Body content | `{"ref":"main"}` |
 
-3. Clic derecho en el módulo → **Add error handler** → **Ignore**. Así, si GitHub falla, Make no desactiva el escenario y la fila queda guardada.
-4. Comprueba que el escenario se ejecuta **Immediately** (al llegar los datos) y guarda.
+4. Clic derecho en el módulo → **Add error handler** → **Skip**. Así, si GitHub falla, Make no desactiva el escenario y la fila queda guardada. Ese fallo no avisa: si los informes se retrasan, mira el historial de Make.
+5. Comprueba que el escenario se ejecuta **Immediately** (al llegar los datos) y guarda.
 
 Cada solicitud gasta un crédito más de Make.
 
@@ -62,7 +72,7 @@ Si no aparece la ejecución, mira en el historial de Make la respuesta del módu
 | 401 | La clave está mal copiada o ha caducado |
 | 403 o 404 | A la clave le falta el permiso *Actions* o el repositorio |
 
-Cuando funcione, cambia en `web/index.html` la respuesta de «¿Cuánto tarda?» por «Normalmente menos de 5 minutos».
+Probado el 30/11/2026 desde el formulario: el flujo generó, publicó y envió el informe en poco más de un minuto.
 
 ## Qué puede hacer que tarde más
 
