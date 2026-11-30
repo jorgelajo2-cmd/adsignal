@@ -1,0 +1,433 @@
+{
+  "solicitud": {
+    "industria": "Vino",
+    "pais": "ES",
+    "marcas": [],
+    "id": "aa9d7fa9bbeb4910b16ec057928af497",
+    "fecha": "2026-11-30"
+  },
+  "ejemplo": false,
+  "metricas": {
+    "antiguedad": [
+      {
+        "nombre": "Esta semana",
+        "n": 8,
+        "pct": 89
+      },
+      {
+        "nombre": "8-30 días",
+        "n": 0,
+        "pct": 0
+      },
+      {
+        "nombre": "1-3 meses",
+        "n": 1,
+        "pct": 11
+      },
+      {
+        "nombre": "Más de 3 meses",
+        "n": 0,
+        "pct": 0
+      }
+    ],
+    "max_serie": 2,
+    "fecha_ref": "2026-11-30",
+    "total_anuncios": 9,
+    "n_marcas": 4,
+    "nuevos": 8,
+    "mediana_dias": 2,
+    "plataformas": [
+      {
+        "nombre": "Instagram",
+        "pct": 100
+      },
+      {
+        "nombre": "Facebook",
+        "pct": 78
+      },
+      {
+        "nombre": "Audience Network",
+        "pct": 44
+      },
+      {
+        "nombre": "Threads",
+        "pct": 22
+      }
+    ],
+    "marcas": [
+      {
+        "page_id": "34042575517",
+        "nombre": "Familia Torres",
+        "activos": 4,
+        "cuota": 44,
+        "nuevos": 4,
+        "mediana_dias": 4,
+        "max_dias": 5,
+        "mas_longevo": {
+          "dias": 5,
+          "texto": "Aquest Nadal, regala moments per recordar🎄✨\n \n🍷 Sorprèn amb una visita amb maridatge.\n🎉 Il·lusiona amb un esdeveniment singular.\n🍽️ Emociona amb la gastronomia del nostre restaurant.\n \nDescobreix totes les experiències que pots regalar al nostre celler i tria la manera més especial de sorprendre.🎁",
+          "url": "https://www.facebook.com/ads/library/?id=1449552797301303",
+          "id": "1449552797301303"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 75
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 50
+          }
+        ],
+        "creatividades": 4,
+        "alcance_ue": 497151,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Aquest Nadal, regala moments per recordar🎄✨\n \n🍷 Sorprèn amb una visita amb maridatge.\n🎉 Il·lusiona amb un esdeveniment singular.\n🍽️ Emociona amb la gastronomia del nostre restaurant.\n \nDescobreix totes les experiències que pots regalar al nostre celler i tria la manera més especial de sorprendre.🎁",
+            "titulo": "Aquest Nadal, regala moments per recordar🎄✨",
+            "dias": 5
+          },
+          {
+            "texto": "Esta Navidad, regala momentos para recordar 🎄✨\n\n🍷 Sorprende con una visita con maridaje. \n🎉 Ilusiona con un evento singular. \n🍽️ Emociona con la gastronomía de nuestro restaurante. \n\nDescubre todas las experiencias que puedes regalar en nuestra bodega y elige la manera más especial de sorprender. 🎁",
+            "titulo": "Esta Navidad, regala momentos para recordar 🎄✨",
+            "dias": 5
+          },
+          {
+            "texto": "El 1970, Miguel A. Torres va apostar per una cosa diferent: elaborar un cabernet sauvignon al Penedès. Així va néixer Mas La Plana, un vi que amb el temps ha esdevingut l'emblema de la família.",
+            "titulo": "50 anyades de Mas La Plana 🍷",
+            "dias": 2
+          },
+          {
+            "texto": "50 añadas de Mas La Plana 🍷\nEn 1970, Miguel A. Torres apostó por algo distinto: elaborar un cabernet sauvignon en el Penedès. Así nació Mas La Plana, un vino que con el tiempo se ha convertido en el emblema de la familia.\n\nGracias a todas las personas que habéis hecho posible este camino: en el viñedo, en la bodega y alrededor de la mesa 🤍\n¡Por muchas añadas más!\n\n@dopenedes #MasLaPlana #FamiliaTorres",
+            "titulo": "",
+            "dias": 2
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "page_id": "123800607675129",
+        "nombre": "Bodeboca",
+        "activos": 2,
+        "cuota": 22,
+        "nuevos": 2,
+        "mediana_dias": 2,
+        "max_dias": 4,
+        "mas_longevo": {
+          "dias": 4,
+          "texto": "Por fin.\n\nPor fin llegó la semana que todos estábamos esperando.\n\nEstamos en la Black Week y mañana es el Black Friday*, así que hemos consultado a algunos de nuestros compañeros para conocer qué van a incluir en sus cestas durante estos días.\n\nUna selección en la que se encuentran referencias de @champagne_bollinger, @suntorywhisky, @champagne_ayala, @bernabeleva, @bodegasluisperez, @weingut_markusmolitor, @nicolasmaillart, @giannibrunelli, @oremustokaj, @laphroaig, @montevertine_ y @pardas_vins\n\n¿Ya sabes cuáles vas a pedir? \n\n*Promoción Black Friday válida desde el viernes 17 de noviembre hasta el lunes 30 de noviembre de 2026.",
+          "url": "https://www.facebook.com/ads/library/?id=1692604749039018",
+          "id": "1692604749039018"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 50
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 50
+          },
+          {
+            "nombre": "Threads",
+            "pct": 50
+          }
+        ],
+        "creatividades": 2,
+        "alcance_ue": 75413,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Por fin.\n\nPor fin llegó la semana que todos estábamos esperando.\n\nEstamos en la Black Week y mañana es el Black Friday*, así que hemos consultado a algunos de nuestros compañeros para conocer qué van a incluir en sus cestas durante estos días.\n\nUna selección en la que se encuentran referencias de @champagne_bollinger, @suntorywhisky, @champagne_ayala, @bernabeleva, @bodegasluisperez, @weingut_markusmolitor, @nicolasmaillart, @giannibrunelli, @oremustokaj, @laphroaig, @montevertine_ y @pardas_vins\n\n¿Ya sabes cuáles vas a pedir? \n\n*Promoción Black Friday válida desde el viernes 17 de noviembre hasta el lunes 30 de noviembre de 2026.",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "El 15% dto. que estabas esperando acaba hoy. Últimas horas para conseguir tus vinos favoritos",
+            "titulo": "Últimas horas de Black Friday: -15% y Portes Gratis",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "page_id": "62628137342",
+        "nombre": "Vinoselección",
+        "activos": 2,
+        "cuota": 22,
+        "nuevos": 1,
+        "mediana_dias": 31,
+        "max_dias": 62,
+        "mas_longevo": {
+          "dias": 62,
+          "texto": "El placer del vino",
+          "url": "https://www.facebook.com/ads/library/?id=1621596462744918",
+          "id": "1621596462744918"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          }
+        ],
+        "creatividades": 1,
+        "alcance_ue": 92901,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "El placer del vino",
+            "titulo": "1 Botella De Edetària Finca La Pedrissa 2016 · 6 Botellas De Medrano Irazu Colección De Familia Reserva 2019 · 1 Botella De Alzinger Riesling Dürsteiner Federspiel 2023 · 1 Botella De Paco & Lola Iwine · 6 Botellas De Shaya 2024",
+            "dias": 62
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "page_id": "78219022708",
+        "nombre": "Vivino",
+        "activos": 1,
+        "cuota": 11,
+        "nuevos": 1,
+        "mediana_dias": 0,
+        "max_dias": 0,
+        "mas_longevo": {
+          "dias": 0,
+          "texto": "Grandes valoraciones. Precios increíbles. Entrega rápida 🚚 Descubre y compra las mejores ofertas de la semana en segundos con Vivino 🍷",
+          "url": "https://www.facebook.com/ads/library/?id=1873247850689279",
+          "id": "1873247850689279"
+        },
+        "plataformas": [
+          {
+            "nombre": "Facebook",
+            "pct": 100
+          },
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 100
+          },
+          {
+            "nombre": "Threads",
+            "pct": 100
+          }
+        ],
+        "creatividades": 1,
+        "alcance_ue": 65461,
+        "edades": "25 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Grandes valoraciones. Precios increíbles. Entrega rápida 🚚 Descubre y compra las mejores ofertas de la semana en segundos con Vivino 🍷",
+            "titulo": "Villa Degli Olmi Corte dei Rovi Prosecco · SalvaTerra Legacy Amarone della Valpolicella 2017 · Louis Armand Premier Cru Blanc de Blancs Brut Champagne · Tinazzi Vinum Italicum No 3 Opera 2021 · Damien Buffet Expression Champagne Premier Cru",
+            "dias": 0
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "avisos": [
+      "Marcas: anunciantes conocidos del sector con anuncios activos. No es una lista completa: puedes pedir las marcas que quieras comparar."
+    ]
+  },
+  "analisis": {
+    "fuente": "reglas",
+    "titular": "Familia Torres publica el 44 % de los anuncios de las marcas analizadas.",
+    "subtitulo": "9 anuncios activos de 4 marcas en España. 8 empezaron en los últimos 7 días.",
+    "tendencias": [
+      {
+        "titulo": "Novedad es el argumento más usado",
+        "detalle": "Aparece en 25 % de las creatividades distintas."
+      },
+      {
+        "titulo": "Instagram manda",
+        "detalle": "El 100 % de los anuncios se publica en Instagram."
+      },
+      {
+        "titulo": "Familia Torres acelera",
+        "detalle": "Es la marca con más anuncios nuevos: 4 en 7 días."
+      }
+    ],
+    "marcas": {
+      "34042575517": {
+        "angulos": [
+          "Novedad",
+          "Comunidad"
+        ],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "4 anuncios activos (44 % del total), 4 nuevos esta semana. Apuesta sobre todo por novedad y comunidad. Su anuncio más longevo lleva 5 días activo."
+      },
+      "123800607675129": {
+        "angulos": [
+          "Urgencia",
+          "Precio"
+        ],
+        "ofertas": [
+          "black friday",
+          "15%",
+          "-15%"
+        ],
+        "tono": "",
+        "conclusion": "2 anuncios activos (22 % del total), 2 nuevos esta semana. Apuesta sobre todo por urgencia y precio. Su anuncio más longevo lleva 4 días activo."
+      },
+      "62628137342": {
+        "angulos": [],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "2 anuncios activos (22 % del total), 1 nuevo esta semana. Su anuncio más longevo lleva 62 días activo."
+      },
+      "78219022708": {
+        "angulos": [
+          "Precio",
+          "Novedad"
+        ],
+        "ofertas": [],
+        "tono": "",
+        "conclusion": "1 anuncio activo (11 % del total), 1 nuevo esta semana. Apuesta sobre todo por precio y novedad."
+      }
+    }
+  }
+}
