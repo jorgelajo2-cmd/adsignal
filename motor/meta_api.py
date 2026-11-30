@@ -101,8 +101,9 @@ def _pedir(url: str, reintentos: int = 4) -> dict:
                 err = {}
             codigo, mensaje = err.get("code"), ocultar(err.get("message", "error desconocido"))
             if codigo in _ACCESO:
-                raise ErrorMetaGlobal(f"Meta rechaza el acceso (código {codigo}): {mensaje} "
-                                      "Revisa que META_TOKEN no haya caducado.") from None
+                pista = ("Revisa que META_TOKEN no haya caducado." if codigo == 190 else
+                         "Revisa el acceso de la app en developers.facebook.com y el META_TOKEN.")
+                raise ErrorMetaGlobal(f"Meta rechaza el acceso (código {codigo}): {mensaje} {pista}") from None
             # «Estás pidiendo demasiados datos»: se repite con páginas más pequeñas
             if codigo == 1 and "reduce" in mensaje.lower() and not ultimo:
                 actual = re.search(r"[?&]limit=(\d+)", url)

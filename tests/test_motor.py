@@ -341,6 +341,29 @@ class Flujo(ConEntorno):
             problemas, _ = self.generar()
         self.assertEqual((problemas, self.fila()["estado"], self.emails()), (1, "pendiente", []))
 
+    def test_un_bloqueo_de_meta_solo_avisa_una_vez_al_dia(self):
+        self.cola()
+        with mock.patch.object(meta_api, "_pedir", side_effect=ErrorMetaGlobal("API access blocked")):
+            avisos = [self.generar()[0] for _ in range(3)]
+            self.assertEqual((avisos, self.fila()["estado"]), ([1, 0, 0], "pendiente"))
+            # Al día siguiente, si sigue fallando, se recuerda
+            self.hoja.actualizar(self.hoja.filas("pendiente")[0], error="2000-01-01: API access blocked")
+            self.assertEqual(self.generar()[0], 1)
+
+    def test_al_recuperarse_meta_se_entrega_y_se_borra_el_error(self):
+        self.meta({"111111": ("Basic-Fit", 2)})
+        self.cola(marcas="Basic-Fit", error="2000-01-01: API access blocked")
+        self.generar()
+        self.assertEqual((self.enviar(), self.fila()["estado"], self.fila()["error"]), (0, "enviado", ""))
+
+    def test_un_informe_sin_publicar_solo_avisa_una_vez(self):
+        self.meta({"111111": ("Basic-Fit", 2)})
+        self.cola(marcas="Basic-Fit")
+        self.generar()
+        self.assertEqual([self.enviar(publicado=False) for _ in range(3)], [1, 0, 0])
+        self.assertEqual(self.enviar(), 0)
+        self.assertEqual(self.fila()["estado"], "enviado")
+
     def test_sin_anuncios_se_avisa_por_email(self):
         self.meta({})
         self.cola(marcas="Inventada")

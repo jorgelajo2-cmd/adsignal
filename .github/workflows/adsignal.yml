@@ -1,6 +1,7 @@
 # adsignal: atiende las solicitudes y publica la web
 #
-# De forma programada (o al pulsar "Run workflow" en la pestaña Actions):
+# Cuando Make lo pide al llegar una solicitud (ver LECCION_4_ENTREGA_RAPIDA.md), de forma
+# programada como respaldo, o al pulsar "Run workflow" en la pestaña Actions:
 #   1. genera los informes de las solicitudes pendientes de la hoja
 #   2. los guarda en el repositorio
 #   3. publica la carpeta web/ en GitHub Pages (landing + informes)
@@ -16,7 +17,7 @@ name: adsignal
 
 on:
   schedule:
-    # GitHub no garantiza la puntualidad: en la práctica puede tardar más de una hora
+    # Solo respaldo. GitHub no garantiza la puntualidad: en la práctica pasa más de una hora
     - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
@@ -43,7 +44,11 @@ jobs:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
+      # Lo último de la rama, no el commit de cuando se pidió la ejecución: si esperaba en cola,
+      # publicaría la web sin los informes que acaba de guardar la anterior
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v6
         with:

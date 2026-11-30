@@ -12,7 +12,8 @@ Entre una fase y otra, GitHub Actions publica la web.
 
 Estados de una fila: pendiente, procesando, generado, enviando, enviado, sin_resultados, error.
 Si falla algo que afecta a todas (token caducado, límite de Meta), la fila vuelve a
-«pendiente» y se reintenta en la siguiente ejecución.
+«pendiente» y se reintenta en la siguiente ejecución. Mientras el fallo siga, solo se
+avisa (ejecución en rojo) una vez al día.
 
 Uso:
   python -m motor.procesar generar          hoja real (necesita las variables de entorno)
@@ -51,6 +52,17 @@ def _ahora() -> str:
 
 def _decir(texto: str):
     print(ocultar(texto))
+
+
+def _aviso_diario(hoja, fila: dict, motivo: str, **campos) -> int:
+    """
+    Anota en la fila un fallo que se va a reintentar. Devuelve 1 solo la primera vez de cada día:
+    cada problema contado deja la ejecución en rojo y GitHub envía un email.
+    """
+    hoy = date.today().isoformat()
+    ya_avisado = str(fila.get("error", "")).startswith(hoy)
+    hoja.actualizar(fila, error=f"{hoy}: {ocultar(motivo)}"[:300], **campos)
+    return 0 if ya_avisado else 1
 
 
 def _leer_solicitud(fila: dict) -> Solicitud:
@@ -100,9 +112,8 @@ def generar(hoja, correo, fuente: str, carpeta: Path, base_url: str, maximo: int
             hoja.actualizar(fila, estado="generado", informe=url, error="")
             _decir(f"   generado: {r.archivo.name}")
         except ErrorMetaGlobal as e:
-            hoja.actualizar(fila, estado="pendiente", error=ocultar(e)[:300])
             _decir(f"   PARADO: {e}")
-            return problemas + 1
+            return problemas + _aviso_diario(hoja, fila, str(e), estado="pendiente")
         except Exception as e:
             problemas += 1
             _decir(f"   ERROR: {e}")
@@ -142,7 +153,7 @@ def enviar(hoja, correo, carpeta: Path, base_url: str, esta_publicado=publicado)
                 continue
             if not esta_publicado(url):
                 _decir(f"→ fila {fila['_fila']}: todavía no está publicado, se enviará en la próxima ejecución")
-                problemas += 1
+                problemas += _aviso_diario(hoja, fila, "El informe todavía no está publicado")
                 continue
             datos = json.loads(datos_json.read_text(encoding="utf-8"))
             sol.fecha = date.fromisoformat(datos["solicitud"]["fecha"])

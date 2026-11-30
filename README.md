@@ -11,7 +11,7 @@
 ```
 Landing ──► Make (webhook) ──► Google Sheets "Solicitudes"  ← cola de trabajo (estado: pendiente)
                                         │
-            GitHub Actions (programado)
+            GitHub Actions (lo lanza Make; programado como respaldo)
                                         │  1. generar: API de la Biblioteca de anuncios de Meta
                                         │              métricas (código, siempre exactas)
                                         │              análisis de textos (Claude o reglas)
