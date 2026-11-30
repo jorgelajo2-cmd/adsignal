@@ -14,7 +14,7 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
-from motor import analisis, marcas, meta_api, metricas, procesar, relevancia, sectores
+from motor import analisis, lectura, marcas, meta_api, metricas, paginas, procesar, relevancia, sectores
 from motor.correo import CorreoPrueba
 from motor.hoja import COLUMNAS, HojaCSV
 from motor.meta_api import ErrorMeta, ErrorMetaGlobal, parecido
@@ -65,6 +65,9 @@ class ConEntorno(unittest.TestCase):
         entorno = mock.patch.dict(os.environ, {"META_TOKEN": TOKEN}, clear=False)
         entorno.start()
         self.addCleanup(entorno.stop)
+        sin_memoria = mock.patch.object(paginas, "RUTA", self.tmp / "paginas.json")
+        sin_memoria.start()
+        self.addCleanup(sin_memoria.stop)
         for nombre in ("ANTHROPIC_API_KEY", "GITHUB_OUTPUT"):
             os.environ.pop(nombre, None)
         sin_pdf = mock.patch("motor.pdf.generar_pdf", side_effect=RuntimeError("sin navegador en las pruebas"))
@@ -213,7 +216,7 @@ class Ruido(ConEntorno):
             r = meta_api.recolectar(Solicitud("gimnasios"), log=lambda m: None)
         buscar.assert_not_called()
         self.assertEqual({a["page_name"] for a in r.anuncios}, {"Basic-Fit", "Altafit", "VivaGym"})
-        self.assertTrue(any("conocidos del sector" in a for a in r.avisos))
+        self.assertTrue(any("líderes del sector" in a for a in r.avisos))
 
     def test_las_marcas_conocidas_son_de_sectores_que_existen(self):
         self.assertEqual(set(marcas.CONOCIDAS) - set(sectores.SECTORES), set())
@@ -269,16 +272,96 @@ class Precision(unittest.TestCase):
         ad = anuncio("1", "A", 1, "Black Friday: empieza por solo 1 euro y llévate una mochila") | {
             "ad_creative_link_titles": ["Empieza por solo 1€*"]}
         ofertas = self.informe([ad])["marcas"]["1"]["ofertas"]
-        self.assertEqual(sorted(ofertas), ["black friday", "llévate una mochila", "por solo 1 €"])
+        self.assertEqual(sorted(ofertas), ["1 €", "Black Friday", "Mochila de regalo"])
 
     def test_la_cuota_no_se_presenta_como_de_todo_el_sector(self):
         an = self.informe([anuncio("1", "A", 1), anuncio("1", "A", 2), anuncio("2", "B", 1)])
         self.assertIn("marcas analizadas", an["titular"])
 
-    def test_no_dice_que_una_plataforma_manda_si_hay_empate(self):
-        ad = anuncio("1", "A", 1) | {"publisher_platforms": ["facebook", "instagram"]}
-        titulos = [t["titulo"] for t in self.informe([ad])["tendencias"]]
-        self.assertIn("Empate: Facebook y Instagram", titulos)
+    def test_manda_quien_llega_a_mas_gente_no_quien_mas_publica(self):
+        muchos = [anuncio("1", "Muchos", i) | {"eu_total_reach": 100} for i in range(5)]
+        pocos = [anuncio("2", "Lejos", 9) | {"eu_total_reach": 9000}]
+        an = self.informe(muchos + pocos)
+        self.assertTrue(an["titular"].startswith("Lejos"), an["titular"])
+        self.assertIn("Muchos", an["subtitulo"])
+        self.assertIn("poco recorrido", an["marcas"]["1"]["conclusion"])
+
+
+class Lectura(unittest.TestCase):
+    def ofertas(self, texto):
+        return [o for _, o in lectura.ofertas(texto)]
+
+    def test_las_ofertas_salen_completas_y_siempre_igual(self):
+        casos = {
+            "Matrícula GRATIS y sin permanencia": ["Matrícula gratis", "Sin permanencia"],
+            "8 semanas totalmente gratis": ["8 semanas gratis"],
+            "Desde solo 19,90€/mes": ["Desde 19,90 €/mes"],
+            "Este finde -25% y 2x1": ["−25 %", "2x1"],
+            "Hasta un 40 % de descuento": ["Hasta −40 %"],
+            "Ahorra 50 € al reservar": ["50 € de ahorro o regalo"],
+        }
+        for texto, esperado in casos.items():
+            self.assertEqual(sorted(self.ofertas(texto)), sorted(esperado), texto)
+
+    def test_no_inventa_ofertas(self):
+        for texto in ("100% natural", "Tenemos horas de sobra para ti", "Los menores de 16 años acceden con un adulto"):
+            self.assertEqual(self.ofertas(texto), [], texto)
+
+    def test_las_palabras_se_leen_enteras(self):
+        self.assertNotIn("Comodidad", lectura.argumentos("Una manzana apetecible"))
+        self.assertIn("Comodidad", lectura.argumentos("Reserva desde la app"))
+
+    def test_aparta_las_ofertas_de_empleo(self):
+        from datetime import date
+        ads = [anuncio("1", "A", 1), anuncio("1", "A", 2, "¿Eres Personal Trainer? Únete a nuestro equipo")]
+        m = metricas.calcular(ads, date(2026, 11, 27))
+        self.assertEqual((m["total_anuncios"], m["empleo_apartados"]), (1, 1))
+        self.assertEqual(metricas.calcular(ads, date(2026, 11, 27), apartar_empleo=False)["total_anuncios"], 2)
+
+    def test_agrupa_las_copias_de_un_mismo_mensaje(self):
+        from datetime import date
+        ads = [anuncio("1", "A", i) | {"eu_total_reach": 10 * i} for i in (1, 2, 3)]
+        g = metricas.calcular(ads, date(2026, 11, 27))["marcas"][0]["mensajes"]
+        self.assertEqual((len(g), g[0]["copias"], g[0]["alcance"]), (1, 3, 60))
+        self.assertIn("id=10003&", g[0]["url"])  # enlaza la copia que más lejos ha llegado
+
+
+class Informe(ConEntorno):
+    def test_el_texto_de_un_anuncio_no_puede_inyectar_codigo(self):
+        from datetime import date
+
+        from motor import informe
+        malo = "</script><img src=x onerror=alert(1)>"
+        sol = Solicitud("Gimnasios")
+        sol.fecha = date(2026, 11, 27)
+        limpio = {"ad_snapshot_url": meta_api.enlace_publico("1")}  # como lo entrega el recolector
+        met = metricas.calcular([anuncio("1", malo, 1, malo) | limpio], sol.fecha)
+        html = informe.generar(sol, met, analisis.analizar(sol, met, False), False, self.tmp).read_text(encoding="utf-8")
+        self.assertNotIn("<img src=x", html)
+        self.assertIn("\\u003c/script>", html)
+
+
+class Marcas(ConEntorno):
+    def test_una_marca_ya_localizada_no_depende_de_la_busqueda(self):
+        paginas.recordar("Basic-Fit", "555555", "Basic-Fit")
+        self.meta({"555555": ("Basic-Fit", 3)})
+        with mock.patch.object(meta_api, "buscar_anunciantes") as buscar:
+            self.assertEqual(meta_api.resolver_marca("basic fit", "ES"), ("555555", "Basic-Fit"))
+        buscar.assert_not_called()
+
+    def test_compara_hasta_ocho_marcas_y_apunta_sus_paginas(self):
+        nombres = marcas.CONOCIDAS["Bancos"]
+        self.meta({f"{700000 + i}": (n, 1) for i, n in enumerate(nombres)})
+        r = meta_api.recolectar(Solicitud("bancos"), log=lambda m: None)
+        self.assertEqual(len({a["page_id"] for a in r.anuncios}), 8)
+        self.assertEqual(len(paginas.cargar()), 8)
+
+    def test_dice_que_lideres_se_han_comprobado_sin_encontrar_nada(self):
+        paginas.recordar("McFit", "999999", "McFit")
+        self.meta({"111111": ("Basic-Fit", 2), "222222": ("VivaGym", 2), "333333": ("Altafit", 2)})
+        r = meta_api.recolectar(Solicitud("gimnasios"), log=lambda m: None)
+        self.assertIn("McFit", r.sin_anuncios)
+        self.assertIn("Synergym", r.no_localizadas)
 
 
 class Flujo(ConEntorno):

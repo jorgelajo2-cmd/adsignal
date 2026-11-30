@@ -24,31 +24,41 @@ PLANTILLAS = [
     ("Novedad", "Nuevo en {marca}: descubre lo último en {p}."),
     ("Confianza", "Garantía total: si no te convence, te devolvemos el dinero."),
     ("Local", "Ya estamos en tu ciudad. Ven a conocernos y {oferta}."),
+    ("Precio", "Black Friday en {marca}: {oferta} y {desc} hasta el domingo."),
+    ("Gratis", "Matrícula gratis este mes. Empieza hoy en {marca} sin pagar de más."),
 ]
-OFERTAS = ["el primer mes gratis", "un 20 % de descuento", "envío gratis", "una prueba gratuita", "un regalo de bienvenida"]
+OFERTAS = ["el primer mes gratis", "un 20 % de descuento", "envío gratis", "una clase de prueba gratis", "llévate una mochila"]
 PRECIOS = ["9,99 €", "19 €", "29,90 €", "4,99 €/mes", "49 €"]
 DESCUENTOS = ["-20 %", "-30 %", "2x1", "-15 %"]
-PLATAFORMAS = [["facebook", "instagram"], ["instagram"], ["facebook", "instagram", "audience_network"], ["facebook", "instagram", "messenger"]]
+PLATAFORMAS = [["facebook", "instagram"], ["instagram"], ["facebook", "instagram", "audience_network"],
+               ["facebook", "instagram", "messenger"], ["instagram", "threads"]]
+CIERRES = ["", " Te esperamos.", " Reserva en la web.", " Plazas limitadas.", " Pide información sin compromiso."]
 
 
 def anuncios_de_ejemplo(sol: Solicitud, hoy: date | None = None) -> list[dict]:
     hoy = hoy or sol.fecha
     rnd = random.Random(slug(sol.industria) + sol.pais)  # mismo sector = mismos datos
     producto = sol.industria.lower()
-    marcas = sol.marcas or rnd.sample(MARCAS_FICTICIAS, 5)
+    marcas = sol.marcas or rnd.sample(MARCAS_FICTICIAS, 8)
     anuncios = []
     for i, marca in enumerate(marcas):
         page_id = str(100000 + i)
-        n = rnd.randint(6, 28)
-        estilo = rnd.sample(PLANTILLAS, 4)  # cada marca tiene 4 "argumentos" favoritos
+        n = rnd.randint(8, 60)
+        estilo = rnd.sample(PLANTILLAS, 5)  # cada marca tiene 5 «argumentos» favoritos
         plataformas = rnd.choice(PLATAFORMAS)
-        for j in range(n):
-            angulo, plantilla = rnd.choice(estilo)
+        tamano = rnd.choice([0.2, 1, 1, 3, 12])  # hay marcas que invierten mucho más que otras
+        # Unos cuantos mensajes que se repiten en varias copias, como en la realidad
+        mensajes = []
+        for _ in range(max(3, n // 3)):
+            _, plantilla = rnd.choice(estilo)
             texto = plantilla.format(
                 p=producto, P=sol.industria.capitalize(), marca=marca, precio=rnd.choice(PRECIOS), desc=rnd.choice(DESCUENTOS),
                 oferta=rnd.choice(OFERTAS), n=rnd.choice(["10.000", "50.000", "200.000"]),
-            )
-            dias = int(rnd.triangular(0, 120, 8))
+            ) + rnd.choice(CIERRES)
+            mensajes.append((texto, int(rnd.triangular(0, 150, 6))))
+        for j in range(n):
+            texto, base = rnd.choice(mensajes)
+            dias = max(0, base - rnd.choice([0, 0, 0, 1, 7]))
             inicio = hoy - timedelta(days=dias)
             anuncios.append({
                 "id": f"{page_id}{j:04d}",
@@ -60,7 +70,7 @@ def anuncios_de_ejemplo(sol: Solicitud, hoy: date | None = None) -> list[dict]:
                 "ad_creative_link_titles": [f"{marca} · {sol.industria}"],
                 "publisher_platforms": plataformas if rnd.random() > 0.2 else rnd.choice(PLATAFORMAS),
                 "languages": ["es"],
-                "eu_total_reach": rnd.choice([1200, 5400, 18000, 64000, 230000]),
+                "eu_total_reach": int(rnd.choice([1200, 5400, 18000, 64000, 230000]) * tamano),
                 "target_ages": rnd.choice([["18", "65+"], ["25", "54"], ["18", "34"]]),
                 "target_gender": rnd.choice(["All", "All", "Women", "Men"]),
                 "ad_snapshot_url": f"https://www.facebook.com/ads/library/?id={page_id}{j:04d}",

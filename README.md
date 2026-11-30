@@ -1,6 +1,6 @@
 # AdSignal
 
-**Informes automáticos de los anuncios de tu competencia.** Eliges entre 150 sectores en la web y recibes por email un informe con lo que anuncian las marcas de ese mercado en España en Meta: quién publica más anuncios, qué lanza, qué ofertas usa y qué anuncios mantiene activos más tiempo.
+**Informes automáticos de los anuncios de tu competencia.** Eliges entre 150 sectores en la web y recibes por email un informe interactivo con lo que anuncian hasta 8 marcas líderes de ese mercado en España en Meta: a cuánta gente llegan, qué lanzan, qué argumentos y ofertas usan y qué anuncios mantienen activos más tiempo.
 
 🔗 **Web:** https://jorgelajo2-cmd.github.io/adsignal
 
@@ -41,14 +41,17 @@ Landing ──► Make (webhook) ──► Google Sheets "Solicitudes"  ← cola
 
 ## Métricas del informe
 
-- **Cuota de anuncios** por marca (share of voice en número de anuncios activos)
-- **Anuncios nuevos** en los últimos 7 días
+- **Alcance**: suma de las personas de la UE a las que ha llegado cada anuncio (dato de Meta; repite personas y no es gasto)
+- **Anuncios activos** y cuota de cada marca entre las analizadas
+- **Lanzamientos** por semana, de los anuncios que siguen activos
 - **Días activo**: un anuncio que dura semanas suele ser uno que funciona
-- **Variantes**: textos distintos (tests A/B, versiones locales)
-- **Plataformas**: Facebook, Instagram, Messenger, Audience Network
-- **Argumentos y ofertas**: precio, comunidad, urgencia, garantía…
+- **Mensajes**: textos distintos; las copias de un mismo texto se agrupan
+- **Argumentos y ofertas**: detectados por palabras, con etiquetas completas («Matrícula gratis», «Desde 19,90 €/mes»)
+- **Plataformas**: Facebook, Instagram, Messenger, Audience Network, Threads
 
-Los números se calculan con código. La IA solo interpreta los textos y tiene prohibido inventar cifras.
+Los anuncios de ofertas de empleo se apartan. Los números se calculan con código. La IA solo redacta y tiene prohibido inventar cifras.
+
+El informe permite filtrar por marca, ampliar cada gráfico (con vista de tabla), abrir los anuncios que hay detrás de cada dato y buscar en sus textos.
 
 ## Estructura
 
@@ -58,7 +61,9 @@ motor/               Motor de informes
   solicitud.py       Validación de la petición (sector y marcas; solo España)
   meta_api.py        Recolector de la API de Meta
   sectores.py        Catálogo de sectores y sus búsquedas (genera web/sectores.js)
-  marcas.py          Anunciantes conocidos de los sectores principales
+  marcas.py          Marcas líderes de cada sector, por orden
+  paginas.json       Números de página ya localizados (los guarda el flujo)
+  lectura.py         Argumentos, ofertas y ofertas de empleo en los textos
   relevancia.py      Descarta el ruido al buscar por palabras
   seguridad.py       Evita que claves o emails acaben en sitios públicos
   metricas.py        Cálculo de métricas
@@ -84,7 +89,7 @@ python -m unittest discover -s tests                       # pruebas, sin red ni
 ## Limitaciones
 
 - Solo analiza España. La API de Meta ofrece todos los anuncios en la UE y Reino Unido; centrarse en un país permite afinar los sectores.
-- La API no sabe de sectores. En los principales se usan anunciantes conocidos; en el resto se buscan palabras y se filtra el ruido (apps de series, tiendas dudosas), pero puede colarse alguna marca ajena. Indicar las marcas es lo más preciso.
+- La API no sabe de sectores ni busca páginas por nombre. Cada sector tiene una lista editorial de marcas líderes; si menos de 3 tienen anuncios, se completa buscando palabras y quedándose con los anunciantes de más alcance. Una marca que no se localiza se indica en el informe: apunta su número de página en `motor/paginas.json`.
 - Sin token de Meta, el sistema funciona con datos de ejemplo, y así se indica en cada informe.
 
 ---

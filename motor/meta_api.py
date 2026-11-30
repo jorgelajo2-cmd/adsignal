@@ -9,9 +9,13 @@ Dos maneras de elegir las marcas:
   1. La persona da marcas  → buscamos la página de cada una. Si no hay una que se llame
                              como la marca, se dice «no encontrada»: nunca se adivina.
                              También vale el número de página o la URL de la Biblioteca.
-  2. No da marcas          → probamos los anunciantes conocidos del sector (marcas.py). Si
-                             hay menos de 3 con anuncios, completamos buscando el sector
-                             (sectores.py) y filtrando el ruido (relevancia.py).
+  2. No da marcas          → las marcas líderes del sector (marcas.py), en orden, hasta
+                             reunir 8 con anuncios activos. Si hay menos de 3, completamos
+                             buscando el sector (sectores.py), filtrando el ruido
+                             (relevancia.py) y quedándonos con los de más alcance.
+
+El número de página de cada marca líder encontrada se guarda (paginas.py): así no depende
+de que la búsqueda por texto la vuelva a localizar.
 
 Seguridad: Meta incluye el token en ad_snapshot_url. Aquí se sustituye por el enlace
 público del anuncio antes de que nadie más vea los datos.
@@ -30,6 +34,7 @@ import urllib.request
 from collections import Counter
 from dataclasses import dataclass, field
 
+from . import paginas as memoria
 from .marcas import CONOCIDAS
 from .relevancia import ordenar_anunciantes
 from .sectores import buscar_sector, terminos_de_busqueda
@@ -44,15 +49,17 @@ CAMPOS = ",".join([
     "ad_snapshot_url",
 ])
 VERSION_POR_DEFECTO = "v23.0"
-MAX_MARCAS = 6
-MIN_MARCAS = 3  # con menos marcas conocidas, se completa buscando
+MAX_MARCAS = 8
+MIN_MARCAS = 3  # con menos marcas líderes con anuncios, se completa buscando
+MIN_ALCANCE = 10_000  # al descubrir anunciantes, por debajo de esto no son un referente
 MAX_POR_MARCA = 500
 TAMANO_PAGINA = 100
 MAX_POR_BUSQUEDA = 300
+MAX_AL_BUSCAR_MARCA = 500  # en una sola petición: solo se piden id y nombre
 # Al buscar un sector, descarta anunciantes extranjeros que escriben en otros idiomas
 IDIOMAS_ESPANA = ["es", "ca", "gl", "eu"]
 CAMPOS_BUSQUEDA = ("id,page_id,page_name,ad_creative_bodies,ad_creative_link_titles,"
-                   "ad_creative_link_captions,ad_creative_link_descriptions")
+                   "ad_creative_link_captions,ad_creative_link_descriptions,eu_total_reach")
 # Lo que puede acompañar al nombre de una marca conocida en su página
 _COLETILLAS = {"espana", "es", "spain", "oficial", "official", "grupo", "seguros", "aseguradora", "banco", "centros", "tiendas", "clinicas"}
 
@@ -200,8 +207,9 @@ def id_de_pagina(texto: str) -> str | None:
 
 
 def _buscar_texto(termino: str, pais: str, max_anuncios: int, campos: str = "id,page_id,page_name",
-                  idiomas: list[str] | None = None) -> list[dict]:
-    params = {"search_terms": termino[:100], "ad_reached_countries": json.dumps([pais]), "fields": campos}
+                  idiomas: list[str] | None = None, por_pagina: int = TAMANO_PAGINA) -> list[dict]:
+    params = {"search_terms": termino[:100], "ad_reached_countries": json.dumps([pais]), "fields": campos,
+              "limit": por_pagina}
     if " " in termino:
         params["search_type"] = "KEYWORD_EXACT_PHRASE"
     if idiomas:
@@ -210,10 +218,10 @@ def _buscar_texto(termino: str, pais: str, max_anuncios: int, campos: str = "id,
     return anuncios
 
 
-def buscar_anunciantes(termino: str, pais: str, max_anuncios: int = 600) -> list[tuple[str, str, int]]:
+def buscar_anunciantes(termino: str, pais: str, max_anuncios: int = MAX_AL_BUSCAR_MARCA) -> list[tuple[str, str, int]]:
     """Páginas con anuncios activos que contienen el término: (page_id, nombre, anuncios distintos)."""
     ids, nombres = {}, {}
-    for i, ad in enumerate(_buscar_texto(termino, pais, max_anuncios)):
+    for i, ad in enumerate(_buscar_texto(termino, pais, max_anuncios, por_pagina=MAX_AL_BUSCAR_MARCA)):
         pid = ad.get("page_id")
         if pid:
             ids.setdefault(pid, set()).add(ad.get("id", i))
@@ -230,7 +238,10 @@ def resolver_marca(nombre: str, pais: str, sector_estricto: str | None = None) -
     pid = id_de_pagina(nombre)
     if pid:
         return pid, pid
-    candidatas = [(parecido(nombre, c[1]), c[2], c) for c in buscar_anunciantes(nombre, pais, max_anuncios=300)]
+    guardada = memoria.cargar().get(memoria.clave(nombre))
+    if guardada:
+        return guardada
+    candidatas = [(parecido(nombre, c[1]), c[2], c) for c in buscar_anunciantes(nombre, pais)]
     validas = [c for c in candidatas if c[0] > 0
                and (sector_estricto is None or es_pagina_oficial(nombre, c[2][1], sector_estricto))]
     if not validas:
@@ -249,21 +260,29 @@ def anunciantes_de_sector(sector: str, pais: str):
     for t in terminos:
         anuncios += _buscar_texto(t, pais, MAX_POR_BUSQUEDA, CAMPOS_BUSQUEDA, IDIOMAS_ESPANA)
     nombre = buscar_sector(sector) or sector
-    return ordenar_anunciantes(anuncios, nombre, terminos), anuncios, terminos, en_catalogo
+    return ordenar_anunciantes(anuncios, nombre, terminos, MIN_ALCANCE), anuncios, terminos, en_catalogo
+
+
+def marca_lider(marca: str, sector: str, pais: str) -> tuple[str, str] | None:
+    """Página oficial de una marca de la lista del sector; la apunta para la próxima vez."""
+    hallada = resolver_marca(marca, pais, sector_estricto=sector)
+    if hallada:
+        memoria.recordar(marca, *hallada)
+    return hallada
 
 
 def marcas_conocidas(sector: str, pais: str, maximo: int = MAX_MARCAS, log=print) -> dict[str, str]:
-    """Las primeras marcas conocidas del sector que tienen anuncios activos: {page_id: nombre}."""
+    """Las primeras marcas líderes del sector que se localizan: {page_id: nombre}."""
     nombre = buscar_sector(sector)
-    paginas: dict[str, str] = {}
+    halladas: dict[str, str] = {}
     for marca in CONOCIDAS.get(nombre, ()):
-        if len(paginas) >= maximo:
+        if len(halladas) >= maximo:
             break
-        hallada = resolver_marca(marca, pais, sector_estricto=nombre)
-        log(f"  conocida «{marca}» → {hallada[1] if hallada else 'sin anuncios activos'}")
+        hallada = marca_lider(marca, nombre, pais)
+        log(f"  conocida «{marca}» → {hallada[1] if hallada else 'no localizada'}")
         if hallada:
-            paginas[hallada[0]] = hallada[1]
-    return paginas
+            halladas[hallada[0]] = hallada[1]
+    return halladas
 
 
 def anuncios_de_pagina(page_id: str, pais: str, max_anuncios: int = MAX_POR_MARCA) -> tuple[list[dict], bool]:
@@ -275,48 +294,71 @@ def anuncios_de_pagina(page_id: str, pais: str, max_anuncios: int = MAX_POR_MARC
 class Recogida:
     anuncios: list[dict] = field(default_factory=list)
     avisos: list[str] = field(default_factory=list)  # lo que quien lee el informe debe saber
+    sin_anuncios: list[str] = field(default_factory=list)  # página localizada, nada activo
+    no_localizadas: list[str] = field(default_factory=list)  # la búsqueda no dio con su página
+
+
+def _anadir_pagina(r: Recogida, page_id: str, nombre: str, pais: str, max_por_marca: int, log) -> bool:
+    """Descarga los anuncios de una página. Devuelve False si no tiene ninguno activo."""
+    ads, quedan = anuncios_de_pagina(page_id, pais, max_por_marca)
+    nombre = (ads[0].get("page_name") if ads else None) or nombre
+    log(f"  {nombre}: {len(ads)}{'+' if quedan else ''} anuncios activos")
+    if not ads:
+        r.sin_anuncios.append(nombre)
+        return False
+    if quedan:
+        r.avisos.append(f"{nombre} tiene más de {max_por_marca} anuncios activos: se analizan {max_por_marca}, "
+                        "así que su peso real es mayor.")
+    r.anuncios += ads
+    return True
 
 
 def recolectar(sol: Solicitud, max_marcas: int = MAX_MARCAS, max_por_marca: int = MAX_POR_MARCA, log=print) -> Recogida:
     r = Recogida()
-    paginas: dict[str, str] = {}
+    usadas: set[str] = set()
     if sol.marcas:
         for m in sol.marcas[:max_marcas]:
             hallada = resolver_marca(m, sol.pais)
             log(f"  marca «{m}» → {hallada[1] + ' (' + hallada[0] + ')' if hallada else 'no encontrada'}")
-            if hallada:
-                paginas[hallada[0]] = hallada[1]
-            else:
+            if not hallada:
+                r.no_localizadas.append(m)
                 r.avisos.append(f"No hemos encontrado anuncios activos de una página llamada «{m}» en {sol.nombre_pais}.")
+            elif hallada[0] not in usadas:
+                usadas.add(hallada[0])
+                _anadir_pagina(r, hallada[0], hallada[1], sol.pais, max_por_marca, log)
         if len(sol.marcas) > max_marcas:
             r.avisos.append(f"El informe admite {max_marcas} marcas; el resto no se ha incluido.")
-    else:
-        paginas = marcas_conocidas(sol.industria, sol.pais, max_marcas, log)
-        conocidas = len(paginas)
-        if conocidas:
-            r.avisos.append("Marcas: anunciantes conocidos del sector con anuncios activos. "
-                            "No es una lista completa: puedes pedir las marcas que quieras comparar.")
-        if conocidas < MIN_MARCAS:
-            encontradas, _, terminos, en_catalogo = anunciantes_de_sector(sol.industria, sol.pais)
-            nuevas = [(pid, n) for pid, n, _ in encontradas if pid not in paginas][:max_marcas - conocidas]
-            paginas.update(nuevas)
-            log(f"  anunciantes para {terminos}: {', '.join(n for _, n in nuevas) or 'ninguno'}")
-            if nuevas:
-                buscado = ", ".join(f"«{t}»" for t in terminos)
-                r.avisos.append(f"{'Además, marcas' if conocidas else 'Marcas'} detectadas automáticamente buscando "
-                                f"{buscado} en los anuncios: puede colarse alguna que no sea del sector.")
-            if not en_catalogo:
-                r.avisos.append(f"«{sol.industria}» no está en nuestro catálogo de sectores: se han buscado "
-                                "esas palabras tal cual y los resultados pueden ser incompletos.")
+        return r
 
-    for pid, nombre in paginas.items():
-        ads, quedan = anuncios_de_pagina(pid, sol.pais, max_por_marca)
-        nombre = (ads[0].get("page_name") if ads else None) or nombre
-        log(f"  {nombre}: {len(ads)}{'+' if quedan else ''} anuncios activos")
-        if quedan:
-            r.avisos.append(f"{nombre} tiene más de {max_por_marca} anuncios activos: solo se analizan {max_por_marca}, "
-                            "así que su cuota real es mayor.")
-        elif not ads:
-            r.avisos.append(f"{nombre} no tiene anuncios activos en {sol.nombre_pais}.")
-        r.anuncios += ads
+    sector = buscar_sector(sol.industria)
+    for marca in CONOCIDAS.get(sector, ()):
+        if len(usadas) >= max_marcas:
+            break
+        hallada = marca_lider(marca, sector, sol.pais)
+        if not hallada:
+            log(f"  líder «{marca}» → no localizada")
+            r.no_localizadas.append(marca)
+        elif hallada[0] not in usadas and _anadir_pagina(r, hallada[0], hallada[1], sol.pais, max_por_marca, log):
+            usadas.add(hallada[0])
+    lideres = len(usadas)
+    if lideres:
+        r.avisos.append("Comparamos marcas líderes del sector con anuncios activos. "
+                        "Puedes pedir otras indicando sus nombres.")
+    if lideres < MIN_MARCAS:
+        encontradas, _, terminos, en_catalogo = anunciantes_de_sector(sol.industria, sol.pais)
+        nuevas = 0
+        for pid, nombre, _ in encontradas:
+            if len(usadas) >= max_marcas:
+                break
+            if pid not in usadas and _anadir_pagina(r, pid, nombre, sol.pais, max_por_marca, log):
+                usadas.add(pid)
+                nuevas += 1
+        log(f"  anunciantes añadidos buscando {terminos}: {nuevas}")
+        if nuevas:
+            buscado = ", ".join(f"«{t}»" for t in terminos)
+            r.avisos.append(f"{'Además hay marcas' if lideres else 'Marcas'} detectadas automáticamente buscando "
+                            f"{buscado}: puede colarse alguna que no sea del sector.")
+        if not en_catalogo:
+            r.avisos.append(f"«{sol.industria}» no está en nuestro catálogo de sectores: se han buscado "
+                            "esas palabras tal cual y los resultados pueden ser incompletos.")
     return r

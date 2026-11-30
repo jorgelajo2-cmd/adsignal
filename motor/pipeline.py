@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import analisis, informe, metricas
+from .sectores import buscar_sector
 from .seguridad import ocultar
 from .solicitud import Solicitud
 
@@ -27,10 +28,13 @@ class Resultado:
 def generar_informe(sol: Solicitud, fuente: str, usar_ia: bool | None, carpeta: Path, log=print) -> Resultado:
     log(f"  recolectando anuncios ({fuente})…")
     avisos: list[str] = []
+    sin_anuncios: list[str] = []
+    no_localizadas: list[str] = []
     if fuente == "meta":
         from .meta_api import recolectar
         recogida = recolectar(sol, log=lambda m: log("  " + m))
         anuncios, avisos = recogida.anuncios, recogida.avisos
+        sin_anuncios, no_localizadas = recogida.sin_anuncios, recogida.no_localizadas
     else:
         from .ejemplo import anuncios_de_ejemplo
         anuncios = anuncios_de_ejemplo(sol)
@@ -38,8 +42,10 @@ def generar_informe(sol: Solicitud, fuente: str, usar_ia: bool | None, carpeta: 
         raise SinAnuncios(f"No hay anuncios activos de «{sol.industria}» en {sol.nombre_pais}.", avisos)
 
     log(f"  calculando métricas de {len(anuncios)} anuncios…")
-    met = metricas.calcular(anuncios, sol.fecha)
+    # En el sector del empleo, las ofertas de trabajo son justo lo que se analiza
+    met = metricas.calcular(anuncios, sol.fecha, apartar_empleo=buscar_sector(sol.industria) not in ("Empleo", "Franquicias"))
     met["avisos"] = avisos
+    met["sin_anuncios"], met["no_localizadas"] = sin_anuncios, no_localizadas
     an = analisis.analizar(sol, met, usar_ia)
     log(f"  análisis hecho con: {an['fuente']}")
     ejemplo = fuente != "meta"

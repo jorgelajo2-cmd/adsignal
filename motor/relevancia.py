@@ -7,7 +7,8 @@ Reglas, a partir de resultados reales en España:
      titular, enlace o el principio del texto. Una historia que menciona un gimnasio en el
      párrafo cinco no es publicidad de gimnasios.
   3. Una página entra si cuentan al menos la mitad de sus anuncios.
-Van primero las páginas cuyo nombre o web nombran el sector.
+Van primero las páginas cuyo nombre o web nombran el sector y, dentro de cada grupo, las
+que llegan a más gente. Si se pide un alcance mínimo, las diminutas quedan fuera.
 
 No es infalible: para precisión total hay que indicar las marcas.
 """
@@ -69,7 +70,8 @@ def es_del_sector(ad: dict, expresiones: list[list[str]]) -> bool:
     return any(_contiene(v, expresiones) for v in visibles)
 
 
-def ordenar_anunciantes(anuncios: list[dict], sector: str, terminos: list[str]) -> list[tuple[str, str, int]]:
+def ordenar_anunciantes(anuncios: list[dict], sector: str, terminos: list[str],
+                        min_alcance: int = 0) -> list[tuple[str, str, int]]:
     """(page_id, nombre, anuncios distintos) de las páginas que parecen del sector."""
     expresiones = _expresiones(sector, terminos)
     paginas: dict[str, dict] = {}
@@ -77,11 +79,16 @@ def ordenar_anunciantes(anuncios: list[dict], sector: str, terminos: list[str]) 
         pid = ad.get("page_id")
         if not pid:
             continue
-        p = paginas.setdefault(pid, {"nombre": ad.get("page_name") or pid, "ads": {}, "ruido": False, "nombra": False})
+        p = paginas.setdefault(pid, {"nombre": ad.get("page_name") or pid, "ads": {}, "alcance": {},
+                                     "ruido": False, "nombra": False})
+        p["alcance"][ad.get("id", i)] = int(ad.get("eu_total_reach") or 0)
         p["ruido"] = p["ruido"] or es_ruido(ad)
         p["nombra"] = p["nombra"] or _nombra_el_sector(ad, sector)
         p["ads"][ad.get("id", i)] = es_del_sector(ad, expresiones)
+    # Sin datos de alcance no se puede exigir un mínimo
+    hay_alcance = any(any(p["alcance"].values()) for p in paginas.values())
     validas = [(pid, p) for pid, p in paginas.items()
-               if not p["ruido"] and 2 * sum(p["ads"].values()) >= len(p["ads"])]
-    validas.sort(key=lambda x: (not x[1]["nombra"], -len(x[1]["ads"])))
+               if not p["ruido"] and 2 * sum(p["ads"].values()) >= len(p["ads"])
+               and (not hay_alcance or sum(p["alcance"].values()) >= min_alcance)]
+    validas.sort(key=lambda x: (not x[1]["nombra"], -sum(x[1]["alcance"].values()), -len(x[1]["ads"])))
     return [(pid, p["nombre"], len(p["ads"])) for pid, p in validas]
