@@ -1,0 +1,1510 @@
+{
+  "solicitud": {
+    "industria": "Supermercados",
+    "pais": "ES",
+    "marcas": [],
+    "id": "895ad2ad08704d7a9a0541f59780e7cd",
+    "fecha": "2026-12-01"
+  },
+  "ejemplo": false,
+  "metricas": {
+    "antiguedad": [
+      {
+        "nombre": "Esta semana",
+        "n": 417,
+        "pct": 67
+      },
+      {
+        "nombre": "8-30 días",
+        "n": 146,
+        "pct": 23
+      },
+      {
+        "nombre": "1-3 meses",
+        "n": 30,
+        "pct": 5
+      },
+      {
+        "nombre": "Más de 3 meses",
+        "n": 31,
+        "pct": 5
+      }
+    ],
+    "max_serie": 78,
+    "fecha_ref": "2026-12-01",
+    "total_anuncios": 624,
+    "n_marcas": 6,
+    "nuevos": 417,
+    "mediana_dias": 5,
+    "plataformas": [
+      {
+        "nombre": "Instagram",
+        "pct": 99
+      },
+      {
+        "nombre": "Facebook",
+        "pct": 96
+      },
+      {
+        "nombre": "Threads",
+        "pct": 39
+      },
+      {
+        "nombre": "Audience Network",
+        "pct": 36
+      },
+      {
+        "nombre": "Messenger",
+        "pct": 5
+      }
+    ],
+    "marcas": [
+      {
+        "page_id": "453700308001025",
+        "nombre": "Alcampo",
+        "activos": 195,
+        "cuota": 31,
+        "nuevos": 126,
+        "mediana_dias": 5,
+        "max_dias": 46,
+        "mas_longevo": {
+          "dias": 46,
+          "texto": "💡 Cuando hay una promo que te interesa, mejor enterarte. Sigue a Alcampo y descubre todo lo que tenemos para ti",
+          "url": "https://www.facebook.com/ads/library/?id=2165885450678355",
+          "id": "2165885450678355"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 98
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 93
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 56
+          },
+          {
+            "nombre": "Threads",
+            "pct": 56
+          },
+          {
+            "nombre": "Messenger",
+            "pct": 2
+          }
+        ],
+        "creatividades": 94,
+        "alcance_ue": 6016525,
+        "edades": "24 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "🦐☀️ ¡Un ceviche bien fresquito porque aún queda mucho verano por alargar!\n#Verano #LaCocina #Alcampo #Receta #Ceviche",
+            "titulo": "",
+            "dias": 46
+          },
+          {
+            "texto": "💡 Cuando hay una promo que te interesa, mejor enterarte. Sigue a Alcampo y descubre todo lo que tenemos para ti",
+            "titulo": "",
+            "dias": 46
+          },
+          {
+            "texto": "🤭 Si todavía no sigues a Alcampo, este es tu momento. Promos, recetas, novedades… y alguna sorpresa más.",
+            "titulo": "instagram.com",
+            "dias": 46
+          },
+          {
+            "texto": "🔎 Hay promos que merece la pena conocer. Sigue a Alcampo y descubre oportunidades para ahorrar.",
+            "titulo": "instagram.com",
+            "dias": 46
+          },
+          {
+            "texto": "👨🏼‍🍳🎃Si tienes un bote de garbanzos y calabaza tienes este guiso que hasta tu abuela te pide la receta.\n#Receta #Calabaza #Guiso #Alcampo",
+            "titulo": "",
+            "dias": 32
+          },
+          {
+            "texto": "🎁 Encuentra juguetes para despertar su imaginación y llenar cada momento de diversión en Alcampo.es",
+            "titulo": "Mascota Trepadora Animagic Kora, Juguete Interactivo, Bizak. · Proyector Cuentacuentos Interactivo, Con Historias, Clementoni · Maletín De Decoración Con Diario, Canal Toys · Salón De Peluquería Pelomenal, Canal Toys · Juego De Stickers Creativo, Sticker Therapy",
+            "dias": 27
+          },
+          {
+            "texto": "¡Llega ese momento mágico que estábamos esperando! ✨ \nDescubre One Two Fun, nuestra marca de juguetes, y prepárate para llenar de ilusión los momentos más especiales.\n\nDisponible en tiendas, web y app Alcampo.es\n#Alcampo #OneTwoFun",
+            "titulo": "One Two Fun",
+            "dias": 27
+          },
+          {
+            "texto": "🃏 Descubre juegos de cartas para compartir risas, estrategia y diversión con tu gente en Alcampo.es",
+            "titulo": "Juego De Cartas Monster Kit. Tranjis Trg-009kit · Juego De Mesa Virus. Marvel. Tranjis Games. · Juego De Mesa Despistas, Tranjis Games · Juego De Cartas Uno Show\"Em No Mercy, +7 Años, Mattel. · Juego De Mesa Approx Ignasi Ferré, De 2 A 6 Jugadores +8 Años Magic Box",
+            "dias": 26
+          },
+          {
+            "texto": "🧱 Descubre juegos de construcción para estimular su creatividad y regalarles aventuras pieza a pieza en Alcampo.es",
+            "titulo": "Casco De Sauron, De El Señor De Los Anillos, Lego€74.99 · Juego De Construcciones Tren De Los Números: Aprende A Contar Con 23 Piezas, Lego Duplo 10954.€17.99 · Lego Brick Like This +7 Años€19.99 · Lego Harry Potter 76446, Aventura En El Autobús Noctámbulo, 499 Pcs +8 Años€46.99 · Lego Start Wars 75411, Las Guerras Clon Meca De Darth Maul, 143 Pcs +6 Años€12.99",
+            "dias": 26
+          },
+          {
+            "texto": "🎲 Descubre juegos de mesa para compartir risas, retos y grandes momentos con familia y amigos en Alcampo.es",
+            "titulo": "Coche De Carreras Ultimate Racer, Clementoni · Coche Lamborghini, Modelo Urus A Escala, Clementoni · Terrario Del Castillo Hogwarts, Clementoni · Disco Para Dibujar, Clementoni · Juego Educativo De Construcción Con 26 Piezas Magnéticas Multicolor, Educa.",
+            "dias": 26
+          },
+          {
+            "texto": "🧸 Descubre peluches suaves y adorables en Alcampo.es para regalarles compañía, ternura y momentos inolvidables",
+            "titulo": "Hada Ardilla Voladora, Juguete Interactivo Fingerlings, Bizak · Mascota Trepadora Animagic Kora, Juguete Interactivo, Bizak. · Ornitorrinco Interactivo Animagic, Lets Glo, Bizak · Bandai Bartolito Gallo Musical - Peluche Dx + 24 Meses · Bandai Vaca Lola Musical - Peluche Dx + 24 Meses",
+            "dias": 26
+          },
+          {
+            "texto": "¿Qué calendario vas a comprar tú estas Navidades? \n¡Aquí te dejamos alguna idea! \n#Alcampo #CalendarioAdviento #Navidad",
+            "titulo": "Calendarios de Adviento",
+            "dias": 26
+          },
+          {
+            "texto": "¡Siente el ritmo, únete a las K-Pop Demon Hunters🎤 y prepárate para una aventura épica con Alcampo.es!⚔️",
+            "titulo": "El poder del K-Pop está aquí✨",
+            "dias": 26
+          },
+          {
+            "texto": "🌈 Descubre pequeños kits creativos para crear, decorar y coleccionar en familia en Alcampo.es",
+            "titulo": "Pequeñas creaciones en Alcampo.es",
+            "dias": 26
+          },
+          {
+            "texto": "Descubre tus marcas favoritas en miniatura y completa una colección llena de sorpresas con Alcampo.es",
+            "titulo": "Colecciona con Alcampo.es",
+            "dias": 26
+          },
+          {
+            "texto": "🪆 Descubre en Alcampo.es: muñecas y accesorios para regalarles mil historias llenas de imaginación",
+            "titulo": "Muñecas para imaginar y jugar 🪆",
+            "dias": 26
+          },
+          {
+            "texto": "Encuentra juguetes de sus marcas favoritas y sorpréndeles con lo que más ilusión les hace en Alcampo.es ⭐",
+            "titulo": "Sus marcas de juguetes favoritas🧸",
+            "dias": 26
+          },
+          {
+            "texto": "Luces, bolas y mucho más para que tu Navidad empiece por casa. Dale el toque navideño que se merece en Alcampo.es 🎄",
+            "titulo": "Aquí ya huele a Navidad, y se nota 🏡",
+            "dias": 21
+          },
+          {
+            "texto": "Hogar dulce hogar, pero con más brillo, porque hay casas que se ven y hogares que se sienten. Descúbrelo en Alcampo.es 🔔",
+            "titulo": "Set 3 Figuras Reyes A Camello De Durexina Para Belén De Navidad 8cm, Oliver Art€18.99 · Guirnalda De Luces Blancas De Alambre Con 100 Led Y 9 Funciones, Para Interior Y Exterior, Ideal Para Fiestas Y Decoración De Navidad, Actuel€5.99 · Set Nacimiento Portal De Belén Navidad Completo De Madera Con 10 Piezas, Snc€4.50 · Fuente Oval De Porcelana 39,5X19X8cm Especial Para Pastas Gastro Fun, Quid€9.99 · Vela 125gr, Fragancia Cedro Modelo Winter Spell Aa Xmas. Ambientair€3.25",
+            "dias": 19
+          },
+          {
+            "texto": "Desde la piedra más pequeña hasta la estrella de Oriente, crea un rincón para hacerlo tuyo en Alcampo.es ⭐",
+            "titulo": "Cada figura en su sitio ⭐ · Set Nacimiento Portal De Belén Navidad Completo De Madera Con 10 Piezas, Snc · Figuras Animales Patina Para Portar De Belén Modelos Surtidos, Oliver Art · Figuras Pastores Para Belén De Navidad 7cm Modelos Surtidos, Oliver Art · Cascanueces 36cm Madera, Figura Decorativa. Actuel",
+            "dias": 19
+          },
+          {
+            "texto": "Brilla con luz propia y con muchas más gracias a unas bolas y luces que no pasan desapercibidas en Alcampo.es 🕯️",
+            "titulo": "Un chas y se hace la luz ✨ · Guirnalda De Luces Blancas De Alambre Con 100 Led Y 9 Funciones, Para Interior Y Exterior, Ideal Para Fiestas Y Decoración De Navidad, Actuel · Figuras Con Luz Interior Y Efecto Espejo Infinito 3D Con 200 Led, Para Decoración Interior De Fiesta De Navidad Modelos Surtidos, Snc · Cortina De Luces Decorativas Con 240 Led Y 8 Funciones, Para Interior Y Exterior 1,5X1,4M, Ideal Para Fiestas Y Decoración De Navidad, Snc · Cortina De 96 Luces Led Multicolor Con 8 Funciones De Iluminación, Ideal Para Uso Exterior, Actuel.",
+            "dias": 19
+          },
+          {
+            "texto": "Empieza por todo lo alto con árboles y guirnaldas que captan todas las miradas al entrar. Encuéntralos en Alcampo.es ✨",
+            "titulo": "Del techo al suelo, todo decorado 🦌",
+            "dias": 19
+          },
+          {
+            "texto": "Cascanueces, casitas con luz y cascabeles a 2,99 € la unidad. Dale a tu Navidad un toque único con Alcampo.es 🎁",
+            "titulo": "Cuantos más, más Navidad 🎄",
+            "dias": 19
+          },
+          {
+            "texto": "Un pueblo iluminado en miniatura con Papá Noel, abetos y un ciervo por 4,99 € la unidad. Encuéntralo en Alcampo.es ✨",
+            "titulo": "Pequeño en tamaño, grande en magia ✨",
+            "dias": 19
+          },
+          {
+            "texto": "👩🏻‍🍳🍗🍚¡Nos encanta el arroz con pollo!\nUna receta para romper la idea de que hacer un buen arroz es difícil\n#Receta #Arroz #Alcampo",
+            "titulo": "",
+            "dias": 13
+          },
+          {
+            "texto": "🎁📮🧑‍🎄¡Estamos deseando recibir tu carta de deseos!\n.#Regalos #Navidad #JuguetesAlcampo #Alcampo",
+            "titulo": "Los juguetes que nos gustan",
+            "dias": 13
+          },
+          {
+            "texto": "Sea para la cena de Nochebuena o para sorprender a alguien, aquí está el jamón que buscas. Solo en Alcampo.es hasta el 24 de diciembre 🐖",
+            "titulo": "El protagonista de la mesa 🎄 · Legado Ibérico Lote De Paleta De Cebo Ibérica (50% Raza Ibérica) 5 - 5,5 Kg Aproximadamente, Con Estuve De Botella De Vino Viña Martín Crianza RiojaLegado Ibérico Lote De Paleta De Cebo Ibérica (50% Raza Ibérica) 5 - 5,5 Kg Aproximadamente, Con Estuve De Botella De Vino Viña Martín Crianza Rioja · Nevadensis Estuche Con 30 Sobres De 100 G. Jamón Gran Reserva (15 Meses) + Taquitos (75 G.) + Hueso De Jamón (280 G.)Nevadensis Estuche Con 30 Sobres De 100 G. Jamón Gran Reserva (15 Meses) + Taquitos (75 G.) + Hueso De Jamón (280 G.) · Sierra Morena Jamón De Bellota Ibérico (100% Raza Ibérica).Sierra Morena Jamón De Bellota Ibérico (100% Raza Ibérica). · Sierra Azuaga Paleta De Cebo Ibérica (50% Raza Ibérica) Sierra Azuaga Pieza De 4 Kilos (Peso Aproximado).Sierra Azuaga Paleta De Cebo Ibérica (50% Raza Ibérica) Sierra Azuaga Pieza De 4 Kilos (Peso Aproximado).",
+            "dias": 11
+          },
+          {
+            "texto": "Que ningún compañero se quede sin su detalle esta Navidad. Descubre las cestas de Alcampo.es y sorprende a tu equipo 🎄",
+            "titulo": "Una Navidad para agradecer 🎁 · Cesta Navidad Lote Estrella Nº1 Gómez Tineo · Cesta Navidad Lote Nº 4 Gómez Tineo · Cesta Navidad Lote Nº 1 Gómez Tineo · Cesta Navidad Lote Nº 2 Gómez Tineo",
+            "dias": 11
+          },
+          {
+            "texto": "🥂✨ ¡Llegan a Alcampo los brindis que más nos gustan!\n🎄 Descubre nuestro nuevo folleto y encuentra una selección de bebidas para brindar por los reencuentros, las celebraciones y todos esos momentos especiales de estas fiestas.\n🛒 ¡Consulta el folleto y aprovecha nuestras ofertas hasta el 31 de diciembre!\n*Disfruta de un consumo responsable. Prohibida la venta de alcohol a menores de 18 años.\n#Alcampo #Navidad ##LosBrindisConAlcampo",
+            "titulo": "Los brindis que nos gustan",
+            "dias": 11
+          },
+          {
+            "texto": "Una buena botella lo cambia todo, en la oficina o en la cena de Nochebuena. Descubre los estuches y lotes de Alcampo.es 🥂",
+            "titulo": "Cune Estuche Con 2 Botellas De Vino Tinto Crianza Con D.o Ca. Rioja Y 2 Copas.Cune Estuche Con 2 Botellas De Vino Tinto Crianza Con D.o Ca. Rioja Y 2 Copas. · Alma Atlántica Estuche Con Vino Blanco Espumoso Albariño, Vino Rosado Espumoso (Méncía) Y Vino Rosado.Alma Atlántica Estuche Con Vino Blanco Espumoso Albariño, Vino Rosado Espumoso (Méncía) Y Vino Rosado. · Martín Códax Vino Espumoso Albariño Con D.o. Rías Baixas Botella De 75 Cl.Martín Códax Vino Espumoso Albariño Con D.o. Rías Baixas Botella De 75 Cl. · Protos 3 Año Estuche Con 2 Botellas De Vino Tinto Crianza Con D.o. Ribera Del Duero + 2 Copas.Protos 3 Año Estuche Con 2 Botellas De Vino Tinto Crianza Con D.o. Ribera Del Duero + 2 Copas. · Azpilicueta Estuche Con 2 Botella De Vino Tinto Crianza Con D.o. Ca. Rioja.Azpilicueta Estuche Con 2 Botella De Vino Tinto Crianza Con D.o. Ca. Rioja.",
+            "dias": 11
+          },
+          {
+            "texto": "🎄✨ ¡La Navidad empieza yaaa!\n🎁 Descubre la decoración que nos gusta y prepárate para llenar tu hogar de espíritu navideño.\n❤️ ¿Eres de los que decoran en noviembre o esperas a diciembre? 👀\n📅 Disponible hasta el al 10 de diciembre en tiendas, web y app Alcampo.es\n#Alcampo #DecoNavidad",
+            "titulo": "Decoración de Navidad",
+            "dias": 11
+          },
+          {
+            "texto": "¡Navidad ON! 🎄✨\nNosotros ya tenemos todo listo para vivir la magia de la Navidad… ¿y tú?\nEncuentra tus favoritos en nuestras tiendas, web y app de Alcampo hasta el 10 de diciembre.\n#Alcampo #Navidad #DecoNavidad",
+            "titulo": "Decoración de Navidad",
+            "dias": 11
+          },
+          {
+            "texto": "Creo, firmemente, creo… ¡que nos encanta la nueva colección de Alcampo! 🎄✨\nTe presentamos a Nostalgic Christmas ❤️\nDisponible en tiendas, web y app Alcampo.es hasta el 10 de diciembre. \n#Alcampo #Navidad #DecoNavidad",
+            "titulo": "Decoración de Navidad",
+            "dias": 11
+          },
+          {
+            "texto": "Déjate envolver por el aroma auténtico en Alcampo.es. Productos de temporada con 50% dto. en la 2ª unidad 🌿",
+            "titulo": "🍂El aroma de la temporada",
+            "dias": 8
+          },
+          {
+            "texto": "Llena tu cesta con productos de temporada y aprovecha el 50% en la 2ª unidad en Alcampo.es 🛒",
+            "titulo": "Maizena Preparado Para Elaborar Flanes Y Natillas Maizena Flanín El Niño 6 X 32 G. · Nescafé Vitalíssimo Café Soluble Natural Con Magnesio 200 G. · Nescafé Café Soluble Descafeinado Con Magnesio, Ayuda A Reducir El Cansancio Y La Fatiga 200 G. · Yogolino De Nestlé Postre Lácteo De Plátano Adaptado Para Bebés, Desde 6 Meses 4 X 100 G. · Lu, Príncipe Mini Galleta Rellenas De Chocolate Pack 4 Uds. 40 G.",
+            "dias": 8
+          },
+          {
+            "texto": "👀¡Ya está aquí el nuevo folleto de Alcampo.es! No te pierdas la 2ª unidad al 50% en productos de otoño.",
+            "titulo": "Maizena Preparado Para Elaborar Flanes Y Natillas Maizena Flanín El Niño 6 X 32 G. · Nescafé Vitalíssimo Café Soluble Natural Con Magnesio 200 G. · Nescafé Café Soluble Descafeinado Con Magnesio, Ayuda A Reducir El Cansancio Y La Fatiga 200 G. · Yogolino De Nestlé Postre Lácteo De Plátano Adaptado Para Bebés, Desde 6 Meses 4 X 100 G. · Lu, Príncipe Mini Galleta Rellenas De Chocolate Pack 4 Uds. 40 G.",
+            "dias": 8
+          },
+          {
+            "texto": "Este otoño, tu cesta se llena de sabor auténtico. Compra online en Alcampo.es y disfruta de la temporada😊",
+            "titulo": "✨Tu 2ª unidad al 50% ✨",
+            "dias": 8
+          },
+          {
+            "texto": "¿Plan para hoy? Pizza Ristorante Prosciutto con un chorrito de aceite Hojiblanca con Alcampo.es 🍕",
+            "titulo": "Tu cena perfecta está aquí 🍕",
+            "dias": 7
+          },
+          {
+            "texto": "Ingredientes de temporada🌿",
+            "titulo": "Los sabores del otoño 🍁",
+            "dias": 7
+          },
+          {
+            "texto": "🛒Compra tus básicos",
+            "titulo": "Tu despensa bien surtida ✅",
+            "dias": 7
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          2,
+          10,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          6,
+          15,
+          0,
+          0,
+          15,
+          8,
+          3,
+          55,
+          14,
+          0,
+          0,
+          46,
+          0
+        ]
+      },
+      {
+        "page_id": "105389699558866",
+        "nombre": "Lidl España",
+        "activos": 167,
+        "cuota": 27,
+        "nuevos": 103,
+        "mediana_dias": 4,
+        "max_dias": 56,
+        "mas_longevo": {
+          "dias": 56,
+          "texto": "Willkommen auf den KANARISCHEN INSELN!🤑\nÄndere das Land in deiner Lidl Plus App und schon profitierst du von Top-Angeboten und exklusiven Coupons 👉 Ein typisch spanisches Produkt gratis bei einem Einkaufswert von 30 €*",
+          "url": "https://www.facebook.com/ads/library/?id=1140582311642466",
+          "id": "1140582311642466"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 99
+          },
+          {
+            "nombre": "Threads",
+            "pct": 50
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 44
+          }
+        ],
+        "creatividades": 54,
+        "alcance_ue": 12176250,
+        "edades": "25 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Welcome to Canary Islands!🤑\nChange the country on your Lidl Plus app and enjoy special vouchers and amazing offers 👉 Get a quintessentially Spanish product for free with a minimum purchase of €30*",
+            "titulo": "Lidl Plus · Welcome to Canary Islands!🤑 · Lidl PLus",
+            "dias": 56
+          },
+          {
+            "texto": "Willkommen auf den KANARISCHEN INSELN!🤑\nÄndere das Land in deiner Lidl Plus App und schon profitierst du von Top-Angeboten und exklusiven Coupons 👉 Ein typisch spanisches Produkt gratis bei einem Einkaufswert von 30 €*",
+            "titulo": "Lidl Plus · Willkommen auf den KANARISCHEN INSELN!🤑 · Lidl PLus",
+            "dias": 56
+          },
+          {
+            "texto": "Sorpréndete de todo lo que puedes encontrar en Lidl.es. Nuevas ofertas online cada semana en Bricolaje, Cocina, Deportes y mucho más.",
+            "titulo": "Esmara® Leggings De Mujer, Efecto Piel. (Marrón, 38) · Lupilu® Cortavientos Infantil (Lila, 98) · Esmara® Pantalones Cortos Vaqueros De Mujer, Talle Medio. (Blanco, 40) · Crivit Zapatillas De Running Para Mujer (Negro, 36) · Crivit Chaleco Funcional De Hombre, Con Elementos Decorativos Reflectantes. (Negro, M(48/5",
+            "dias": 34
+          },
+          {
+            "texto": "Descubre los Megadescuentos ¡Encuéntralos en Lidl.es! 🤑",
+            "titulo": "Silvercrest® Juego De Recipientes Herméticos, 6 Unidades. (Redondo) · Silvercrest® Crepera Xxl »Scm 1500 G1« · Severin Cafetera De Filtro »Ka 9210« · Parkside® Juego De Vasos De Impacto / Adaptador De Atornillador De Impacto / Juego De Arti · Parkside® Casco Forestal",
+            "dias": 32
+          },
+          {
+            "texto": "Megadescuentos en #LidlOnline. ¡Que no se te escapen! 🤩",
+            "titulo": "Crivit Zapatillas De Deporte Para Hombre (Blanco/Negro, 45) · Crivit Zapatillas Deportivas De Mujer (Blanco, 38) · Silvercrest® Crepera Xxl »Scm 1500 G1« · Crivit Chaqueta Funcional De Mujer (Blanco/Naranja, L(44/46)) · Livarno® Tumbona Doble De Jardín",
+            "dias": 32
+          },
+          {
+            "texto": "Megadescuentos en una selección de Productos. ¡Corre que vuelan! 🏃 🤩",
+            "titulo": "Crivit Zapatillas De Deporte Para Hombre (Blanco/Negro, 45) · Crivit Zapatillas Deportivas De Mujer (Blanco, 38) · Silvercrest® Crepera Xxl »Scm 1500 G1« · Crivit Chaqueta Funcional De Mujer (Blanco/Naranja, L(44/46)) · Livarno® Tumbona Doble De Jardín",
+            "dias": 32
+          },
+          {
+            "texto": "Estás a un paso de hacerte con esta maravillosa oferta. ¡Cómprala YA ONLINE antes de que vuele! A un clic y directo a tu casa con Lidl.es",
+            "titulo": "Esmara® Cárdigan De Punto Fino Para Mujer, De Corte Holgado. (Beige, M(42/44)) · Lidl Jersey De Punto Para Mujer (Lidl/Azul/Rojo, L(46/48)) · Lupilu® Calcetines Tipo Sneaker Para Niños, 10 Pares, Con Algodón Orgánico. (Turquesa/Azul · Esmara® Top De Loungewear De Mujer Con Algodón (Beige, L(46/48)) · Esmara® Vestido De Punto Acanalado De Mujer (Verde, L(46/48))",
+            "dias": 32
+          },
+          {
+            "texto": "Lidl abre su nueva tienda en Madrid y próximamente tendremos oportunidades para completar nuestro equipo:\n\nSé parte del #teamlidl desde el día 1 con un equipazo y un muy buen ambiente de trabajo \n\nInfórmate más en empleo.lidl.es, te animamos a ir consultándola regularmente para descubrir las nuevas oportunidades",
+            "titulo": "#TeamLidl",
+            "dias": 30
+          },
+          {
+            "texto": "Lidl abre su nueva tienda en Ordes (La Coruña) y próximamente tendremos oportunidades para completar nuestro equipo:\n\nSé parte del #teamlidl desde el día 1 con un equipazo y un muy buen ambiente de trabajo \n\nInfórmate más en empleo.lidl.es, te animamos a ir consultándola regularmente para descubrir las nuevas oportunidades",
+            "titulo": "#TeamLidl",
+            "dias": 30
+          },
+          {
+            "texto": "Lidl abre su nueva tienda en Fuensalida (Toledo) y próximamente tendremos oportunidades para completar nuestro equipo:\n\nSé parte del #teamlidl desde el día 1 con un equipazo y un muy buen ambiente de trabajo \n\nInfórmate más en empleo.lidl.es, te animamos a ir consultándola regularmente para descubrir las nuevas oportunidades",
+            "titulo": "#TeamLidl",
+            "dias": 30
+          },
+          {
+            "texto": "Lidl abre su nueva tienda en Gijón y próximamente tendremos oportunidades para completar nuestro equipo:\n\nSé parte del #teamlidl desde el día 1 con un equipazo y un muy buen ambiente de trabajo \n\nInfórmate más en empleo.lidl.es, te animamos a ir consultándola regularmente para descubrir las nuevas oportunidades",
+            "titulo": "#TeamLidl",
+            "dias": 30
+          },
+          {
+            "texto": "Tic, tac, tic, tac… Estas ofertas están a punto de agotarse. ¡No te quedes sin ellas! Compra ahora online y te lo llevamos a casa.",
+            "titulo": "Philips Licuadora Viva Collection »Hr1832/00« · Parkside® Robot Cortacésped De 20 V »Pamrs 1000 A1«, Con Batería Y Estación De Carga. · Esmara® Jersey De Punto Para Mujer (Negro, M(42/44)) · Esmara® Vestido De Punto De Mujer (Gris, Xs(34/36)) · Crivit Sudadera Con Capucha Para Mujer (Negro, S(38/40))",
+            "dias": 29
+          },
+          {
+            "texto": "Lidl abre su nueva tienda en Burgos y próximamente tendremos oportunidades para completar nuestro equipo:\n\nSé parte del #teamlidl desde el día 1 con un equipazo y un muy buen ambiente de trabajo \n\nInfórmate más en empleo.lidl.es, te animamos a ir consultándola regularmente para descubrir las nuevas oportunidades",
+            "titulo": "#TeamLidl",
+            "dias": 25
+          },
+          {
+            "texto": "Lidl abre su nueva tienda en Alicante y próximamente tendremos oportunidades para completar nuestro equipo:\n\nSé parte del #teamlidl desde el día 1 con un equipazo y un muy buen ambiente de trabajo \n\nInfórmate más en empleo.lidl.es, te animamos a ir consultándola regularmente para descubrir las nuevas oportunidades",
+            "titulo": "#TeamLidl",
+            "dias": 25
+          },
+          {
+            "texto": "Lidl abre su nueva tienda en Santa Ponça (Mallorca) y próximamente tendremos oportunidades para completar nuestro equipo:\n\nSé parte del #teamlidl desde el día 1 con un equipazo y un muy buen ambiente de trabajo \n\nInfórmate más en empleo.lidl.es, te animamos a ir consultándola regularmente para descubrir las nuevas oportunidades",
+            "titulo": "#TeamLidl",
+            "dias": 25
+          },
+          {
+            "texto": "Un cascanueces que, como cada Navidad, esperaba, paciente, su oportunidad.\nHasta que Lidl se cruzó en su camino, descubriéndole un mundo de magia y de sabor, fruto, sin duda, del destino. \n¿Preparado, tú también, para entrar en este mundo de pasión?\nPorque saber elegir la magia de la Navidad es vivir mejor.\n#ParaUnaNavidadMágica #DescubreLaMagiaDeLidl #LidlValeLaPena",
+            "titulo": "Os presentamos la historia del valiente Niko🎄✨",
+            "dias": 18
+          },
+          {
+            "texto": "Black Week de Lidl 🖤\n\nElige ahorrar en tu compra semanal aprovechando estos y otros descuentazos.",
+            "titulo": "Superfinde XXL 🛒",
+            "dias": 10
+          },
+          {
+            "texto": "Kaixo, Bergara! Ostegun honetan, azaroak 26, zuen Lidl denda berria irekiko dugu Amillaga kalean, 2. zenbakian.\nEta Lidl Plus-eko kidea bazara... zerra alternatibo bat eskuratu ahal izango duzu 17,50 euroren truke. % 50 aurreztuko duzu! Merezi du Lidlek!",
+            "titulo": "Denda berria Bergaran!",
+            "dias": 8
+          },
+          {
+            "texto": "Kaixo, Bergara! Ostegun honetan, azaroak 26, zuen Lidl denda berria irekiko dugu Amillaga kaleko 2. zenbakian.\nOspa ezazue eskaintza ikaragarriekin; adibidez, esne-nahasketaz egindako gazta ondu zati bat 2,55 euroan. Ez galdu aukera! Merezi du Lidlek!",
+            "titulo": "Denda berria Bergaran!",
+            "dias": 8
+          },
+          {
+            "texto": "Hola Villaviciosa! Este jueves 26 de noviembre abrimos tu nueva tienda Lidl en calle Maximino Miyar, 3a\nY si eres de Lidl Plus... puedes llevarte una sierra de sable por 17 euros con 50. Ahorras un 50% Lidl vale la pena",
+            "titulo": "¡Nueva tienda en Villaviciosa!",
+            "dias": 8
+          },
+          {
+            "texto": "Hola Villaviciosa! Este jueves 26 de noviembre abrimos tu nueva tienda Lidl en calle Maximino Miyar, 3a\nCelébralo con ofertas increíbles, como la pechuga de pollo fileteada al ajillo por 2 euros con 79. ¡No te lo pierdas! Lidl vale la pena!",
+            "titulo": "¡Nueva tienda en Villaviciosa!",
+            "dias": 8
+          },
+          {
+            "texto": "Hola Madrid! Este jueves 26 de noviembre abrimos tu nueva tienda Lidl en calle de los Yébenes, 245\nY si eres de Lidl Plus... puedes llevarte una sierra de sable por 17 euros con 50. Ahorras un 50% Lidl vale la pena",
+            "titulo": "¡Nueva tienda en Madrid!",
+            "dias": 8
+          },
+          {
+            "texto": "Hola Madrid! Este jueves 26 de noviembre abrimos tu nueva tienda Lidl en calle de los Yébenes, 245\nCelébralo con ofertas increíbles, como 1 kilo de patata a granel por 1 euros con 15. ¡No te lo pierdas! Lidl vale la pena!",
+            "titulo": "¡Nueva tienda en Madrid!",
+            "dias": 8
+          },
+          {
+            "texto": "🎄✨ Siempre queremos que la Navidad sea perfecta, y este año, con Niko al rescate, ¡va a ser posible! ⁣\n⁣\nPorque descubrir la magia de la Navidad vale la pena.⁣\n⁣\n#ParaUnaNavidadMágica #DescubreLaMagiaDeLidl #LidlValeLaPena",
+            "titulo": "",
+            "dias": 6
+          },
+          {
+            "texto": "¿Aún no has decorado tu árbol de Navidad? Si quieres hacerlo con estas bolas hechas a mano de Lidl Legends, ¡estáte atento! 😏 Pronto sabrás cómo puedes conseguirlas.\n\n#ParaUnaNavidadMágica #DescubreLaMagiaDeLidl #LidlValeLaPena",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "¿Un postre navideño para los peques que además es saludable? 🎄🍓 ¡Sí existe!",
+            "titulo": "Yogur helado navideño",
+            "dias": 5
+          },
+          {
+            "texto": "¡Aprovecha la verdura de temporada! 🥬🥣",
+            "titulo": "Crema de alcachofas",
+            "dias": 5
+          },
+          {
+            "texto": "¿Buscas ideas para sus regalos?🎁\nEn nuestras revistas de juguetes encontrarás propuestas para llenar de ilusión estas fiestas.\n\n#LidlValeLaPena #ParaUnaNavidadMágica",
+            "titulo": "¿Buscas ideas para sus regalos?🎁",
+            "dias": 4
+          },
+          {
+            "texto": "¡Hola Puerto del Rosario! \nDescubre nuestras grandes ofertas en tu tienda Lidl en Puerto del Rosario: C/ Rosas Majoreras,2. A partir del lunes 230 de Noviembre al 6 de Diciembre.Calabacín por 2 euros con 55, el kg y si eres de LP 1 euro con 59, el kg.\n¡No te lo pierdas! Lidl vale la pena!",
+            "titulo": "Folleto semanal",
+            "dias": 1
+          },
+          {
+            "texto": "¡Hola Puerto del Rosario! \nDescubre nuestras grandes ofertas en tu tienda Lidl en Puerto del Rosario: C/ Rosas Majoreras,2. A partir del lunes 30 de Noviembre al 6 de Diciembre.\nLidl vale la pena",
+            "titulo": "Folleto semanal",
+            "dias": 1
+          },
+          {
+            "texto": "Hola Ametlla de Mar! \nDescobreix les nostres grans ofertes a la teva botiga Lidl a l'Ametlla de Mar. Ctra. TV-025 Sector 22-B1. A partir del dilluns 30 de Novembre fins al 6 de Decembre. Tomàquet canari per 1 euro amb 99 el kilo i si ets de LP per 1 euro amb 49, el quilo. \nNo t'ho perdis! Lidl val la pena!",
+            "titulo": "Folleto semanal",
+            "dias": 1
+          },
+          {
+            "texto": "Hola Ametlla de Mar! \nDescobreix les nostres grans ofertes a la teva botiga Lidl a l'Ametlla de Mar: Ctra. TV-025 Sector 22-B1. A partir del dilluns 30 de Novembre fins al 6 de Decembre. \nLidl val la pena",
+            "titulo": "Folleto Semanal",
+            "dias": 1
+          },
+          {
+            "texto": "Hola Villanueva de la Serena! Este jueves 3 de diciembre abrimos tu nueva tienda Lidl en calle Parque Ribera del Guadiana, 1\nY si eres de Lidl Plus... puedes llevarte una sierra de sable por 17 euros con 50. Ahorras un 50% Lidl vale la pena",
+            "titulo": "¡Nueva tienda en Villanueva de la Serena!",
+            "dias": 1
+          },
+          {
+            "texto": "Hola Villanueva de la Serena! Este jueves 3 de diciembre abrimos tu nueva tienda Lidl en calle Parque Ribera del Guadiana, 1\nCelébralo con ofertas increíbles, como la pechuga de pollo fileteada al ajillo por 2 euros con 79. ¡No te lo pierdas! Lidl vale la pena!",
+            "titulo": "¡Nueva tienda en Villanueva de la Serena!",
+            "dias": 1
+          },
+          {
+            "texto": "¡Ya tienes aquí el folleto de la próxima semana! \n\nHaz clic y descubre todas nuestras ofertas y promociones. Cuando las veas no querrás dejar escapar ni una sola.\n\nPorque tener nuestro folleto de siempre en versión digital, estés dónde estés, vale la pena. #LidlValeLaPena 📱✨",
+            "titulo": "Haz clic aquí - Folleto del lunes 30/11 al 6/12",
+            "dias": 1
+          },
+          {
+            "texto": "¡En Lidl ahorrar sí que vale la pena!\n \nDesde el lunes 30/11, aprovecha todas nuestras ofertas. ¡No dejes escapar ninguna!\n \n#LidlValeLaPena",
+            "titulo": "¡En Lidl ahorrar sí que vale la pena!",
+            "dias": 1
+          },
+          {
+            "texto": "Hola Madrid! Este jueves 3 de diciembre abrimos tu nueva tienda Lidl en calle Alcántara2, 59\nY si eres de Lidl Plus... puedes llevarte una sierra de sable por 17 euros con 50. Ahorras un 50% Lidl vale la pena",
+            "titulo": "¡Nueva tienda en Madrid!",
+            "dias": 1
+          },
+          {
+            "texto": "Hola Madrid! Este jueves 3 de diciembre abrimos tu nueva tienda Lidl en calle Alcántara2, 59\nCelébralo con ofertas increíbles, como la Barra de pan campera de 250 grs por 49 céntimos. ¡No te lo pierdas! Lidl vale la pena!",
+            "titulo": "¡Nueva tienda en Madrid!",
+            "dias": 1
+          },
+          {
+            "texto": "¡Para ti y toda tu familia! Este invierno con Crivit todo listo para la nieve ❄️",
+            "titulo": "Crivit Chaqueta De Freeride Para Mujer. (L(46/48)) · Crivit Casco De Esquí Y Snowboard Con Visera Fotocromática. (Xl/Xl, Gris Oscuro) · Crivit Ropa Interior Térmica Sin Costuras Infantil (Rosa, 146/152) · Crivit Guantes De Esquí Para Hombre Y Mujer. (Negro, 7,5) · Crivit Pantalón De Freeride (Señoras, 36)",
+            "dias": 1
+          },
+          {
+            "texto": "Crivit, encuentra el total outfit para esta temporada de Esquí ⛷️",
+            "titulo": "Crivit Chaqueta De Freeride Para Mujer. (L(46/48)) · Crivit Casco De Esquí Y Snowboard Con Visera Fotocromática. (Xl/Xl, Gris Oscuro) · Crivit Ropa Interior Térmica Sin Costuras Infantil (Rosa, 146/152) · Crivit Guantes De Esquí Para Hombre Y Mujer. (Negro, 7,5) · Crivit Pantalón De Freeride (Señoras, 36)",
+            "dias": 1
+          }
+        ],
+        "serie_30d": [
+          4,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          18,
+          0,
+          1,
+          3,
+          21,
+          0,
+          0,
+          78,
+          0
+        ]
+      },
+      {
+        "page_id": "438805149591701",
+        "nombre": "Aldi Supermercados",
+        "activos": 126,
+        "cuota": 20,
+        "nuevos": 123,
+        "mediana_dias": 4,
+        "max_dias": 10,
+        "mas_longevo": {
+          "dias": 10,
+          "texto": "Querido vecino. Las novedades del Bazar son los miércoles y sábados, pero te esperamos cada día en C/ Córdoba s/n.",
+          "url": "https://www.facebook.com/ads/library/?id=1068830176168952",
+          "id": "1068830176168952"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 99
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 10
+          },
+          {
+            "nombre": "Threads",
+            "pct": 10
+          }
+        ],
+        "creatividades": 41,
+        "alcance_ue": 6298425,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Querido vecino. Las novedades del Bazar son los miércoles y sábados, pero te esperamos cada día en C/ Córdoba s/n.",
+            "titulo": "ALDI en Coria del Río",
+            "dias": 10
+          },
+          {
+            "texto": "Querida vecina, si necesitas cualquier cosa, estamos en C/ Córdoba s/n, Coria del Río. Tenemos ganas de conocerte.",
+            "titulo": "ALDI en Coria del Río",
+            "dias": 10
+          },
+          {
+            "texto": "Queridos vecinos. Podéis encontrar las mejores frutas y verduras en Calle Picaña, 51, Torrent. Sea la temporada que sea.",
+            "titulo": "ALDI en Torrent.",
+            "dias": 10
+          },
+          {
+            "texto": "🧀 Dale un toque gourmet a tus aperitivos con el queso curado de oveja Special por solo 3,79€ en ALDI.",
+            "titulo": "🧀 Queso de oveja por 3,79€",
+            "dias": 7
+          },
+          {
+            "texto": "🍽️ De los aperitivos al postre, encuentra todo lo que necesitas para preparar una comida muy Special. ¡Ver el folleto digital!",
+            "titulo": "🛒 ¡Descubre el folleto Special de ALDI! · 🍽️ Tu mesa merece un toque Special · 💙 Nuevo folleto semana de ALDI",
+            "dias": 7
+          },
+          {
+            "texto": "🐚 Dale un toque gourmet a tus comidas con la vieira con coral Special por solo 7,99€ en ALDI.",
+            "titulo": "🐚 Vieira con coral por 7,99€",
+            "dias": 7
+          },
+          {
+            "texto": "✨ Boquerones o aceitunas rellenas de origen cantábrico. ¡Descúbrelo en el folleto digital Special de ALDI por solo 2,99€!",
+            "titulo": "🍽️ Un aperitivo muy Special",
+            "dias": 7
+          },
+          {
+            "texto": "😋 Dale un toque gourmet a tus postres con las bandas Special de ALDI por solo 7,99€. ¡Ver ahora!",
+            "titulo": "🍰 Bandas dulces por 7,99€",
+            "dias": 7
+          },
+          {
+            "texto": "😍 Una buena tabla de quesos siempre es un buen plan. ¡Descubre el queso curado de oveja Special de ALDI!",
+            "titulo": "🧀 ¡Descubre los quesos Special! · 🧀 Queso de oveja por 3,99€",
+            "dias": 7
+          },
+          {
+            "texto": "Cuando compras muy bien por muy poco, te sientes bien. Cuando además lo haces al lado de casa ¡te sientes aún mejor! Te esperamos el 2 de diciembre en Torrevieja - La Hoya (Avda. Canónigo Antonio Pamies Andreu, 32-34) con nuestras ofertazas de bienvenida, una bolsa de regalo y nuestros brazos abiertos.​",
+            "titulo": "",
+            "dias": 6
+          },
+          {
+            "texto": "PUBLI ✨ Encontrar calidad gourmet a precios tan sorprendentes parecía imposible… pero con @aldi.espana todo es posible: tostada con salmón ahumado y crema de queso de cabra con higos Special, kiwi fresquito y un panettone Special que es una auténtica maravilla. 🥝🥖🧀🐟 Un lujo al alcance de todos para premiarme después de mi rutina matutina 😂. ¿Con cuál de estos caprichos empezaríais vosotros el día? ☕✨\n\n#ALDI #ALDISpecial #CarmenLomana #DesayunoGourmet #MorningRoutine Lifestyle Foodie DesayunoSaludable GourmetLife BreakfastGoals RutinaMañanera CalidadALDI 💖🥂",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "Esas veces que SOLO vas a comprar un producto, el de delante de la cola se ha llevado medio ALDI… y no sabes cómo pedirle que te deje pasar. ​",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "Querida vecina. Si buscas marcas con sabores que no se olvidan, las puedes encontrar en Calle Mayor, 1, Puente Tocinos.",
+            "titulo": "ALDI en Puente Tocinos.",
+            "dias": 5
+          },
+          {
+            "texto": "💙 ¡Una diversión de miedo! Descubre la muñeca Monster High por 9,99€ en ALDI.",
+            "titulo": "💙 ¡Diversión monstruosamente genial!",
+            "dias": 4
+          },
+          {
+            "texto": "✨ ¡Cuando se apaga la luz, empieza la magia! Libro que brilla en la oscuridad por 4,99€ en ALDI.",
+            "titulo": "✨ ¡Historias con luz propia!",
+            "dias": 4
+          },
+          {
+            "texto": "🔔 ¡Llamadas, mensajes, recordatorios y mucho más! Descubre el reloj infantil de ALDI.",
+            "titulo": "📱 ¡Conectados a cada momento! · 💙 ¡Tecnología para los peques por 21,99€!",
+            "dias": 4
+          },
+          {
+            "texto": "🎁 ¡Esta Navidad, la ilusión viene a lo grande! Descubre el catálogo digital de ALDI.",
+            "titulo": "✨ ¡Esta Navidad, todo es posible!",
+            "dias": 4
+          },
+          {
+            "texto": "🧩 ¡La diversión encaja a la perfección! Puzle de 1000 piezas por 6,99€ en ALDI. ¡Descúbrelo ahora!",
+            "titulo": "🧩 Puzzle por 6,99€ en ALDI",
+            "dias": 4
+          },
+          {
+            "texto": "✨ Imaginar, crear y aprender jugando. ¡Descubre el catálogo de juguetes de ALDI! 🎁 ¡Esta Navidad, la ilusión viene a lo grande! Descubre el catálogo digital de ALDI.",
+            "titulo": "🎁 ¡El catálogo de juguetes ya está aquí! · ✨ ¡Esta Navidad, todo es posible!",
+            "dias": 4
+          },
+          {
+            "texto": "🥒 ¡Frescura y ahorro para tu día a día! Calabacín de origen nacional por solo 1,09€/kg. 💙 ¡Descúbrelo en el folleto digital de ALDI!",
+            "titulo": "🥒 Calabacín por solo 1,09€/kg en ALDI",
+            "dias": 4
+          },
+          {
+            "texto": "🍏 ¡Frescura y ahorro en cada bocado! Manzana Golden de origen nacional por solo 1,50€/kg. 💙 ¡Descúbrela en el folleto digital de ALDI!",
+            "titulo": "🍏 ¡Manzana Golden por 1,50€/kg!",
+            "dias": 4
+          },
+          {
+            "texto": "✨ ¡Qué poco cuesta comprar bien! Descubre productos gourmet, frescos y muchas novedades en el folleto digital de ALDI.",
+            "titulo": "📖 ¡Descubre el folleto digital de ALDI! · 💙 Máxima frescura. Mínimo precio. Es de ALDI · ✨ ¿Calidad gourmet al mejor precio? En ALDI todo es posible. · 📉 Somos el súper que más baja los precios de los frescos · 💙 Nuevo folleto semana de ALDI",
+            "dias": 4
+          },
+          {
+            "texto": "🥩 ¡Calidad y precio en su punto! Disfruta de la tira de costilla de cerdo de origen nacional por solo 5,25€ en ALDI. 💙",
+            "titulo": "🥩 Tira de costilla de cerdo por 5,25€",
+            "dias": 4
+          },
+          {
+            "texto": "✨ ¡Un reloj inteligente lleno de posibilidades! Recibe mensajes y contesta llamadas por 19,99€. ¡Solo en ALDI!",
+            "titulo": "💙 ¡Tecnología para los peques por 19,99€!",
+            "dias": 4
+          },
+          {
+            "texto": "🦪 ¡Calidad y precio en su punto! Disfruta del mejillón cocido por solo 3,39€ en ALDI. 💙 ¡Descúbrelo en el folleto digital!",
+            "titulo": "🦪 ¡Mejillón cocido por 3,39€!",
+            "dias": 4
+          },
+          {
+            "texto": "Cuando compras muy bien por muy poco, te sientes bien. Cuando además lo haces al lado de casa ¡te sientes aún mejor! Te esperamos el 2 de diciembre en Moncada (C/ Sevilla, 17) con nuestras ofertazas de bienvenida, una bolsa de regalo y nuestros brazos abiertos.",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "Querida vecina, si necesitas cualquier cosa, estamos en Urbanización Torreblanca, 156. Tenemos ganas de conocerte. Nuevo ALDI cerca de tu casa",
+            "titulo": "Nuevo ALDI en Utebo. · Nuevo ALDI cerca de tu casa",
+            "dias": 4
+          },
+          {
+            "texto": "Nunca imaginamos verla morena. \nNi que el salmón le gustara tanto. \nPero es que con ALDI todo es posible.",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "Querido vecino. Las novedades del Bazar son los miércoles y sábados, pero te esperamos cada día en P.º de María Agustín, 40.",
+            "titulo": "ALDI en Zaragoza.",
+            "dias": 4
+          },
+          {
+            "texto": "Querido vecino. Las novedades del Bazar son los miércoles y sábados, pero te esperamos cada día en Av. el Príncipe, 61.",
+            "titulo": "ALDI en Alcantarilla",
+            "dias": 4
+          },
+          {
+            "texto": "Un día pilotos de dron, otro exploradores del espacio o campeones de dardos. 🎯🚀 Participa y gana este pack de 7 juguetes.\nPara participar: Completa un breve formulario y acepta la suscripción a nuestra newsletter.",
+            "titulo": "7 juguetes, mil aventuras 🤩",
+            "dias": 2
+          },
+          {
+            "texto": "💙 ¡Comodidad y diversión al mejor precio! Sudadera polar júnior por solo 13,99€ en ALDI. ¡Ver ahora!",
+            "titulo": "❄️ ¡Que el frío no pare la diversión! · 💙 ¡Sudadera polar por 13,99€!",
+            "dias": 2
+          },
+          {
+            "texto": "❄️ ¡Que el frío no te frene! Equípate para tus aventuras en la nieve con la ropa térmica de esquí de ALDI. 💙 ¡Descúbrela en el folleto digital!",
+            "titulo": "❄️ ¡Equípate para el frío con ALDI!",
+            "dias": 2
+          },
+          {
+            "texto": "💙 ¡Comodidad y diversión al mejor precio! Sudadera polar júnior por solo 12,99€ en ALDI. ¡Ver ahora!",
+            "titulo": "💙 ¡Sudadera polar por 12,99€!",
+            "dias": 2
+          },
+          {
+            "texto": "🧸 ¡Dulces sueños a un precio que enamora! Descubre el pijama licencia infantil 100% algodón por solo 7,99€ en ALDI. 💙",
+            "titulo": "🧸 ¡Pijama infantil por 7,99€!",
+            "dias": 2
+          },
+          {
+            "texto": "🧸 ¡Tan cómoda que no querrás quitártela! Descubre la manta sudadera oversize por solo 11,99€ en ALDI. 💙",
+            "titulo": "🧸 ¡Manta sudadera por 11,99€!",
+            "dias": 2
+          },
+          {
+            "texto": "Cuando compras muy bien por muy poco, te sientes bien. Cuando además lo haces al lado de casa ¡te sientes aún mejor! Te esperamos el 2 de diciembre en Parque Venecia (Avenida Tiziano, 6) con nuestras ofertazas de bienvenida, una bolsa de regalo y nuestros brazos abiertos.​",
+            "titulo": "Estamos en Av. Tiziano, 6, Zaragoza",
+            "dias": 1
+          },
+          {
+            "texto": "Tu fin de semana de ski empieza el miércoles en el bazar. ​\n​\nHazte con una de nuestras chaquetas con capucha por 29.99€ y con nuestros calentadores de mano recargables por 9.99€ del 2 al 5 de diciembre.",
+            "titulo": "",
+            "dias": 1
+          },
+          {
+            "texto": "Cuando compras muy bien por muy poco, te sientes bien. Cuando además lo haces al lado de casa ¡te sientes aún mejor! Te esperamos el 2 de diciembre en Playa Paraíso (Calle El Horno, 28) con nuestras ofertazas de bienvenida, una bolsa de regalo y nuestros brazos abiertos.",
+            "titulo": "Te esperamos el 2 de diciembre en Playa Paraíso (Calle El Horno, 28)",
+            "dias": 1
+          },
+          {
+            "texto": "When you shop really well for very little, you feel good. But when you can do all this close to home, you feel even better! We look forward to welcoming you on 2 December in Playa Paraíso (Calle El Horno, 28), with our opening special offers, a free bag and open arms.",
+            "titulo": "We look forward to welcoming you on 2 December in Playa Paraíso (Calle El Horno, 28)",
+            "dias": 1
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          18,
+          1,
+          3,
+          68,
+          3,
+          25,
+          5,
+          0
+        ]
+      },
+      {
+        "page_id": "119282808161119",
+        "nombre": "Carrefour",
+        "activos": 71,
+        "cuota": 11,
+        "nuevos": 36,
+        "mediana_dias": 7,
+        "max_dias": 273,
+        "mas_longevo": {
+          "dias": 273,
+          "texto": "¡Equípate en nuestras secciones y aprovecha la gran variedad de artículos!",
+          "url": "https://www.facebook.com/ads/library/?id=1690148519083480",
+          "id": "1690148519083480"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 97
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 97
+          },
+          {
+            "nombre": "Threads",
+            "pct": 7
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 1
+          },
+          {
+            "nombre": "Messenger",
+            "pct": 1
+          }
+        ],
+        "creatividades": 28,
+        "alcance_ue": 15018547,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "¡Equípate en nuestras secciones y aprovecha la gran variedad de artículos!",
+            "titulo": "Epson - Cartucho T580400 Amarillo · Juego De Tren De Madera M&d · Set De Comiditas Snacks & Sweets Food Cart 19350 (52 Pcs) (openbox) · Clearone Versa Mediabar (camara 4k 110 Grados E-ptz + 4 Micros Intregrados + Speaker Usb Y Bt (910-2200-001) · Frigorifico Combipkm Kg320nfix",
+            "dias": 273
+          },
+          {
+            "texto": "Carrefour: ofertas en electrónica, moda, hogar, informática y mucho más",
+            "titulo": "Epson - Cartucho T580400 Amarillo · Juego De Tren De Madera M&d · Set De Comiditas Snacks & Sweets Food Cart 19350 (52 Pcs) (openbox) · Clearone Versa Mediabar (camara 4k 110 Grados E-ptz + 4 Micros Intregrados + Speaker Usb Y Bt (910-2200-001) · Frigorifico Combipkm Kg320nfix",
+            "dias": 273
+          },
+          {
+            "texto": "Disfruta de ofertas en moda, electrodomésticos, electrónica, hogar, informática y más",
+            "titulo": "Epson - Cartucho T580400 Amarillo · Juego De Tren De Madera M&d · Set De Comiditas Snacks & Sweets Food Cart 19350 (52 Pcs) (openbox) · Clearone Versa Mediabar (camara 4k 110 Grados E-ptz + 4 Micros Intregrados + Speaker Usb Y Bt (910-2200-001) · Frigorifico Combipkm Kg320nfix",
+            "dias": 273
+          },
+          {
+            "texto": "Descubre la gran variedad de productos de electrónica, electrodomésticos, informática y mucho más",
+            "titulo": "Epson - Cartucho T580400 Amarillo · Juego De Tren De Madera M&d · Set De Comiditas Snacks & Sweets Food Cart 19350 (52 Pcs) (openbox) · Clearone Versa Mediabar (camara 4k 110 Grados E-ptz + 4 Micros Intregrados + Speaker Usb Y Bt (910-2200-001) · Frigorifico Combipkm Kg320nfix",
+            "dias": 258
+          },
+          {
+            "texto": "¿Buscas un negocio seguro? Abre tu Carrefour Express y lidera las ventas por m². ¡Contáctanos hoy! 🛒",
+            "titulo": "Emprende-Carrefour Express",
+            "dias": 153
+          },
+          {
+            "texto": "¿Te quedaste a medio camino? 👀 Los planes importantes no esperan: esa reforma del baño, cambiar de coche, el viaje que llevas años posponiendo o los estudios que quieres empezar. 🚀 Retoma tu solicitud de préstamo en el punto en el que la dejaste y dale forma a ese proyecto 🙌 ¡No dejes tus planes para después!💭✨",
+            "titulo": "",
+            "dias": 57
+          },
+          {
+            "texto": "El siguiente PASSO es tuyo. 🚀 Haz realidad tus proyectos con tu préstamo preautorizado de hasta 24.000€.💳 el momento es ahora. ✨",
+            "titulo": "Solicítalo ya aquí 👉🏻",
+            "dias": 57
+          },
+          {
+            "texto": "Haz realidad tus planes 💫 Con ClubPASS, accede a un préstamo de hasta 30.000€ y da el paso hacia lo que quieres conseguir 💳 ¡Hoy es el momento de empezar! 💥",
+            "titulo": "Solicítalo ya aquí 👉🏻",
+            "dias": 57
+          },
+          {
+            "texto": "🛁 ¡Renueva tu baño con Benetton! Suma 1 punto por cada 20€ y consigue toallas y albornoces desde 3€ con 10 puntos. ✨",
+            "titulo": "¡Renueva tu baño!",
+            "dias": 36
+          },
+          {
+            "texto": "🎄 ¡Compra bien esta Navidad en Carrefour! 🎁 Descubre nuestras cestas navideñas desde 11,49 € y sorprende con sabor. ✨",
+            "titulo": "Cestas para comprar bien",
+            "dias": 32
+          },
+          {
+            "texto": "Acolchado, suave y con un toque de seda. Descubre Scottex Seda Acolchado, pensado para tu confort.",
+            "titulo": "Un extra de confort",
+            "dias": 14
+          },
+          {
+            "texto": "Autónomo, ¡PASSA a ahorrar MASS! 💳 💼 Solicita tu Tarjeta ClubPASS Negocios y acumula el 3% de tus compras en Carrefour. 🛒 🚀. Disfruta además de todas las ventajas y servicios pensados para hacerte más fácil el día a día. 🙌",
+            "titulo": "✨ ¡Solicítala ya! 📲 🎯",
+            "dias": 8
+          },
+          {
+            "texto": "Aprovecha las mejores ofertas y vive el Black Friday con Hisense",
+            "titulo": "Promo Black Friday Hisense",
+            "dias": 8
+          },
+          {
+            "texto": "Black Friday ya está aquí: llévate la tablet que se siente como el papel. TCL NXTPAPER, ahora en oferta.",
+            "titulo": "Black Friday NXTPAPER",
+            "dias": 8
+          },
+          {
+            "texto": "Este Black Friday, tu salón se llena de color con la TCL T69C QLED. Cine en casa con Google TV y imagen 4K.",
+            "titulo": "TCL T69C QLED: cine en casa · Ofertas Black Friday",
+            "dias": 8
+          },
+          {
+            "texto": "Love is in the Air... Fryer! Descubre ya la gama BUITONI Air Fryer Pizza. Encuéntrala en Carrefour.",
+            "titulo": "BUITONI Air Fryer Pizza",
+            "dias": 7
+          },
+          {
+            "texto": "Hay planes que saben mejor con tus marcas favoritas. Este Black Friday, hazte con ellas al mejor precio.",
+            "titulo": "Tus favoritas, de oferta",
+            "dias": 7
+          },
+          {
+            "texto": "🎄 ¡Esta Navidad, compra bien en Carrefour! Descubre nuestras ofertas y prepara unas fiestas llenas de sabor y ahorro. 🛒✨",
+            "titulo": "¡Compra bien esta Navidad!",
+            "dias": 7
+          },
+          {
+            "texto": "📲 ¡No te pierdas ningún folleto! Descubre las ofertas, tus favoritos y las listas de tienda en la app Mi Carrefour.",
+            "titulo": "Descubre el folleto digital",
+            "dias": 7
+          },
+          {
+            "texto": "🎄 ¡Compra bien esta Navidad en Carrefour.es! Aprovecha el 3x2 en productos seleccionados de alimentación hasta el 10/12.",
+            "titulo": "3x2 Especial Navidad",
+            "dias": 7
+          },
+          {
+            "texto": "🍝 Nuestros gnocchi #CarrefourExtra están listos en minutos, ¡y además son aptos para airfryer! ⏱️✨\n\n¿Cuál te apetece más?\n\n👍 Con setas y sabor a trufa\n❤️ Calabaza\n\n#MarcaDeCarrefour",
+            "titulo": "",
+            "dias": 2
+          },
+          {
+            "texto": "publi. 👀 OJO a este TRUCAZO para hacer pil pil que me enseñó Martín Berasategui, con receta incluida: \n\n👉🏻 COCOCHAS DE BACALAO AL PIL PIL, melosas y con una salsa de las que no quieres que se acaben. Yo aprendí esta receta con 19 años y me sigue FLIPANDO. \n\nTe cuento cómo prepararla paso a paso:\n\n1️⃣ Echamos aceite de oliva generoso con el ajo picado. Como decía Martín, cuando el ajo empiece a bailar… es el momento de añadir las cocochas con un poquito de sal.\n2️⃣ Cocinamos ligeramente y colamos, pero NO tiramos ese aceite: es oro para montar nuestro pil pil.\n3️⃣ Volvemos a poner las cocochas en la sartén y añadimos un poquito de hielo pilé. Esa agua fría hará que la gelatina de la cococha salga hacia fuera. Aquí empieza la magia 😎\n4️⃣ Con la gelatina fuera, vamos añadiendo el aceite POCO A POCO hasta que el pil pil monte. Al final, añadimos perejil fresco recién picado.\n\nEsta es una de esas recetas de toda la vida que siempre sorprenden… y queda espectacular. Además, con muy pocos ingredientes 😉 Solo necesitas: cocochas de bacalao frescas, aceite de oliva, ajo, sal, un poquito de hielo pilé y perejil fresco. Yo lo he encontrado todo en mi @carrefoures de confianza. \n\n👨‍🍳 Truco del chef: en el pil pil, la salsa la hace la gelatina del propio pescado. Si la ayudas a salir con un toque de frío y tienes paciencia con el aceite, no necesitas nada más.\n\nOs juro que, más de 30 años después, estas cocochas me siguen poniendo la piel de gallina 🤤🤤 Un abrazo desde aquí a mi maestro!! Martín Berasategui!!\n\nPrueba este truco en casa y cuéntame en comentarios: ¿sabías lo del hielo?",
+            "titulo": "",
+            "dias": 1
+          },
+          {
+            "texto": "⭐¡Únete a nuestra Comunidad Privada de Act for food de #ELCLUBCARREFOUR y PARTICIPA en nuestro SORTEO de #LunesMolones para llevarte este lote de productos junto a un frigorífico Combi Midea ✨\n\nSigues estos pasos\n\n✔️ Únete 👉https://www.facebook.com/groups/clubcarrefourcomermejor\n✔️ Sigue a Carrefour\n✔️ Dale me gusta.\n✔️ Comenta con #LunesMolones\n✔️ Menciona a un amig@ en tu comentario. Cada amigo diferente es una participación.\n\nFecha fin de sorteo: 06/12/2026\n\nBBLL👉🏼 https://l1nq.com/xvyg6iw\n⚠️RECUERDA⚠️: Nunca te pediremos datos bancarios ni pinchar en links. No caigas en comunicaciones falsas.\nTenemos sorteos semanales para ti y miles de ofertas ¿Vienes?",
+            "titulo": "",
+            "dias": 1
+          },
+          {
+            "texto": "¡Celebra la Navidad ahorrando MASS con ClubPASS! 🐪 🎄 Solicita tu tarjeta y llévate 20€ de regalo en tu ChequeAhorro. 💳 ¡Disfruta de la Navidad comprando bien! 🎅🏼",
+            "titulo": "👉 ¡Solicítala ya!",
+            "dias": 1
+          },
+          {
+            "texto": "¡Que esta Navidad no se quede ningún regalo en tu lista! 🎁🎄 Solicita tu Tarjeta ClubPASS y aplaza GRATIS tus compras en Carrefour 3 meses sin intereses. 💳 ¡Celebra la Navidad comprando bien! ✨",
+            "titulo": "💳 ¡Celebra la Navidad comprando bien! ✨",
+            "dias": 1
+          },
+          {
+            "texto": "🔥SORTEAZO🔥\n\n✨¡Participa y llévate una de estas dos colecciones ULTRAPREMIUM del 30 aniversario de POKÉMON!\n\n¿Qué tienes que hacer? 👇🏻\n\n✅ Síguenos\n✅ Dale a ME GUSTA\n✅ Menciona a un amigo. Puedes mencionar a tantos\namig@s diferentes como quieras en cada comentario.\n\n¡¡Participa hasta el 13/12/2026!!\n\nBBLL 👉🏼 https://bit.ly/3U0A6RZ",
+            "titulo": "",
+            "dias": 1
+          },
+          {
+            "texto": "¿Te apetece pizza? Prueba la gama BUITONI Air Fryer Pizza y disfruta de cada bocado. Disponible en Carrefour. Love is in the Air... Fryer! Descubre ya la gama BUITONI Air Fryer Pizza. Encuéntrala en Carrefour.",
+            "titulo": "BUITONI Air Fryer Pizza",
+            "dias": 1
+          },
+          {
+            "texto": "¡Compra bien también online en Carrefour! Disfruta de gastos de envío desde 0,99€ y GRATIS en compras superiores a 140€. 💙",
+            "titulo": "Compra bien en Carrefour.es",
+            "dias": 1
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          17,
+          0,
+          0,
+          0,
+          0,
+          1,
+          18,
+          0
+        ]
+      },
+      {
+        "page_id": "132591756789822",
+        "nombre": "Eroski",
+        "activos": 49,
+        "cuota": 8,
+        "nuevos": 16,
+        "mediana_dias": 61,
+        "max_dias": 285,
+        "mas_longevo": {
+          "dias": 285,
+          "texto": "📈 Invierte en un sector seguro y rentable.\n\nLa alimentación es una apuesta segura.\nHazlo con una franquicia reconocida y premiada.\n\n🏆 Mejor franquiciador del año\n🏆 Mejor franquiciado del año\n\nCon EROSKI no empiezas solo, empiezas con experiencia, método y apoyo constante.\n\n👉 Solicita información y descubre cómo abrir tu tienda.",
+          "url": "https://www.facebook.com/ads/library/?id=1421607012796007",
+          "id": "1421607012796007"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 100
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 96
+          },
+          {
+            "nombre": "Threads",
+            "pct": 61
+          },
+          {
+            "nombre": "Audience Network",
+            "pct": 57
+          },
+          {
+            "nombre": "Messenger",
+            "pct": 57
+          }
+        ],
+        "creatividades": 26,
+        "alcance_ue": 8037838,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "📈 Invierte en un sector seguro y rentable.\n\nLa alimentación es una apuesta segura.\nHazlo con una franquicia reconocida y premiada.\n\n🏆 Mejor franquiciador del año\n🏆 Mejor franquiciado del año\n\nCon EROSKI no empiezas solo, empiezas con experiencia, método y apoyo constante.\n\n👉 Solicita información y descubre cómo abrir tu tienda.",
+            "titulo": "Abre tu propio supermercado 🛒▶️",
+            "dias": 285
+          },
+          {
+            "texto": "\"📈 Invierte en un sector que nunca se detiene.\n\nLa alimentación es una apuesta segura.\nHazlo con una franquicia reconocida y premiada.\n\n🏆 Mejor franquiciador del año\n🏆 Mejor franquiciado del año\n\nCon EROSKI no empiezas solo, empiezas con experiencia, método y apoyo constante.\n\n👉 Solicita información y descubre cómo abrir tu tienda.\" 📈 Invierte en un sector seguro y rentable.\n\nLa alimentación es una apuesta segura.\nHazlo con una franquicia reconocida y premiada.\n\n🏆 Mejor franquiciador del año\n🏆 Mejor franquiciado del año\n\nCon EROSKI no empiezas solo, empiezas con experiencia, método y apoyo constante.\n\n👉 Solicita información y descubre cómo abrir tu tienda.",
+            "titulo": "Abre tu propio supermercado 🛒▶️",
+            "dias": 285
+          },
+          {
+            "texto": "🏆 ¡Cinco premios y un modelo ganador: el de nuestras franquicias EROSKI!\nPor quinto año consecutivo, EROSKI Franquicias ha sido reconocida por los consumidores como Mejor Franquicia del Año, dentro de los Premios Comercio del Año 2026, junto a otros cuatro galardones que consolidan nuestro liderazgo:\n🥇 Mejor Supermercado Online\n🥇 Productos Frescos\n🥇 Hipermercados\n🥇 Supermercados de Proximidad\n🥇 Franquicias\nUn reconocimiento que confirma la fuerza de nuestro modelo, basado en la rentabilidad, la cercanía y la sostenibilidad.\nCon más de 600 establecimientos en España y 47 años de experiencia en franquicias, seguimos creciendo junto a personas emprendedoras como tú.\n 👉 Descubre cómo abrir tu tienda EROSKI y forma parte de una marca premiada por los consumidores.",
+            "titulo": "👉 Abre tu supermercado Eroski",
+            "dias": 186
+          },
+          {
+            "texto": "🛒 ¿Quieres abrir tu propio supermercado EROSKI? 🛒 \nInvierte en EROSKI Franquicias, un sector 📈 en pleno crecimiento. \n🏆 Premio a la mejor franquicia de supermercados del año. 🏆 \nCon el respaldo de 45 años de experiencia. 💪 \nSolicita información AHORA",
+            "titulo": "Crece con un sector en auge 📈 · Abre tu propio supermercado 🛒▶️",
+            "dias": 186
+          },
+          {
+            "texto": "🏆 EROSKI triunfa en los Premios Nacionales de la Franquicia 🏆\n🏅 Mejor franquiciador del año\n🏅 Mejor franquiciado del año\n\nEste reconocimiento no solo premia nuestra trayectoria, sino que confirma que nuestro modelo de franquicia funciona y hace crecer a quienes se suman.\n\n🚀 ¿Quieres abrir tu propia tienda?\nHazlo con el respaldo de una marca líder que apuesta por ti desde el primer día.\n\n✔️ Formación personalizada desde el inicio\n✔️ Acompañamiento continuo en tu día a día\n✔️ Modelo rentable, innovador y con valores cooperativos\n\n🌟 Da el paso hacia tu futuro con EROSKI Franquicias.\n🔗 Solicita información hoy y empieza a emprender con garantías.",
+            "titulo": "Abre tu propio supermercado Eroski",
+            "dias": 186
+          },
+          {
+            "texto": "¿Quieres saber cómo se sienten nuestros franquiciados? 💪\nComo parte de la familia EROSKI, muchos han transformado su vida profesional gestionando un supermercado de confianza, cercano y rentable.\n📈 Sin necesidad de experiencia previa en alimentación.\n🤝 Con el respaldo de una gran marca cooperativa.\n🏬 Y con un modelo de negocio probado y en constante crecimiento.\n\nDescubre en este vídeo cómo un local vacío puede convertirse en un supermercado lleno de vida… y de oportunidades.\n\n👉 Da el paso. Únete a la red de franquicias EROSKI.\n👇 ¡Infórmate ahora!",
+            "titulo": "Abre tu propio supermercado 🛒▶️",
+            "dias": 186
+          },
+          {
+            "texto": "Abre tu EROSKI con formación continua y un modelo de éxito premiado nacionalmente.",
+            "titulo": "🚀 Sé el dueño de tu futuro hoy",
+            "dias": 184
+          },
+          {
+            "texto": "¿Tienes un local vacío y te preocupa verlo cerrado? EROSKI lo convierte en un supermercado y tu disfrutas de ingresos estables. Nuestro equipo se ocupa de todas las gestiones. Da el paso hoy y vuelve a ver tu espacio lleno de vida y vecinos satisfechos. Contáctanos y descubre las ventajas.",
+            "titulo": "Solicita información ➡️➡️",
+            "dias": 145
+          },
+          {
+            "texto": "🔑 ¿Tienes un local vacío y te preocupa verlo cerrado? EROSKI lo convierte en un supermercado y tu disfrutas de ingresos estables. Nuestro equipo se ocupa de todas las gestiones. Da el paso hoy y vuelve a ver tu espacio lleno de vida y vecinos satisfechos. Contáctanos y descubre las ventajas.",
+            "titulo": "Solicita información Ahora 🔑",
+            "dias": 144
+          },
+          {
+            "texto": "Ahorra con el apartado de \"Más promociones\" siendo de EROSKI club",
+            "titulo": "Eroski",
+            "dias": 61
+          },
+          {
+            "texto": "Aprovecha los vales personalizados y ofertas exclusivas siendo de EROSKI club",
+            "titulo": "Eroski",
+            "dias": 61
+          },
+          {
+            "texto": "¿Necesitas algo urgente? 👼\nHaz tu compra por WhatsApp, recíbelo en 1 hora ⏱️\nUn servicio pensado para esos momentos en los que lo necesitas ya 🪄\n\nSolo en Bilbao ✨\n25% de descuento en las 3 primeras compras 💥\n \n ¡Toma FLECHAZO DE EROSKI¡ 💘\n#Bilbao #EROSKI #CompraFácil #WhatsApp #Delivery #Flechazo",
+            "titulo": "BILBAO, esto es para ti 🏹",
+            "dias": 27
+          },
+          {
+            "texto": "Hacer la compra por WhatsApp y que te llegue a casa en 1 hora no es magia potagia ✨… ¡es nuestra forma de cuidarte en EROSKI! \n¡Con un 25% de DESCUENTO en las 3 PRIMERAS COMPRAS! 😌🫰🏼Guárdate ya el número de EROSKI en tus contactos y descubre cómo empezar a pedir en el link ☝🏼😌",
+            "titulo": "¡Que se entere todo Bilbao! 📢",
+            "dias": 27
+          },
+          {
+            "texto": "¿Necesitas algo urgente? Haz tu compra por WhatsApp, recíbelo en 1 hora ⏱️\nUn servicio pensado para esos momentos en los que lo necesitas YA 🪄✨\n\nSolo en Bilbao 💥 25% de descuento en las 3 primeras compras ¡Toma FLECHAZO DE EROSKI! 💘\n\n#QuieresAhorrarConmigo #Bilbao #EROSKI #CompraFácil #WhatsApp #Delivery #Flechazo",
+            "titulo": "🏹 BILBAO, esto es para ti 👼🏼",
+            "dias": 27
+          },
+          {
+            "texto": "🛒 ¿Y si abrir tu propio supermercado fuera más fácil de lo que imaginas?\nCon Eroski Franquicias conviertes tu idea en un negocio real… y nunca lo haces solo 🤝\n✅ Te ayudamos a buscar el local 📍\n✅ Planificamos contigo la tienda 📐\n✅ Formamos a tu equipo 🎓\n✅ Te acompañamos en la apertura 🚀\n💪 Emprende en un sector esencial, con el respaldo de una marca que ya conocen tus clientes.\n👉 Empieza hoy tu nueva etapa. Pide información sin compromiso.",
+            "titulo": "Crece con un sector en auge 📈",
+            "dias": 14
+          },
+          {
+            "texto": "5€ para (re)descubrir Eroski. Vuelve a Eroski y canjea tu vale de 5€ antes del 6/12. Siempre contigo, ¡ahora mejor!",
+            "titulo": "5€ para (re)descubrir Eroski · (Re)descubre un nuevo Eroski con 5€",
+            "dias": 8
+          },
+          {
+            "texto": "🎄👑 ¿Te quedaste con ganas? ¡Tenemos una nueva oportunidad para vivir una experiencia gourmet en Basque Culinary Center!\n\nSorteamos 3 experiencias dobles para aprender todos los secretos del Roscón de Reyes en @bculinary junto a esa persona con la que compartirías este plan. ✨👨‍🍳\n\nLa experiencia incluye:\n📍 Taller “Roscón de Reyes” en Basque Culinary Center\n👀 Visita guiada por sus instalaciones\n🍴 Curso + aperitivo\n🏨 Una noche para 2 personas en @zinema7hotel, con desayuno incluido\n\n📅 El plan tendrá lugar el 12 de diciembre y la estancia será la noche del 11 al 12.\n\n💡 Participar es muy fácil:\n1️⃣ Sigue nuestro perfil\n2️⃣ Dale like a esta publicación\n3️⃣ Menciona en comentarios a la persona con la que compartirías esta experiencia\n\n👆 Puedes participar tantas veces como quieras mencionando siempre a personas diferentes.\n\n📆 Tienes hasta el 1 de diciembre a las 23:59.\n\nConsulta las BBLL en el enlace de la bio👆🏻\n\n⚠️ Recuerda: esta es la única cuenta oficial de EROSKI, enlazada en nuestra web y explicitada en las Bases Legales.",
+            "titulo": "",
+            "dias": 6
+          },
+          {
+            "texto": "Ante una Navidad que no siempre es perfecta, ponemos lo mejor en tu mesa 🎄✨, para que disfrutes de lo que te importa y la vivas a tu manera. ❤️\n\nFeliz Navidad (de verdad). 🎁💚\n\n#NavidadDeVerdad #EROSKI #Ahorro #QuieresAhorrarConmigo",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \n\nFeliz Navidad (de verdad). 💍🤝\n \n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \nFeliz Navidad (de verdad). 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad",
+            "titulo": "Feliz Navidad (de verdad) 💍🤝",
+            "dias": 5
+          },
+          {
+            "texto": "eroski.es",
+            "titulo": "Feliz Navidad💍🤝",
+            "dias": 5
+          },
+          {
+            "texto": "En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \n\nFeliz Navidad (de verdad). 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \nFeliz Navidad (de verdad). 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \nFeliz Navidad (de verdad). 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \nFeliz Navidad (de verdad). 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \n\nFeliz Navidad (de verdad). 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "✨Nos acordamos de ti SIEMPRE✨ ayudándote a poner lo mejor en tu mesa. \n\nFeliz Navidad (de verdad) 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad pdte copys En Navidad no siempre salen las cosas como queremos, lo que sí que sale bien son los Ofertones de Navidad de EROSKI. \nFeliz Navidad (de verdad). 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "✨Nos acordamos de ti SIEMPRE✨ ayudándote a poner lo mejor en tu mesa. \n\nFeliz Navidad (de verdad) 💍🤝 \n\n#QuieresAhorrarConmigo #EROSKI #Ahorro #NavidadDeVerdad PDTE COPYS",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "¿Quieres ahorrar en fruta? ❤️ 🛒 \n ¡Bajamos los precios! 🙌 😉 \n\n#QuieresAhorrarConmigo",
+            "titulo": "¡Bajamos los precios de la fruta! 🙌❤️",
+            "dias": 5
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          13,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "page_id": "338065622948628",
+        "nombre": "Mercadona",
+        "activos": 16,
+        "cuota": 3,
+        "nuevos": 13,
+        "mediana_dias": 5,
+        "max_dias": 13,
+        "mas_longevo": {
+          "dias": 13,
+          "texto": "Busquem personal parell els nostres supermercats en la Zona de Bonanova.\n🔹Contracte Fix \n🔹 Sou mensual amb progressió salarial 1.734€ a 2.346€ (brut)\n🔹 37 dies de vacances\n📩 Inscriu-te aquí\n\n--------------------------------------------------------------------------\nBuscamos personal para nuestros supermercados en la Zona de Bonanova. \n🔹Contrato Fijo \n🔹Sueldo mensual con progresión salarial 1.734€ a 2.346€ (bruto)\n🔹37 días de vacaciones\n📩 Inscríbete aquí",
+          "url": "https://www.facebook.com/ads/library/?id=2666990473729623",
+          "id": "2666990473729623"
+        },
+        "plataformas": [
+          {
+            "nombre": "Instagram",
+            "pct": 75
+          },
+          {
+            "nombre": "Facebook",
+            "pct": 50
+          }
+        ],
+        "creatividades": 8,
+        "alcance_ue": 2393215,
+        "edades": "18 - 65",
+        "genero": "All",
+        "textos": [
+          {
+            "texto": "Busquem personal parell els nostres supermercats en la Zona de Bonanova.\n🔹Contracte Fix \n🔹 Sou mensual amb progressió salarial 1.734€ a 2.346€ (brut)\n🔹 37 dies de vacances\n📩 Inscriu-te aquí\n\n--------------------------------------------------------------------------\nBuscamos personal para nuestros supermercados en la Zona de Bonanova. \n🔹Contrato Fijo \n🔹Sueldo mensual con progresión salarial 1.734€ a 2.346€ (bruto)\n🔹37 días de vacaciones\n📩 Inscríbete aquí",
+            "titulo": "Personal de supermercado Barcelona",
+            "dias": 13
+          },
+          {
+            "texto": "Buscamos repartidores/as para nuestros supermercados en la zona\nQué te ofrecemos:\n🚚 Furgonetas adaptadas para minimizar esfuerzos\n💰 Contrato fijo\n🕒 37 Dias de vacaciones\n¡Inscríbete!\n\nBusquem repartidors/es per als nostres supermercats a la zona\nQuè t'ofereixem:\n🚚 Furgonetes adaptades per a minimitzar esforços\n💰 Contracte fix\n🕒 37 dies de vacances\nInscriu-te!",
+            "titulo": "Repartidor/a para supermercado Valencia/València",
+            "dias": 7
+          },
+          {
+            "texto": "¡Llega nuestra Revista de Navidad! 📖🎄⁣\n⁣\nEncuentra ideas y consejos para preparar tus celebraciones y sorprender a tus invitados estas fiestas. 🍽️✨ ⁣\n⁣\nConsíguela en nuestras tiendas a partir del lunes 30 y hasta fin de existencias, o consúltala desde hoy en nuestra web. ⁣\n⁣\n#Mercadona #RevistaDeNavidad #Navidad",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "¡Llega nuestra Revista de Navidad! 📖🎄\n\nEncuentra ideas y consejos para preparar tus celebraciones y sorprender a tus invitados estas fiestas. 🍽️✨ \n\nConsíguela en nuestras tiendas a partir del lunes 30 y hasta fin de existencias, o consúltala desde hoy en nuestra web. \n\n#Mercadona #RevistadeNavidad #Navidad",
+            "titulo": "",
+            "dias": 5
+          },
+          {
+            "texto": "Seguimos mejorando nuestras tiendas para ponértelo fácil cada día.\n\nLlegamos a Sevilla 💚\n\nAbrimos una nueva tienda para que puedas hacer tu compra de forma cómoda y ágil, cerca de ti.\n\nCompra grande o compra rápida. Tú decides cómo hacerla.",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "Seguimos mejorando nuestras tiendas para ponértelo fácil cada día.\n\nLlegamos a Ríos Rosas 💚\n\nAbrimos una nueva tienda para que puedas hacer tu compra de forma cómoda y ágil, cerca de ti.\n\nCompra grande o compra rápida. Tú decides cómo hacerla.",
+            "titulo": "",
+            "dias": 4
+          },
+          {
+            "texto": "¿Buscas un plan divertido para hacer con los peques esta Navidad? 🎄⁣\nTe proponemos dos recetas sencillas para preparar con los peques: unos originales Bastones de Navidad con churros y unas Trufas navideñas. ⁣\nIdeas perfectas para disfrutar juntos y compartir una merienda o un postre en familia.⁣\n¿Cuál vais a preparar primero? 👩‍🍳⁣\n#Mercadona #NavidadEnFamilia #RecetasFáciles⁣",
+            "titulo": "",
+            "dias": 1
+          },
+          {
+            "texto": "Busquem Tècnic de Mantenimiento a Tarragona\nOferim:\n💶 Contracte indefinit\n📍 37 dies de vacances\n🤝 Torn fix de matí\n📩 Inscriu-te \n\n-----------------------------------------\nBuscamos Técnico de Mantenimiento en Tarragona\nOfrecemos:\n💶 Contrato fijo\n📍 37 días de vacaciones\n🤝 Turno fijo de mañanas\n📩 Inscríbete",
+            "titulo": "Técnico/a de Mantenimiento para supermercado Tarragona",
+            "dias": 1
+          }
+        ],
+        "serie_30d": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          3,
+          3,
+          2,
+          0,
+          0,
+          4,
+          0
+        ]
+      }
+    ],
+    "avisos": [
+      "Marcas: anunciantes conocidos del sector con anuncios activos. No es una lista completa: puedes pedir las marcas que quieras comparar."
+    ]
+  },
+  "analisis": {
+    "fuente": "reglas",
+    "titular": "Alcampo lidera en anuncios y el argumento más repetido es novedad.",
+    "subtitulo": "624 anuncios activos de 6 marcas en España. 417 empezaron en los últimos 7 días.",
+    "tendencias": [
+      {
+        "titulo": "Novedad es el argumento más usado",
+        "detalle": "Aparece en 42 % de las creatividades distintas."
+      },
+      {
+        "titulo": "Instagram manda",
+        "detalle": "El 99 % de los anuncios se publica en Instagram."
+      },
+      {
+        "titulo": "Alcampo acelera",
+        "detalle": "Es la marca con más anuncios nuevos: 126 en 7 días."
+      }
+    ],
+    "marcas": {
+      "453700308001025": {
+        "angulos": [
+          "Novedad",
+          "Precio",
+          "Conveniencia"
+        ],
+        "ofertas": [
+          "50%",
+          "2,99 €",
+          "por 4,99 €"
+        ],
+        "tono": "",
+        "conclusion": "195 anuncios activos (31 % del total), 126 nuevos esta semana. Apuesta sobre todo por novedad y precio. Su anuncio más longevo lleva 46 días activo."
+      },
+      "105389699558866": {
+        "angulos": [
+          "Novedad",
+          "Precio",
+          "Conveniencia"
+        ],
+        "ofertas": [
+          "por 17 €",
+          "50%",
+          "por 2 €"
+        ],
+        "tono": "",
+        "conclusion": "167 anuncios activos (27 % del total), 103 nuevos esta semana. Apuesta sobre todo por novedad y precio. Su anuncio más longevo lleva 56 días activo."
+      },
+      "438805149591701": {
+        "angulos": [
+          "Precio",
+          "Novedad",
+          "Calidad"
+        ],
+        "ofertas": [
+          "por solo 7,99 €",
+          "por 7,99 €",
+          "por solo 3,79 €"
+        ],
+        "tono": "",
+        "conclusion": "126 anuncios activos (20 % del total), 123 nuevos esta semana. Apuesta sobre todo por precio y novedad. Su anuncio más longevo lleva 10 días activo."
+      },
+      "119282808161119": {
+        "angulos": [
+          "Novedad",
+          "Precio",
+          "Urgencia"
+        ],
+        "ofertas": [
+          "black friday",
+          "20 €",
+          "24.000 €"
+        ],
+        "tono": "",
+        "conclusion": "71 anuncios activos (11 % del total), 36 nuevos esta semana. Apuesta sobre todo por novedad y precio. Su anuncio más longevo lleva 273 días activo."
+      },
+      "132591756789822": {
+        "angulos": [
+          "Precio",
+          "Novedad",
+          "Conveniencia"
+        ],
+        "ofertas": [
+          "25% de descuento",
+          "5 €"
+        ],
+        "tono": "",
+        "conclusion": "49 anuncios activos (8 % del total), 16 nuevos esta semana. Apuesta sobre todo por precio y novedad. Su anuncio más longevo lleva 285 días activo."
+      },
+      "338065622948628": {
+        "angulos": [
+          "Conveniencia",
+          "Resultados",
+          "Novedad"
+        ],
+        "ofertas": [
+          "1.734 €",
+          "2.346 €"
+        ],
+        "tono": "",
+        "conclusion": "16 anuncios activos (3 % del total), 13 nuevos esta semana. Apuesta sobre todo por conveniencia y resultados. Su anuncio más longevo lleva 13 días activo."
+      }
+    }
+  }
+}
