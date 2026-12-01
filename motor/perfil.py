@@ -42,6 +42,14 @@ unas uno unos usted va van vas ven vez vos y ya yo vuestro vuestra este estos me
 https http www com es net org the and for you your of to in on with dia dias mes ano anos gratis descubre
 bien pronto gran mejor cada solo mucho siente sienta
 """.split())
+# Expresiones que partidas en dos palabras no se entienden
+_COMPUESTAS = {"black friday": "Black Friday", "cyber monday": "Cyber Monday"}
+# Meta devuelve algunas zonas en inglés
+_ZONAS = {"balearic islands": "Islas Baleares", "canary islands": "Canarias", "basque country": "País Vasco",
+          "catalonia": "Cataluña", "andalusia": "Andalucía", "valencian community": "Comunidad Valenciana",
+          "community of madrid": "Comunidad de Madrid", "castile and leon": "Castilla y León",
+          "castile-la mancha": "Castilla-La Mancha", "navarre": "Navarra", "aragon": "Aragón",
+          "region of murcia": "Región de Murcia", "seville": "Sevilla", "biscay": "Vizcaya"}
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿✅❤⭐]")
 _PALABRA = re.compile(r"[a-zñ]{4,}")
 
@@ -81,6 +89,7 @@ def lugares(ads: list[dict], maximo: int = 10) -> dict:
             continue
         con_dato += 1
         nombres = {str(z.get("name", "")).split(",")[0].strip() for z in zonas}
+        nombres = {_ZONAS.get(normalizar(n), n) for n in nombres}
         if any(normalizar(n) in {normalizar(p) for p in _PAIS} for n in nombres):
             todo_el_pais += 1
             nombres = {n for n in nombres if normalizar(n) not in {normalizar(p) for p in _PAIS}}
@@ -132,7 +141,12 @@ def palabras(mensajes: list[dict], nombre_marca: str, maximo: int = 40) -> list[
     escrita: dict[str, Counter] = {}
     for g in mensajes:
         vistas = {}
-        for p in re.findall(r"[^\W\d_]{4,}", f"{g['titulo']} {g['texto']}".lower()):
+        texto = f"{g['titulo']} {g['texto']}".lower()
+        for expresion, escrito in _COMPUESTAS.items():
+            texto, veces = re.subn(r"\b" + expresion.replace(" ", r"[ _-]*") + r"\b", " ", texto)
+            if veces:
+                vistas[expresion] = escrito
+        for p in re.findall(r"[^\W\d_]{4,}", texto):
             clave = normalizar(p)
             # las llamadas a la acción tienen su propio apartado
             if clave not in _VACIAS and clave not in propias and clave not in LLAMADAS and _PALABRA.fullmatch(clave):

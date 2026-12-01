@@ -93,7 +93,8 @@ def _candidatas(met: dict) -> list[dict]:
 
     lanzadora = max(marcas, key=lambda m: m["nuevos"])
     peso = _pct(lanzadora["nuevos"], met["nuevos"])
-    if lanzadora["nuevos"] >= 8 and (peso >= 40 or _pct(lanzadora["nuevos"], lanzadora["activos"]) >= 50):
+    sube = lanzadora["ritmo"]["semana"] > lanzadora["ritmo"]["anterior"]
+    if sube and lanzadora["nuevos"] >= 8 and (peso >= 40 or _pct(lanzadora["nuevos"], lanzadora["activos"]) >= 50):
         historia("ofensiva", 0.4 + peso / 90 + min(lanzadora["nuevos"], 60) / 150,
                  [f"{lanzadora['nombre']} pisa el acelerador",
                   f"{lanzadora['nuevos']} anuncios en una semana: {lanzadora['nombre']} va a por todas",

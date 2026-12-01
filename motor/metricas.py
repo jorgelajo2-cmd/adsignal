@@ -111,8 +111,19 @@ def _mensajes(ads: list[dict], fecha_ref: date) -> list[dict]:
             "argumentos": lectura.argumentos(completo),
             "ofertas": [list(o) for o in lectura.ofertas(completo)],
         })
+    _quitar_menciones_de_precio(salida)
     salida.sort(key=lambda g: (-g["alcance"], -(g["dias"] or 0)))
     return salida
+
+
+def _quitar_menciones_de_precio(mensajes: list[dict]) -> None:
+    """«Comer con menú por 20 €» o «el vuelo sube 60 €» no son ofertas de la marca. Un importe
+    suelto cuenta solo si la marca lo repite en otro mensaje o lo pone en el titular."""
+    usos = Counter(etiqueta for g in mensajes for tipo, etiqueta in g["ofertas"] if lectura.precio_suelto(tipo, etiqueta))
+    for g in mensajes:
+        en_titular = {etiqueta for _, etiqueta in lectura.ofertas(g["titulo"])}
+        g["ofertas"] = [[t, e] for t, e in g["ofertas"]
+                        if not lectura.precio_suelto(t, e) or usos[e] >= 2 or e in en_titular]
 
 
 def _recortar(mensajes: list[dict]) -> list[dict]:

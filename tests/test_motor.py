@@ -307,6 +307,24 @@ class Lectura(unittest.TestCase):
         for texto in ("100% natural", "Tenemos horas de sobra para ti", "Los menores de 16 años acceden con un adulto"):
             self.assertEqual(self.ofertas(texto), [], texto)
 
+    def test_de_varios_precios_desde_se_queda_con_el_menor(self):
+        self.assertEqual(self.ofertas("Vuelos desde €12.00, desde €6.00 y desde €21.00"), ["Desde 6 €"])
+        self.assertEqual(self.ofertas("Alicante desde 327€, Oporto desde 145€"), ["Desde 145 €"])
+
+    def test_un_precio_de_pasada_no_es_una_oferta(self):
+        from datetime import date
+        met = metricas.calcular([anuncio("1", "A", 1, "Comer dentro de una cueva con menú por 20€"),
+                                 anuncio("1", "A", 2, "Reserva por 10€"), anuncio("1", "A", 3, "Hoy, reserva por 10€")],
+                                date(2026, 11, 27))
+        self.assertEqual([o["texto"] for o in met["marcas"][0]["ofertas"]], ["10 €"])
+
+    def test_las_expresiones_y_las_zonas_se_leen_en_espanol(self):
+        from motor import perfil
+        mensajes = [{"titulo": "", "texto": "Black Friday en tu agencia"}]
+        self.assertIn("Black Friday", [p["palabra"] for p in perfil.palabras(mensajes, "Marca")])
+        zonas = perfil.lugares([{"target_locations": [{"name": "Balearic Islands"}]}])["zonas"]
+        self.assertEqual(zonas[0]["nombre"], "Islas Baleares")
+
     def test_las_palabras_se_leen_enteras(self):
         self.assertNotIn("Comodidad", lectura.argumentos("Una manzana apetecible"))
         self.assertIn("Comodidad", lectura.argumentos("Reserva desde la app"))

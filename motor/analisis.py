@@ -43,7 +43,7 @@ def _conclusion(m: dict, con_alcance: bool) -> str:
         frases.append(f"Está en plena campaña: {m['nuevos']} de sus {m['activos']} anuncios son de los últimos 7 días.")
     elif m["activos"] >= 4 and (m["mediana_dias"] or 0) >= 30:
         frases.append(f"Mantiene lo que tiene: la mitad de sus anuncios lleva {m['mediana_dias']} días o más.")
-    if len(frases) < 2 and m["ofertas"]:
+    if len(frases) < 2 and m["ofertas"] and m["ofertas"][0]["mensajes"] >= 2:
         frases.append(f"Su oferta más repetida es «{m['ofertas'][0]['texto']}».")
     return " ".join(frases[:2])
 

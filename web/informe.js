@@ -157,7 +157,8 @@
   const argumentoComun = () => Object.keys(D.argumentos)
     .map((a) => ({ a, n: suma(visibles(), (m) => m.argumentos[a] || 0) })).sort((x, y) => y.n - x.n);
   function primeraFrase(texto) {
-    const limpio = texto.replace(/\s+/g, " ").trim();
+    // sin el aviso de publicidad con el que empiezan algunos anuncios
+    const limpio = texto.replace(/\s+/g, " ").trim().replace(/^#?(publi|publicidad|ad)\b[\s.:|·\-–—]+/i, "");
     const corte = limpio.match(/^.{25,}?[.!?…](\s|$)/);
     return recorta(corte ? corte[0].trim() : limpio, 130);
   }
@@ -209,7 +210,8 @@
         const [a, b] = ms;
         const pa = pct(a[estado.medida], total), pb = pct(b[estado.medida], total);
         if (b[estado.medida] && a[estado.medida] / b[estado.medida] >= 1.5) return `${a.nombre} tiene el ${pctTexto(pa)} ${que}: ${veces(a[estado.medida] / b[estado.medida])} veces lo de ${b.nombre}, que va segunda.`;
-        return `${a.nombre} (${pctTexto(pa)}) y ${b.nombre} (${pctTexto(pb)}) van igualadas en cabeza.`;
+        if (pa - pb <= 5) return `${a.nombre} (${pctTexto(pa)}) y ${b.nombre} (${pctTexto(pb)}) van igualadas en cabeza.`;
+        return `${a.nombre} va por delante con el ${pctTexto(pa)} ${que}; le sigue ${b.nombre}, con el ${pctTexto(pb)}.`;
       },
     },
 
@@ -339,7 +341,8 @@
         if (!ms.length) return "";
         const vieja = mejor(ms, (m) => m.maximo), rapida = mejor(ms, (m) => -m.mediana);
         const frase = `La pieza más veterana es de ${vieja.nombre}: ${plural(vieja.maximo, "día", "días")}.`;
-        return ms.length > 1 ? `${frase} ${rapida.nombre} es quien más renueva: la mitad de sus anuncios no pasa de ${plural(rapida.mediana, "día", "días")}.` : frase;
+        const hasta = rapida.mediana ? `no pasa de ${plural(rapida.mediana, "día", "días")}` : "ha empezado hoy mismo";
+        return ms.length > 1 ? `${frase} ${rapida.nombre} es quien más renueva: la mitad de sus anuncios ${hasta}.` : frase;
       },
     },
 
@@ -465,7 +468,7 @@
         if (!lista.length || visibles().length < 2) return "";
         const a = lista[0], solas = lista.filter((o) => o.marcas.length === 1).length;
         const comun = a.marcas.length > 1 ? `«${a.texto}» es la promesa más compartida (${a.marcas.length} marcas).` : "Ninguna oferta se repite entre marcas.";
-        return solas ? `${comun} ${plural(solas, "oferta la usa", "ofertas las usa")} una sola marca.` : comun;
+        return solas ? `${comun} ${plural(solas, "oferta es", "ofertas son")} de una sola marca.` : comun;
       },
     },
 
@@ -535,16 +538,19 @@
         const nombres = [...new Set(D.marcas.flatMap((m) => m.idiomas.map((i) => i.nombre)))].slice(0, 4);
         const ms = visibles().filter((m) => m.idiomas.length);
         if (!ms.length) return vacio("Meta no ha indicado el idioma de estos anuncios.");
+        const resto = (m) => Math.max(0, 100 - suma(m.idiomas.filter((i) => nombres.includes(i.nombre)), (i) => i.pct));
+        const falta = ms.some((m) => resto(m) > 1);
         return el("div", {}, el("div", { class: "filas" }, ms.map((m) => el("div", { class: "fila" }, nombreMarca(m),
-          conGlobo(el("span", { class: "apilada", tabindex: "0" }, m.idiomas.filter((i) => nombres.includes(i.nombre)).map((i) => el("i", { class: "i-" + nombres.indexOf(i.nombre), style: { "--f": i.pct } }))), () => [m.nombre, ...m.idiomas.map((i) => `${i.nombre}: ${i.pct} %`)]),
-          el("b", {}, m.idiomas[0].pct + " %")))), el("div", { class: "claves" }, nombres.map((n, i) => el("span", {}, el("i", { class: "i-" + i }), n))));
+          conGlobo(el("span", { class: "apilada", tabindex: "0" }, m.idiomas.filter((i) => nombres.includes(i.nombre)).map((i) => el("i", { class: "i-" + nombres.indexOf(i.nombre), style: { "--f": i.pct } })), resto(m) > 1 ? el("i", { class: "i-sin", style: { "--f": resto(m) } }) : null),
+            () => [m.nombre, ...m.idiomas.map((i) => `${i.nombre}: ${i.pct} %`), ...(resto(m) > 1 ? [`Otros o sin dato: ${resto(m)} %`] : [])]),
+          el("b", {}, m.idiomas[0].pct + " %")))), el("div", { class: "claves" }, nombres.map((n, i) => el("span", {}, el("i", { class: "i-" + i }), n)), falta ? el("span", {}, el("i", { class: "i-sin" }), "Otros o sin dato") : null));
       },
       tabla() { return tabla(["Marca", "Idiomas"], visibles().map((m) => [m.nombre, m.idiomas.map((i) => `${i.nombre} ${i.pct} %`).join(", ") || "—"])); },
       lectura() {
         const ms = visibles().filter((m) => m.idiomas.length);
         const otras = ms.filter((m) => m.idiomas.some((i) => i.nombre !== "Castellano"));
         if (!ms.length) return "";
-        if (!otras.length) return "Todas publican solo en castellano.";
+        if (!otras.length) return ms.every((m) => suma(m.idiomas, (i) => i.pct) >= 99) ? "Todas publican solo en castellano." : "Donde Meta indica el idioma, todas publican en castellano.";
         const m = mejor(otras, (x) => suma(x.idiomas.filter((i) => i.nombre !== "Castellano"), (i) => i.pct));
         const i = mejor(m.idiomas.filter((x) => x.nombre !== "Castellano"), (x) => x.pct);
         return `${m.nombre} es quien más sale del castellano: ${i.pct} % de sus anuncios en ${i.nombre.toLowerCase()}.`;
@@ -664,9 +670,13 @@
     const plat = nombresCanales().map((c) => ({ c, v: suma(todas, (m) => canal(m, c) * m.activos) / (n || 1) })).sort((a, b) => b.v - a.v).slice(0, 5);
     pon("p-plat", cabecera("Plataformas", "% anuncios"), el("div", { class: "al-fondo" }, plat.map((x) => el("div", { class: "medidor" }, el("div", {}, el("span", {}, x.c), el("b", {}, pctTexto(x.v).replace(/\s/, ""))), el("i", {}, el("i", { style: { "--w": x.v + "%" } }))))));
 
-    const veloz = mejor(todas, (m) => m.nuevos), vieja = mejor(todas.filter((m) => m.maximo !== null), (m) => m.maximo);
-    if (tipo !== "ofensiva" && veloz?.nuevos) {
-      pon("p-acelera", cabecera("Quién pisa el acelerador", "7 días"), el("div", { class: "acelera" }, el("div", {}, el("b", { class: "num-xl" }, "+" + veloz.nuevos), el("p", {}, veloz.nombre), el("span", { class: "nota-l" }, `anuncios nuevos, de ${veloz.activos} activos`)), miniBarras(veloz.semanas, 260, 100, 1)));
+    const subida = (m) => m.ritmo.semana - m.ritmo.anterior;
+    const acelera = mejor(todas, subida), veloz = mejor(todas, (m) => m.nuevos), vieja = mejor(todas.filter((m) => m.maximo !== null), (m) => m.maximo);
+    const ritmoDe = (titulo, m, cifra, nota) => pon("p-acelera", cabecera(titulo, "7 días"), el("div", { class: "acelera" }, el("div", {}, el("b", { class: "num-xl" }, cifra), el("p", {}, m.nombre), el("span", { class: "nota-l" }, nota)), miniBarras(m.semanas, 260, 100, 1)));
+    if (tipo !== "ofensiva" && acelera && subida(acelera) > 0) {
+      ritmoDe("Quién pisa el acelerador", acelera, "+" + subida(acelera), `anuncios nuevos más que la semana anterior: de ${acelera.ritmo.anterior} a ${acelera.ritmo.semana}`);
+    } else if (tipo !== "ofensiva" && veloz?.nuevos) {
+      ritmoDe("Quién más lanza", veloz, num(veloz.nuevos), `anuncios nuevos, de ${veloz.activos} activos`);
     } else if (vieja) {
       pon("p-acelera", cabecera("El anuncio más veterano", "Récord"), el("div", { class: "acelera" }, el("div", {}, el("b", { class: "num-xl" }, num(vieja.maximo)), el("p", {}, vieja.nombre), el("span", { class: "nota-l" }, "días activo sin apagarse")), miniBarras(vieja.semanas, 260, 100, 1)));
     }

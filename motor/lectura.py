@@ -87,15 +87,36 @@ _DESCUENTO = re.compile(
     r"(?:descuento|rebajas?|ahorra)\s+(?:de\s+|del\s+)?(hasta\s+(?:un\s+|el\s+)?)?(\d{1,2})\s?%")
 _CIFRA = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d{1,6}(?:[.,]\d{1,2})?)"
 _IMPORTE = re.compile(rf"{_CIFRA}\s?(?:€|eur\b|euros?\b)(\s?(?:/|al |por )\s?(mes|semana|ano|dia)\b)?")
-_CON_EUR_DELANTE = re.compile(rf"€\s?{_CIFRA}")
+_CON_EUR_DELANTE = re.compile(rf"(?<!\d)(?<!\d\s)€\s?{_CIFRA}")  # «10 € 50 plazas» no son 50 €
 _PERIODOS = {"mes": "mes", "semana": "semana", "ano": "año", "dia": "día"}
 
 
 def _importe(cifra: str) -> str:
-    """«15.2» y «15,20» son lo mismo: siempre con coma y dos decimales."""
+    """«15.2» y «15,20» son lo mismo: siempre con coma y dos decimales, salvo que sean cero."""
     if m := re.fullmatch(r"(\d+)[.,](\d{1,2})", cifra):
-        return f"{m.group(1)},{m.group(2):0<2}"
+        return m.group(1) if int(m.group(2)) == 0 else f"{m.group(1)},{m.group(2):0<2}"
     return cifra
+
+
+_DESDE = re.compile(r"\bdesde\s+(solo\s+)?$")
+
+
+def precio_suelto(tipo: str, etiqueta: str) -> bool:
+    """Un importe sin más: ni «desde» ni cuota por periodo. Puede ser una mención de pasada."""
+    return tipo == "Precio" and not etiqueta.startswith("Desde") and "/" not in etiqueta
+
+
+def _solo_el_desde_menor(halladas: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Un anuncio con varios destinos o productos dice «desde» muchas veces: vale el menor."""
+    menores: dict[str, tuple[float, str]] = {}
+    for _, etiqueta in halladas:
+        if etiqueta.startswith("Desde "):
+            cifra, _, periodo = etiqueta.removeprefix("Desde ").partition(" €")
+            valor = float(cifra.replace(".", "").replace(",", "."))
+            if periodo not in menores or valor < menores[periodo][0]:
+                menores[periodo] = (valor, etiqueta)
+    elegidas = {e for _, e in menores.values()}
+    return [(t, e) for t, e in halladas if not e.startswith("Desde ") or e in elegidas]
 
 
 def ofertas(texto: str) -> list[tuple[str, str]]:
@@ -129,10 +150,11 @@ def ofertas(texto: str) -> list[tuple[str, str]]:
                 or re.match(r"\s*(de\s+)?(regalo|descuento|ahorro|dto)\b", despues)):
             halladas.append(("Descuento", f"{importe} de ahorro o regalo"))
         else:
-            desde = "Desde " if re.search(r"\bdesde\s+(solo\s+)?$", antes) else ""
+            desde = "Desde " if _DESDE.search(antes) else ""
             halladas.append(("Precio", desde + importe))
     for m in _CON_EUR_DELANTE.finditer(n):
-        halladas.append(("Precio", f"{_importe(m.group(1))} €"))
+        desde = "Desde " if _DESDE.search(n[max(0, m.start() - 28):m.start()]) else ""
+        halladas.append(("Precio", f"{desde}{_importe(m.group(1))} €"))
 
     for patron, etiqueta in ((r"\bsin permanencia\b", "Sin permanencia"), (r"\bsin matricula\b", "Sin matrícula"),
                              (r"\bsin comisiones\b", "Sin comisiones"), (r"\bsin intereses\b", "Sin intereses")):
@@ -143,5 +165,5 @@ def ofertas(texto: str) -> list[tuple[str, str]]:
         if re.search(patron, n):
             halladas.append(("Campaña", etiqueta))
 
-    unicas = list(dict.fromkeys(halladas))
+    unicas = _solo_el_desde_menor(list(dict.fromkeys(halladas)))
     return sorted(unicas, key=lambda o: TIPOS_OFERTA.index(o[0]))

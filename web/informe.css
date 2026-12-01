@@ -171,7 +171,8 @@ h1.muy-largo { font-size: clamp(32px, 3.7vw, 52px); }
 .scroll-x { overflow-x: auto; padding-bottom: 2px; }
 .vacio { padding: 22px 0; color: var(--suave, var(--gris)); font-size: 14px; }
 .marca-btn { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 14px; font-weight: 500; }
-.marca-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* los nombres largos pasan a dos líneas en vez de cortarse */
+.marca-btn span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.2; text-align: left; }
 button.marca-btn:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .pista { display: block; height: 12px; border-radius: 99px; background: var(--pista); overflow: hidden; }
 .pista i { display: block; height: 100%; min-width: 6px; border-radius: 99px; background: var(--c, var(--dato)); transition: width .6s var(--ease); }
@@ -280,7 +281,7 @@ button.ficha:hover { filter: brightness(1.4); }
 .apilada { display: flex; gap: 3px; height: 26px; }
 .apilada i { display: block; flex: var(--f) 1 0; min-width: 6px; border-radius: 99px; }
 .g-todos { background: #c3cadb; } .g-mujeres { background: #d55181; } .g-hombres { background: #2747f2; }
-.i-0 { background: var(--dato); } .i-1 { background: #d95926; } .i-2 { background: #199e70; } .i-3 { background: #8aa4ff; }
+.i-0 { background: var(--dato); } .i-1 { background: #d95926; } .i-2 { background: #199e70; } .i-3 { background: #8aa4ff; } .i-sin { background: var(--pista); box-shadow: inset 0 0 0 1px var(--linea); }
 .claves { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; color: var(--suave); font-size: 12.5px; }
 .claves span { display: inline-flex; align-items: center; gap: 7px; }
 .claves i { width: 11px; height: 11px; border-radius: 4px; }
