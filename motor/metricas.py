@@ -21,7 +21,7 @@ from collections import Counter
 from datetime import date
 from statistics import median
 
-from . import lectura
+from . import lectura, perfil
 
 NOMBRES_PLATAFORMA = {
     "facebook": "Facebook", "instagram": "Instagram", "messenger": "Messenger",
@@ -201,6 +201,15 @@ def calcular(anuncios: list[dict], fecha_ref: date, apartar_empleo: bool = True)
                         sorted(cuenta_ofertas.items(), key=lambda x: (-x[1], lectura.TIPOS_OFERTA.index(x[0][0])))],
             "tramos": [sum(1 for d in dias if lo <= d <= hi) for _, lo, hi in TRAMOS],
             "mensajes": _recortar(mensajes),
+            "alcance_por_anuncio": round(alcance / len(ads)),
+            # cuánto de su alcance depende de sus tres mensajes más vistos
+            "concentracion": _pct(sum(g["alcance"] for g in mensajes[:3]), alcance) if len(mensajes) > 3 else None,
+            "ritmo": perfil.ritmo(ads, fecha_ref),
+            "publico": perfil.publico(ads),
+            "lugares": perfil.lugares(ads),
+            "idiomas": perfil.idiomas(ads),
+            "redaccion": perfil.redaccion(mensajes),
+            "palabras": perfil.palabras(mensajes, ads[0].get("page_name") or ""),
             "serie_30d": serie,
             "semanas": semanas,
         })
@@ -222,5 +231,6 @@ def calcular(anuncios: list[dict], fecha_ref: date, apartar_empleo: bool = True)
         "mediana_dias": round(median(todos_dias)) if todos_dias else None,
         "plataformas": _reparto(plataformas_sector, total),
         "empleo_apartados": len(de_empleo),
+        "nuevos_anterior": sum(m["ritmo"]["anterior"] for m in marcas),
         "marcas": marcas,
     }

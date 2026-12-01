@@ -51,7 +51,14 @@ Landing ──► Make (webhook) ──► Google Sheets "Solicitudes"  ← cola
 
 Los anuncios de ofertas de empleo se apartan. Los números se calculan con código. La IA solo redacta y tiene prohibido inventar cifras.
 
-El informe permite filtrar por marca, ampliar cada gráfico (con vista de tabla), abrir los anuncios que hay detrás de cada dato y buscar en sus textos.
+## El informe
+
+- **Portada propia de cada mercado**: el motor puntúa varias historias (una marca domina, hay un duelo, quien más publica no es quien más llega, alguien acelera, una oferta se repite, un anuncio resiste…) y cada una tiene su titular y su diseño.
+- **Lo esencial** en cifras, y secciones de presencia, ritmo, mensajes, ofertas, público (edad, género, zonas, idiomas, plataformas) y huecos por probar.
+- Cada gráfico explica cómo leerse y añade una frase con **lo que dice**, que cambia al filtrar por marca.
+- Paneles ampliables con vista de tabla, anuncios detrás de cada dato, buscador y ficha por marca. El PDF reproduce la misma composición.
+
+El público es la segmentación que la marca configura en sus anuncios, no quién los ve.
 
 ## Estructura
 
@@ -64,6 +71,8 @@ motor/               Motor de informes
   marcas.py          Marcas líderes de cada sector, por orden
   paginas.json       Números de página ya localizados (los guarda el flujo)
   lectura.py         Argumentos, ofertas y ofertas de empleo en los textos
+  perfil.py          Público, ritmo, redacción y palabras de cada marca
+  titulares.py       La historia de portada de cada informe
   relevancia.py      Descarta el ruido al buscar por palabras
   seguridad.py       Evita que claves o emails acaben en sitios públicos
   metricas.py        Cálculo de métricas

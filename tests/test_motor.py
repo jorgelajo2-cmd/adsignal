@@ -14,7 +14,7 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
-from motor import analisis, lectura, marcas, meta_api, metricas, paginas, procesar, relevancia, sectores
+from motor import analisis, lectura, marcas, meta_api, metricas, paginas, procesar, relevancia, sectores, titulares
 from motor.correo import CorreoPrueba
 from motor.hoja import COLUMNAS, HojaCSV
 from motor.meta_api import ErrorMeta, ErrorMetaGlobal, parecido
@@ -276,14 +276,14 @@ class Precision(unittest.TestCase):
 
     def test_la_cuota_no_se_presenta_como_de_todo_el_sector(self):
         an = self.informe([anuncio("1", "A", 1), anuncio("1", "A", 2), anuncio("2", "B", 1)])
-        self.assertIn("marcas analizadas", an["titular"])
+        self.assertRegex(an["titular"] + " " + an["subtitulo"], r"marcas analizadas")
 
     def test_manda_quien_llega_a_mas_gente_no_quien_mas_publica(self):
         muchos = [anuncio("1", "Muchos", i) | {"eu_total_reach": 100} for i in range(5)]
         pocos = [anuncio("2", "Lejos", 9) | {"eu_total_reach": 9000}]
         an = self.informe(muchos + pocos)
-        self.assertTrue(an["titular"].startswith("Lejos"), an["titular"])
-        self.assertIn("Muchos", an["subtitulo"])
+        self.assertIn("Lejos", an["titular"] + an["subtitulo"])
+        self.assertNotIn("Muchos juega", an["titular"])
         self.assertIn("poco recorrido", an["marcas"]["1"]["conclusion"])
 
 
@@ -339,6 +339,64 @@ class Informe(ConEntorno):
         html = informe.generar(sol, met, analisis.analizar(sol, met, False), False, self.tmp).read_text(encoding="utf-8")
         self.assertNotIn("<img src=x", html)
         self.assertIn("\\u003c/script>", html)
+
+
+class Portada(unittest.TestCase):
+    def met(self, reparto):
+        """reparto: {marca: (anuncios, alcance por anuncio, días activo)}"""
+        from datetime import date, timedelta
+        ads = []
+        for i, (nombre, (n, alcance, dias)) in enumerate(reparto.items()):
+            for j in range(n):
+                ads.append(anuncio(str(i + 1), nombre, j, f"Anuncio {j} de {nombre}") | {
+                    "eu_total_reach": alcance,
+                    "ad_delivery_start_time": (date(2026, 11, 27) - timedelta(days=dias)).isoformat()})
+        return metricas.calcular(ads, date(2026, 11, 27))
+
+    def test_cada_mercado_cuenta_su_historia(self):
+        casos = {
+            "dominio": {"A": (5, 9000, 20), "B": (5, 300, 20), "C": (5, 200, 20)},
+            "duelo": {"A": (5, 1000, 20), "B": (5, 950, 20), "C": (2, 100, 20)},
+            "ofensiva": {"A": (20, 100, 2), "B": (20, 105, 40), "C": (20, 103, 40), "D": (20, 101, 40)},
+        }
+        for tipo, reparto in casos.items():
+            vistos = {titulares.portada(self.met(reparto), f"s{i}")["tipo"] for i in range(40)}
+            self.assertIn(tipo, vistos, f"{tipo}: {vistos}")
+
+    def test_el_mismo_informe_sale_igual_y_distintos_informes_varian(self):
+        met = self.met({"A": (6, 5000, 100), "B": (12, 100, 2), "C": (3, 100, 30)})
+        self.assertEqual(titulares.portada(met, "x"), titulares.portada(met, "x"))
+        self.assertGreater(len({titulares.portada(met, f"informe-{i}")["titular"] for i in range(30)}), 3)
+
+    def test_el_porcentaje_no_se_parte_en_dos_lineas(self):
+        an = analisis.analizar(Solicitud("Gimnasios"), self.met({"A": (5, 9000, 20), "B": (5, 300, 20)}), False)
+        self.assertNotIn(" %", an["titular"] + an["subtitulo"])
+
+    def test_sin_alcance_no_habla_de_alcance(self):
+        met = self.met({"A": (6, 0, 10), "B": (3, 0, 10)})
+        for i in range(10):
+            p = titulares.portada(met, str(i))
+            self.assertNotIn("alcance", p["titular"] + p["subtitulo"])
+
+
+class Perfil(unittest.TestCase):
+    def test_publico_lugares_y_ritmo(self):
+        from datetime import date
+        ad = anuncio("1", "A", 1) | {
+            "target_ages": ["25", "44"], "target_gender": "Women", "languages": ["es", "ca"],
+            "target_locations": [{"name": "Málaga, España", "type": "CITY", "excluded": False},
+                                 {"name": "Madrid, Spain", "type": "CITY", "excluded": True}]}
+        m = metricas.calcular([ad], date(2026, 11, 27))["marcas"][0]
+        self.assertEqual(m["publico"]["edades"], [0, 0, 100, 100, 0, 0, 0])
+        self.assertEqual(m["publico"]["genero"], {"todos": 0, "mujeres": 100, "hombres": 0})
+        self.assertEqual(m["lugares"]["zonas"], [{"nombre": "Málaga", "anuncios": 1}])
+        self.assertEqual(sum(m["ritmo"]["dias_semana"]), 1)
+        self.assertEqual([i["nombre"] for i in m["idiomas"]], ["Castellano", "Catalán"])
+
+    def test_sin_datos_de_publico_no_inventa(self):
+        from datetime import date
+        m = metricas.calcular([anuncio("1", "A", 1)], date(2026, 11, 27))["marcas"][0]
+        self.assertEqual((m["publico"]["genero"], m["publico"]["edades"][0], m["lugares"]["con_dato"]), (None, None, 0))
 
 
 class Marcas(ConEntorno):

@@ -32,6 +32,7 @@ PRECIOS = ["9,99 €", "19 €", "29,90 €", "4,99 €/mes", "49 €"]
 DESCUENTOS = ["-20 %", "-30 %", "2x1", "-15 %"]
 PLATAFORMAS = [["facebook", "instagram"], ["instagram"], ["facebook", "instagram", "audience_network"],
                ["facebook", "instagram", "messenger"], ["instagram", "threads"]]
+CIUDADES = ["Madrid", "Barcelona", "Valencia", "Sevilla", "Málaga", "Zaragoza", "Bilbao", "Murcia", "Alicante", "A Coruña"]
 CIERRES = ["", " Te esperamos.", " Reserva en la web.", " Plazas limitadas.", " Pide información sin compromiso."]
 
 
@@ -47,6 +48,9 @@ def anuncios_de_ejemplo(sol: Solicitud, hoy: date | None = None) -> list[dict]:
         estilo = rnd.sample(PLANTILLAS, 5)  # cada marca tiene 5 «argumentos» favoritos
         plataformas = rnd.choice(PLATAFORMAS)
         tamano = rnd.choice([0.2, 1, 1, 3, 12])  # hay marcas que invierten mucho más que otras
+        edades = rnd.choice([["18", "65+"], ["25", "54"], ["18", "34"], ["30", "65+"]])
+        genero = rnd.choice(["All", "All", "All", "Women", "Men"])
+        zonas = rnd.sample(CIUDADES, rnd.randint(2, 6))
         # Unos cuantos mensajes que se repiten en varias copias, como en la realidad
         mensajes = []
         for _ in range(max(3, n // 3)):
@@ -69,10 +73,12 @@ def anuncios_de_ejemplo(sol: Solicitud, hoy: date | None = None) -> list[dict]:
                 "ad_creative_bodies": [texto],
                 "ad_creative_link_titles": [f"{marca} · {sol.industria}"],
                 "publisher_platforms": plataformas if rnd.random() > 0.2 else rnd.choice(PLATAFORMAS),
-                "languages": ["es"],
+                "languages": ["ca"] if rnd.random() < 0.08 else ["es"],
                 "eu_total_reach": int(rnd.choice([1200, 5400, 18000, 64000, 230000]) * tamano),
-                "target_ages": rnd.choice([["18", "65+"], ["25", "54"], ["18", "34"]]),
-                "target_gender": rnd.choice(["All", "All", "Women", "Men"]),
+                "target_ages": edades if rnd.random() > 0.2 else ["18", "65+"],
+                "target_gender": genero if rnd.random() > 0.2 else "All",
+                "target_locations": [{"name": "Spain", "type": "countries", "excluded": False}] if rnd.random() < 0.25 else
+                                    [{"name": f"{rnd.choice(zonas)}, España", "type": "CITY", "excluded": False}],
                 "ad_snapshot_url": f"https://www.facebook.com/ads/library/?id={page_id}{j:04d}",
                 "_ejemplo": True,
             })

@@ -14,88 +14,177 @@
 </head>
 <body>
 {% set con_alcance = met.alcance_total > 0 %}
-{% macro panel(id, titulo, como, accion='') %}
-<section class="panel" data-panel="{{ id }}" aria-labelledby="t-{{ id }}">
+{% set cambio = met.nuevos - met.nuevos_anterior %}
+{% set tonos = ["marca", "noche", "cielo", "hielo", "blanco", "cristal"] %}
+{% macro panel(id, ancho, tono, titulo, como, accion='') %}
+<article class="panel col-{{ ancho }} t-{{ tono }}" data-panel="{{ id }}" data-tono="{{ tono }}" aria-labelledby="t-{{ id }}">
   <header>
-    <div><h2 id="t-{{ id }}">{{ titulo }}</h2><p class="como">{{ como }}{% if accion %} <span class="solo-web">{{ accion }}</span>{% endif %}</p></div>
-    <button type="button" class="ampliar" data-ampliar="{{ id }}" aria-label="Ampliar: {{ titulo }}"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7 1.5h3.5V5M5 10.5H1.5V7M10.5 1.5L7 5M1.5 10.5L5 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ampliar</button>
+    <h3 id="t-{{ id }}">{{ titulo }}</h3>
+    <button type="button" class="ampliar" data-ampliar="{{ id }}" aria-label="Ampliar: {{ titulo }}"><span>Ampliar</span><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7 1.5h3.5V5M5 10.5H1.5V7M10.5 1.5L7 5M1.5 10.5L5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </header>
+  <p class="como">{{ como }}{% if accion %} <span class="solo-web">{{ accion }}</span>{% endif %}</p>
   <div class="cuerpo"></div>
-</section>
+  <p class="lectura" hidden><span>Qué nos dice</span><b></b></p>
+</article>
+{% endmacro %}
+{% macro seccion(id, antes, destacado, intro, despues='') %}
+<div class="scab"><h2 id="h-{{ id }}">{{ antes }} <span class="hl">{{ destacado }}</span>{{ despues }}</h2><p>{{ intro }}</p></div>
 {% endmacro %}
 
   <div class="wrap">
-    <nav class="top" aria-label="Principal">
-      <a class="brand" href="../index.html"><img src="../logo.svg?v=4" alt="">AdSignal</a>
-      <div class="acciones">
-        <a class="btn" href="../index.html#pedir">Pedir otro sector</a>
-        <a class="btn btn-p" href="{{ pdf_nombre }}" download>Descargar PDF</a>
+    <nav class="barra-marca" aria-label="Principal">
+      <a class="logo" href="../index.html">{% include "logo.svg" %}AdSignal</a>
+      <div class="enlaces solo-web">
+        <a class="enlace" href="../index.html#pedir">Pedir otro sector</a>
+        <a class="boton" href="{{ pdf_nombre }}" download>Descargar PDF</a>
       </div>
     </nav>
 
+    <p class="eyebrow"><span class="chip-marca"><i></i>Ad intelligence sobre Meta en {{ sol.nombre_pais }}</span><b>{{ sol.industria }}</b><span>{{ fecha_larga }}</span>{% if ejemplo %}<span class="aviso">Datos de ejemplo: marcas y anuncios inventados</span>{% endif %}</p>
+
     <header class="portada">
-      <p class="contexto"><b>{{ sol.industria }} en {{ sol.nombre_pais }}</b><span>{{ fecha_larga }}</span><span>{{ met.n_marcas }} marca{{ "s" if met.n_marcas != 1 }}, {{ met.total_anuncios }} anuncios activos</span>{% if ejemplo %}<span class="aviso-ejemplo">Datos de ejemplo: marcas y anuncios inventados</span>{% endif %}</p>
-      <h1>{{ an.titular }}</h1>
-      <p class="sub">{{ an.subtitulo }}</p>
-      {% if an.tendencias %}
-      <ul class="hallazgos">
-        {% for t in an.tendencias %}<li><strong>{{ t.titulo }}</strong><span>{{ t.detalle }}</span></li>{% endfor %}
-      </ul>
-      {% endif %}
+      <section class="loseta t-marca p-titular">
+        <div class="cab"><span>La historia de este mercado</span><em>{{ met.n_marcas }} marca{{ "s" if met.n_marcas != 1 }}</em></div>
+        <h1{% if an.titular | length > 46 %} class="muy-largo"{% elif an.titular | length > 30 %} class="largo"{% endif %}>{{ an.titular }}</h1>
+        <p class="sub">{{ an.subtitulo }}</p>
+      </section>
+      <section class="loseta t-hielo p-estrella" id="estrella"></section>
+      <section class="loseta t-noche p-dias" id="p-dias"></section>
+      <section class="loseta t-blanco p-atencion" id="p-atencion"></section>
+      <section class="loseta t-cristal p-curva" id="p-curva"></section>
+      <section class="loseta t-cielo p-oferta" id="p-oferta"></section>
+      <section class="loseta t-cristal p-plat" id="p-plat"></section>
+      <section class="loseta t-blanco p-acelera" id="p-acelera"></section>
     </header>
+
+    <section class="cifras-clave" aria-label="Las cifras del informe">
+      {% if con_alcance %}
+      <div class="kpi t-cielo"><span>Alcance acumulado</span><strong>{{ met.alcance_total | corto }}</strong><p>Veces que una persona ha sido alcanzada por alguno de estos anuncios. Si ve dos, cuenta dos.</p></div>
+      {% else %}
+      <div class="kpi t-cielo"><span>Marcas analizadas</span><strong>{{ met.n_marcas }}</strong><p>Meta no ha dado datos de alcance para estos anuncios.</p></div>
+      {% endif %}
+      <div class="kpi t-cristal"><span>Anuncios activos</span><strong>{{ met.total_anuncios }}</strong><p>En marcha el día del informe, de {{ met.n_marcas }} marca{{ "s" if met.n_marcas != 1 }}.</p></div>
+      <div class="kpi t-marca"><span>Nuevos en 7 días</span><strong>{{ met.nuevos }}{% if met.nuevos_anterior %}<em class="delta">{{ "↑" if cambio > 0 else "↓" if cambio < 0 else "=" }} {{ cambio | abs }}</em>{% endif %}</strong><p>{% if met.nuevos_anterior %}Comparado con la semana anterior ({{ met.nuevos_anterior }} que siguen activos).{% else %}Anuncios que empezaron esta semana.{% endif %}</p></div>
+      <div class="kpi t-blanco"><span>Duración típica</span><strong>{% if met.mediana_dias is not none %}{{ met.mediana_dias }}<small>días</small>{% else %}—{% endif %}</strong><p>La mitad de los anuncios lleva más tiempo activo y la otra mitad, menos.</p></div>
+    </section>
   </div>
 
-  <div class="filtros" role="group" aria-label="Filtros del informe">
+  <div class="barra-fija">
     <div class="wrap">
-      <div class="chips" id="filtro-marcas" aria-label="Marcas"></div>
-      {% if con_alcance %}
-      <div class="segmento" aria-label="Medida principal">
-        <button type="button" data-medida="alcance" aria-pressed="true">Por alcance</button>
-        <button type="button" data-medida="activos" aria-pressed="false">Por anuncios</button>
+      <nav class="indice" aria-label="Secciones">
+        {% if an.hallazgos %}<a href="#resumen">Lo esencial</a>{% endif %}
+        <a href="#presencia">Presencia</a><a href="#ritmo">Ritmo</a><a href="#mensajes">Mensajes</a><a href="#ofertas">Ofertas</a><a href="#publico">Público</a>
+        {% if an.huecos %}<a href="#huecos">Huecos</a>{% endif %}
+        <a href="#anuncios">Anuncios</a><a href="#marcas">Marcas</a>
+      </nav>
+      <div class="filtros" role="group" aria-label="Filtros del informe">
+        <div class="chips" id="filtro-marcas" aria-label="Marcas"></div>
+        {% if con_alcance %}
+        <div class="segmento" aria-label="Medida principal">
+          <button type="button" data-medida="alcance" aria-pressed="true">Por alcance</button>
+          <button type="button" data-medida="activos" aria-pressed="false">Por anuncios</button>
+        </div>
+        {% endif %}
       </div>
-      {% endif %}
     </div>
   </div>
 
   <main class="wrap">
-    <noscript><p class="vacio">Los gráficos necesitan JavaScript. El PDF contiene el informe completo.</p></noscript>
-    <div class="paneles">
-      {{ panel("presencia", "¿Quién tiene más presencia?", "Alcance: personas a las que han llegado sus anuncios (si alguien ve dos, cuenta dos veces). Anuncios: cuántos tiene activos. Los porcentajes son sobre las marcas elegidas arriba." if con_alcance else "Anuncios activos de cada marca. Los porcentajes son sobre las marcas elegidas arriba.") }}
-      {{ panel("lanzamientos", "¿Cuándo han lanzado sus anuncios?", "Cada casilla cuenta los anuncios que empezaron esa semana. Más intenso, más lanzamientos. Solo aparecen los que siguen activos hoy.", "Pulsa una casilla para verlos.") }}
-      {{ panel("duracion", "¿Qué anuncios aguantan más?", "Cada círculo es un mensaje: más a la derecha, más tiempo activo" + (" y más grande, más alcance" if con_alcance else "") + ". La raya blanca es la mediana. Lo que una marca mantiene semanas suele funcionarle.", "Pulsa un círculo para leerlo.") }}
-      {{ panel("argumentos", "¿Con qué argumentos intentan convencer?", "De cada 100 mensajes distintos de una marca, cuántos usan cada argumento. Un mensaje puede usar varios.", "Pasa por encima del nombre de un argumento para ver qué incluye.") }}
-      {{ panel("ofertas", "¿Qué ofrecen?", "Ofertas, precios y condiciones escritos en sus anuncios, y quién los usa. El número es cuántos mensajes distintos de esa marca lo mencionan.") }}
-      {{ panel("canales", "¿Dónde publican?", "De cada 100 anuncios de una marca, cuántos salen en cada plataforma. Un anuncio puede salir en varias.") }}
-    </div>
+    <noscript><p class="vacio">Aquí ves el informe sin su parte interactiva. Ábrelo en tu navegador para filtrar, ampliar y ver todos los anuncios.</p></noscript>
 
-    <section class="bloque" aria-labelledby="t-anuncios">
-      <h2 id="t-anuncios">Los anuncios</h2>
-      <p class="como">Cada tarjeta es un mensaje distinto<span class="solo-web"> de las marcas elegidas arriba</span>. Los anuncios con el mismo texto se agrupan.<span class="solo-papel"> Aquí van los tres con más alcance de cada marca; en la web están todos.</span></p>
+    {% if an.hallazgos %}
+    <section class="seccion" id="resumen" aria-labelledby="h-resumen">
+      {{ seccion("resumen", "Lo", "esencial", "Los datos que cambiarían una decisión esta semana. Cada uno se explica con más detalle más abajo.") }}
+      <ol class="hallazgos">
+        {% for h in an.hallazgos %}<li class="t-{{ ['noche','cristal','hielo','cielo','blanco','marca'][loop.index0 % 6] }}"><span>{{ h.titulo }}</span><strong{% if h.cifra | length > 9 %} class="larga"{% endif %}>{{ h.cifra }}</strong><p>{{ h.detalle }}</p></li>{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    <section class="seccion" id="presencia" aria-labelledby="h-presencia">
+      {{ seccion("presencia", "Quién ocupa", "el espacio", "Publicar muchos anuncios no es lo mismo que llegar a mucha gente. Aquí se ven las dos cosas y cuánto rinde cada pieza.") }}
+      <div class="rejilla">
+        {{ panel("presencia", 12, "cristal", "Reparto de la atención", "La barra de arriba es el 100 % de las marcas elegidas. Debajo, cada marca por alcance y por número de anuncios." if con_alcance else "Parte de los anuncios activos que tiene cada marca.", "Pulsa una marca o una barra para ver sus anuncios.") }}
+        {% if con_alcance %}
+        {{ panel("eficiencia", 5, "blanco", "Gente alcanzada por anuncio", "Alcance de la marca dividido entre sus anuncios activos. Alto significa que cada pieza llega lejos, por presupuesto, por antigüedad o por ambas.") }}
+        {{ panel("concentracion", 7, "hielo", "¿Dependen de pocos anuncios?", "Qué parte del alcance de cada marca sale de sus tres mensajes más vistos. Cuanto más lleno el arco, más concentrada la apuesta.") }}
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="seccion" id="ritmo" aria-labelledby="h-ritmo">
+      {{ seccion("ritmo", "A qué", "ritmo", "Cuándo lanzan, quién está acelerando ahora y qué piezas llevan tanto tiempo en marcha que merece la pena estudiarlas.", " se mueven") }}
+      <div class="rejilla">
+        {{ panel("lanzamientos", 12, "cristal", "Lanzamientos de las últimas 12 semanas", "Cada casilla son los anuncios que empezaron esa semana. Cuanto más intenso el color, más lanzamientos. Solo aparecen los que siguen activos hoy.", "Pulsa una casilla para verlos.") }}
+        {{ panel("momento", 7, "blanco", "Quién acelera esta semana", "Anuncios nuevos en los últimos 7 días frente a los 7 anteriores. Las barras pequeñas son su ritmo de 12 semanas.") }}
+        {{ panel("dias", 5, "noche", "Qué día prefieren", "Día de la semana en que empezaron los anuncios activos.") }}
+        {{ panel("duracion", 12, "cristal", "Qué anuncios aguantan", "Cada círculo es un mensaje: más a la derecha, más días activo" + (" y más grande, más alcance" if con_alcance else "") + ". La raya clara es la mediana de la marca. Lo que se mantiene semanas suele estar funcionando.", "Pulsa un círculo para leerlo.") }}
+      </div>
+    </section>
+
+    <section class="seccion" id="mensajes" aria-labelledby="h-mensajes">
+      {{ seccion("mensajes", "Qué dicen y", "cómo lo dicen", "Los argumentos, el tono y las palabras. Es la parte que puedes copiar, evitar o contradecir.") }}
+      <div class="rejilla">
+        {{ panel("argumentos", 12, "cristal", "Argumentos para convencer", "De cada 100 mensajes distintos de una marca, cuántos usan cada argumento. Un mensaje puede usar varios.", "Pasa por encima de un argumento para ver qué incluye.") }}
+        {{ panel("enfoque", 6, "cielo", "¿Venden precio o venden marca?", "Parte de sus mensajes que habla de precio, descuento, regalo o condiciones. El resto se apoya en el producto o la marca.") }}
+        {{ panel("redaccion", 6, "blanco", "Cómo escriben", "Longitud habitual del texto y parte de los mensajes que usa emojis, preguntas o cifras.") }}
+        {{ panel("palabras", 7, "marca", "Las palabras que más repiten", "Cuantos más mensajes la usan, más grande. Se quitan los nombres de las marcas y las palabras vacías.", "Pulsa una palabra para leer dónde aparece.") }}
+        {{ panel("llamadas", 5, "cristal", "Qué te piden que hagas", "Verbos de llamada a la acción que aparecen en sus mensajes.") }}
+        {{ panel("ganchos", 12, "negro", "Así abren sus anuncios más vistos" if con_alcance else "Así abren sus anuncios", "La primera frase decide si alguien sigue leyendo. Esta es la de la pieza principal de cada marca.", "Pulsa una para ver el anuncio completo.") }}
+      </div>
+    </section>
+
+    <section class="seccion" id="ofertas" aria-labelledby="h-ofertas">
+      {{ seccion("ofertas", "Qué", "ofrecen", "Las promesas concretas: lo que regalan, descuentan o cobran. Si todas dicen lo mismo, esa oferta ya no distingue a nadie.") }}
+      <div class="rejilla">
+        {{ panel("ofertas", 12, "negro", "Ofertas, precios y condiciones", "Lo que aparece escrito en los anuncios y quién lo usa. El número es cuántos mensajes distintos de esa marca lo mencionan.") }}
+      </div>
+    </section>
+
+    <section class="seccion" id="publico" aria-labelledby="h-publico">
+      {{ seccion("publico", "A quién apuntan y", "dónde", "Es la segmentación que cada marca configura en sus anuncios: a quién quiere llegar, no quién acaba viéndolos.") }}
+      <div class="rejilla">
+        {{ panel("edades", 7, "cristal", "Edades", "De cada 100 anuncios de una marca, cuántos incluyen cada tramo de edad. Si todo está en 100, no filtra por edad.") }}
+        {{ panel("genero", 5, "blanco", "Género", "Anuncios dirigidos a todo el mundo, solo a mujeres o solo a hombres. La cifra es la parte que va a todos.") }}
+        {{ panel("lugares", 7, "cielo", "Zonas", "Lugares concretos que las marcas incluyen en la segmentación. Debajo de cada barra, los anuncios de cada marca.") }}
+        {{ panel("idiomas", 5, "hielo", "Idiomas", "Idiomas en los que están escritos sus anuncios. La cifra es el peso del principal.") }}
+        {{ panel("canales", 12, "cristal", "Plataformas", "De cada 100 anuncios de una marca, cuántos salen en cada plataforma. Un anuncio puede salir en varias.") }}
+      </div>
+    </section>
+
+    {% if an.huecos %}
+    <section class="seccion" id="huecos" aria-labelledby="h-huecos">
+      {{ seccion("huecos", "Dónde hay", "hueco", "Lo que casi ninguna de estas marcas está haciendo. No garantiza que funcione: es terreno poco disputado donde probar.") }}
+      <ul class="huecos">
+        {% for h in an.huecos %}<li class="t-{{ ['marca','noche','cielo','hielo'][loop.index0 % 4] }}"><strong>{{ h.cifra }}</strong><h3>{{ h.titulo }}</h3><p>{{ h.detalle }}</p><p class="prueba"><b>Qué probar</b>{{ h.prueba }}</p></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="seccion" id="anuncios" aria-labelledby="h-anuncios">
+      <div class="scab"><h2 id="h-anuncios">Los <span class="hl">anuncios</span></h2><p>Cada tarjeta es un mensaje distinto<span class="solo-web"> de las marcas elegidas</span>. Los anuncios con el mismo texto se agrupan.<span class="solo-papel"> Aquí van los tres principales de cada marca; en la web están todos.</span></p></div>
       <div class="controles" id="controles"></div>
       <p class="cuenta" id="cuenta" aria-live="polite"></p>
       <div class="lista" id="lista"></div>
       <button type="button" class="mas" id="ver-mas" hidden>Ver más</button>
     </section>
 
-    <section class="bloque" aria-labelledby="t-marcas">
-      <h2 id="t-marcas">Marca a marca</h2>
+    <section class="seccion" id="marcas" aria-labelledby="h-marcas">
+      {{ seccion("marcas", "Marca a", "marca", "El resumen de cada una, para consultarlo de un vistazo.") }}
       <div class="fichas">
         {% for m in met.marcas %}{% set a = an.marcas.get(m.page_id, {}) %}
-        <button type="button" class="fmarca" data-ficha="{{ m.page_id }}" data-color="{{ m.page_id }}">
-          <h3>{{ m.nombre }}</h3>
-          <span class="cifras">
-            {% if con_alcance %}<span><b>{{ "<1" if m.cuota_alcance == 0 and m.alcance else m.cuota_alcance }} %</b><span>del alcance</span></span>{% endif %}
-            <span><b>{{ m.activos }}</b><span>anuncio{{ "s" if m.activos != 1 }}</span></span>
-            <span><b>{{ m.nuevos }}</b><span>nuevo{{ "s" if m.nuevos != 1 }} en 7 días</span></span>
-          </span>
-          {% if a.conclusion %}<p>{{ a.conclusion }}</p>{% endif %}
+        <button type="button" class="fmarca t-{{ 'marca' if loop.index0 == 0 else 'cristal' }}" data-ficha="{{ m.page_id }}" data-color="{{ m.page_id }}">
+          <span class="fnombre"><i class="punto"></i>{{ m.nombre }}</span>
+          <span class="fcifra">{% if con_alcance %}{{ "<1" if m.cuota_alcance == 0 and m.alcance else m.cuota_alcance }}%<small>del alcance</small>{% else %}{{ m.cuota }}%<small>de los anuncios</small>{% endif %}</span>
+          <span class="fdatos"><span><b>{{ m.activos }}</b>anuncio{{ "s" if m.activos != 1 }}</span><span><b>{{ m.nuevos }}</b>nuevo{{ "s" if m.nuevos != 1 }}</span><span><b>{{ m.mediana_dias if m.mediana_dias is not none else "—" }}</b>días (mediana)</span></span>
+          {% if a.conclusion %}<span class="ftexto">{{ a.conclusion }}</span>{% endif %}
           <span class="ver">Ver su ficha</span>
         </button>
         {% endfor %}
       </div>
     </section>
 
-    <section class="metodo" aria-label="Cómo se ha hecho">
+    <section class="metodo t-cristal" aria-label="Cómo se ha hecho">
       <div>
         <h2>Cómo leer las cifras</h2>
         <dl>
@@ -103,6 +192,7 @@
           {% if con_alcance %}<dt>Alcance</dt><dd>Suma de personas de la Unión Europea a las que ha llegado cada anuncio desde que empezó, según Meta. Repite personas y no es el gasto.</dd>{% endif %}
           <dt>Mensaje</dt><dd>Un texto distinto. Varios anuncios con el mismo texto cuentan como uno.</dd>
           <dt>Nuevo</dt><dd>Empezó a publicarse en los últimos 7 días.</dd>
+          <dt>Mediana</dt><dd>El valor del medio: la mitad queda por encima y la mitad por debajo.</dd>
         </dl>
       </div>
       <div>
@@ -114,12 +204,17 @@
           {% if met.sin_anuncios %}<li>Comprobadas sin anuncios activos hoy: {{ met.sin_anuncios | join(", ") }}.</li>{% endif %}
           {% if met.no_localizadas and not sol.marcas %}<li>No localizadas con la búsqueda de Meta (pueden estar anunciándose): {{ met.no_localizadas | join(", ") }}.</li>{% endif %}
           {% if met.empleo_apartados %}<li>{{ met.empleo_apartados }} anuncio{{ "s" if met.empleo_apartados != 1 }} de ofertas de empleo apartado{{ "s" if met.empleo_apartados != 1 }}: no van dirigidos a clientes.</li>{% endif %}
-          <li>Las cifras se calculan directamente de los datos. {% if an.fuente == "claude" %}El titular y las conclusiones los redacta una IA a partir de ellos.{% endif %} Argumentos y ofertas se detectan por palabras en los textos: pueden escaparse formas poco habituales.</li>
+          <li>Las cifras se calculan directamente de los datos. {% if an.fuente == "claude" %}El titular y las conclusiones por marca los redacta una IA a partir de ellos.{% endif %} Argumentos, ofertas y llamadas a la acción se detectan por palabras: pueden escaparse formas poco habituales.</li>
         </ul>
+        <p class="firma">AdSignal, un proyecto de Jorge Lajo</p>
       </div>
     </section>
   </main>
-  <footer><span>AdSignal · Informe {{ sol.id or "" }}</span><a href="../index.html#pedir">Pedir otro informe</a></footer>
+  <section class="cierre" aria-labelledby="h-cierre">
+    <h2 id="h-cierre">Deja de investigar <span class="hl">a mano</span>.</h2>
+    <a class="boton solo-web" href="../index.html#pedir">Pedir otro informe</a>
+  </section>
+  <footer><span>AdSignal, un proyecto de Jorge Lajo</span><a href="../privacidad.html">Privacidad</a></footer>
 
   <dialog class="lupa" id="lupa" aria-labelledby="lupa-titulo">
     <div class="dcab">
@@ -132,6 +227,7 @@
       </div>
     </div>
     <div class="dcuerpo" id="lupa-cuerpo"></div>
+    <p class="lectura" id="lupa-lectura" hidden><span>Qué nos dice</span><b></b></p>
   </dialog>
 
   <dialog class="cajon" id="cajon" aria-labelledby="cajon-titulo">
