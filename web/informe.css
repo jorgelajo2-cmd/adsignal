@@ -1,7 +1,8 @@
 /* AdSignal: el informe. Se incrusta en cada informe al generarlo.
    La marca de la landing (negro azulado, azul AdSignal, cristal, Inter) en una composición de
    losetas. Cada loseta define su tono; los gráficos solo usan esas variables.
-   --bg puede ser un degradado; --plano es su color liso, para bordes y sombras. */
+   --bg puede ser un degradado; --plano es su color liso, para bordes y sombras.
+   Los nombres largos de marca pasan a dos líneas en lugar de cortarse. */
 :root {
   --lienzo: #05070d; --claro: #f2f4f8; --gris: #a3abbc; --apagado: #6f7890;
   --marca: #3d63ff; --marca-300: #8aa4ff; --marca-100: #c9d5ff; --carta: #0c101b; --raya: rgba(255,255,255,.08); --raya-alta: rgba(255,255,255,.14);
