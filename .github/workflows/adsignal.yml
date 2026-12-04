@@ -28,6 +28,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read   # para comprobar que GitHub ya ve la web subida
 
 concurrency:
   group: adsignal
@@ -42,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+      url: ${{ steps.despliegue4.outputs.page_url || steps.despliegue3.outputs.page_url || steps.despliegue2.outputs.page_url || steps.despliegue1.outputs.page_url }}
     steps:
       # Lo último de la rama, no el commit de cuando se pidió la ejecución: si esperaba en cola,
       # publicaría la web sin los informes que acaba de guardar la anterior
@@ -55,7 +56,14 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - name: Instalar dependencias
+        run: |
+          for i in 1 2 3; do
+            pip install -r requirements.txt && exit 0
+            echo "No se pudo instalar (intento $i); se reintenta"
+            sleep 10
+          done
+          exit 1
 
       - name: Generar los informes pendientes
         id: generar
@@ -82,8 +90,18 @@ jobs:
             echo "nuevos=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Informes nuevos"
-            git pull --rebase
-            git push
+            # Si alguien sube cambios a la vez, se reintenta en lugar de fallar
+            subido=false
+            for i in 1 2 3 4; do
+              if git pull --rebase && git push; then subido=true; break; fi
+              echo "No se pudo subir (intento $i); se reintenta"
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+            if [ "$subido" != "true" ]; then
+              echo "::error::No se han podido guardar los informes en el repositorio."
+              exit 1
+            fi
             echo "nuevos=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -99,13 +117,70 @@ jobs:
         with:
           path: web
 
-      - if: steps.decidir.outputs.publicar == 'true'
-        id: despliegue
+      # GitHub tarda a veces unos segundos en poder ver el artefacto recién subido, y el despliegue
+      # falla con «No artifacts named github-pages were found». Se espera a verlo...
+      - name: Esperar a que GitHub registre la web subida
+        if: steps.decidir.outputs.publicar == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -ge 1 ]; then echo "Artefacto visible tras $((i * 4)) s"; exit 0; fi
+            sleep 4
+          done
+          echo "::warning::GitHub aún no muestra el artefacto; se intenta el despliegue igualmente."
+
+      # ...y si aun así falla, se reintenta con esperas cada vez más largas (unos 3 minutos en total)
+      - id: despliegue1
+        if: steps.decidir.outputs.publicar == 'true'
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - name: Esperar antes del 2.º intento
+        if: steps.despliegue1.outcome == 'failure'
+        run: sleep 20
+
+      - id: despliegue2
+        if: steps.despliegue1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes del 3.er intento
+        if: steps.despliegue2.outcome == 'failure'
+        run: sleep 45
+
+      - id: despliegue3
+        if: steps.despliegue2.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes del 4.º intento
+        if: steps.despliegue3.outcome == 'failure'
+        run: sleep 90
+
+      - id: despliegue4
+        if: steps.despliegue3.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # Los emails solo salen cuando el informe ya se puede abrir. Si la web no se ha podido publicar,
+      # los informes quedan guardados y la siguiente ejecución programada vuelve a intentarlo.
+      - name: Comprobar que la web se ha publicado
+        id: estado
+        run: |
+          if [ "${{ steps.decidir.outputs.publicar }}" != "true" ] \
+             || [ "${{ steps.despliegue1.outcome }}" = "success" ] || [ "${{ steps.despliegue2.outcome }}" = "success" ] \
+             || [ "${{ steps.despliegue3.outcome }}" = "success" ] || [ "${{ steps.despliegue4.outcome }}" = "success" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::GitHub Pages no ha aceptado la web tras 4 intentos. Los informes están guardados; los emails salen cuando se publique, en la próxima ejecución programada."
+          fi
 
       - name: Enviar los informes ya publicados
         id: enviar
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.estado.outputs.ok == 'true'
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
@@ -114,9 +189,17 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL }}
         run: python -m motor.procesar enviar
 
+      # Si el fallo de publicación se repite en la ejecución programada que lo reintenta, ya no es
+      # pasajero: ahí sí se marca en rojo (GitHub avisa por email)
+      - name: Avisar si la web sigue sin publicarse
+        if: github.event_name == 'schedule' && steps.estado.outputs.ok == 'false'
+        run: |
+          echo "::error::GitHub Pages sigue sin aceptar la web tras varios intentos seguidos. Hay informes guardados sin enviar."
+          exit 1
+
       # Marca la ejecución en rojo (GitHub avisa por email) sin frenar al resto de solicitudes
       - name: Avisar si algo necesita revisión
-        if: github.event_name != 'push' && (steps.generar.outputs.problemas != '0' || steps.enviar.outputs.problemas != '0')
+        if: github.event_name != 'push' && (steps.generar.outputs.problemas != '0' || (steps.estado.outputs.ok == 'true' && steps.enviar.outputs.problemas != '0'))
         run: |
           echo "::error::Hay solicitudes con problemas. Mira la columna 'error' de la hoja y el registro de los pasos de generar y enviar."
           exit 1
