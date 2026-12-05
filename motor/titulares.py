@@ -14,7 +14,6 @@ from __future__ import annotations
 import hashlib
 from collections import Counter
 
-from .lectura import ARGUMENTOS
 
 # diseño de portada que dibuja cada historia
 DISENOS = {"dominio": "cifra", "duelo": "duelo", "volumen": "duelo", "ofensiva": "cifra", "oferta": "lista",
@@ -129,7 +128,7 @@ def _candidatas(met: dict) -> list[dict]:
                      [f"Aquí se compite por {arg.lower()}",
                       f"{_de_cada_diez(parte)} de cada 10 mensajes tiran de {arg.lower()}",
                       f"El sector habla el mismo idioma: {arg.lower()}"],
-                     [f"El {parte} % de los mensajes {base} usa este argumento: {ARGUMENTOS[arg][0].lower()}."],
+                     [f"El {parte} % de los mensajes {base} usa este argumento: {met['categorias']['argumentos'].get(arg, arg).lower().rstrip('.')}."],
                      marcas=[m["page_id"] for m in marcas if m["argumentos"].get(arg)],
                      cifra={"valor": f"{parte} %", "nota": f"de los mensajes habla de {arg.lower()}", "parte": parte})
 
@@ -140,7 +139,7 @@ def _candidatas(met: dict) -> list[dict]:
         historia("longevo", 0.3 + min(dias, 365) / 260,
                  [f"El anuncio que {record['nombre']} no quiere apagar",
                   f"{dias} días en marcha: algo le funciona a {record['nombre']}",
-                  "La pieza que ha resistido a todas las demás"],
+                  f"La pieza de {record['nombre']} que resiste a todas las demás"],
                  [f"Lleva {dias} días activo, el que más {base}. Lo que se mantiene tanto suele estar dando resultado."],
                  marcas=[record["page_id"]],
                  cita={"texto": record["mas_longevo"]["texto"], "dias": dias, "url": record["mas_longevo"].get("url", "")})

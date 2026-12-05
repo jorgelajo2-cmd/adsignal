@@ -1,7 +1,7 @@
 /* AdSignal — sistema de marca (minimalista)
    Una sola superficie: cristal oscuro. Un solo acento: azul, solo en la luz de fondo
-   y en los datos. Tipografía Inter. Sin animaciones decorativas. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+   y en los datos. Tipografía Geist (cifras tabulares). Sin animaciones decorativas. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap");
 
 :root {
   --bg: #05070D;
@@ -16,7 +16,8 @@
   --blue-300: #8AA4FF;
   --data: linear-gradient(90deg, #2747F2, #8AA4FF);
 
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; /* cifras: Geist con números tabulares, sin monoespaciada */
   --t-sm: 0.875rem; --t-md: 1rem;
   --t-xl: clamp(1.9rem, 3.2vw, 2.6rem);
   --t-2xl: clamp(2.6rem, 5.6vw, 4.4rem);

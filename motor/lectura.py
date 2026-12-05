@@ -18,24 +18,43 @@ def normalizar(texto: str) -> str:
 
 
 # argumento → (qué significa, expresión sobre el texto sin acentos)
+# Pensados para cualquier sector (viajes, banca, moda, alimentación, servicios…), no solo para uno.
 ARGUMENTOS: dict[str, tuple[str, str]] = {
     "Precio": ("Habla de precio, descuento o ahorro",
-               r"\b(precios?|descuentos?|rebajas?|barat[oa]s?|ahorr[a-z]*|ofertas?|promocion(es)?|2x1|3x2|sin permanencia)\b"),
+               r"\b(precios?|descuentos?|descuentazos?|rebajas?|barat[oa]s?|ahorr[a-z]*|ofertas?|promocion(es)?|chollos?|"
+               r"2x1|3x2|sin permanencia|low cost|mejor precio|tarifas?|gastar de mas|economic[oa]s?|dto)\b"),
     "Urgencia": ("Mete prisa: plazo o plazas limitadas",
-                 r"\b(ultim[oa]s? (dias?|horas?|plazas?|unidades)|solo (hoy|esta semana|este mes|por tiempo)|hasta el \d|"
-                 r"antes de que|plazas limitadas|tiempo limitado|aprovecha ya|no te lo pierdas|se acaba)\b"),
+                 r"\b(ultim[oa]s? (dias?|horas?|plazas?|unidades|oportunidad)|ultimo dia|solo (hoy|esta semana|este mes|por tiempo|hasta)|"
+                 r"hasta el \d|antes de que|plazas (muy )?limitadas|tiempo limitado|aprovecha ya|no te lo pierdas|se acaba|"
+                 r"date prisa|no esperes|quedan pocas|termina (hoy|manana|el)|por tiempo limitado)\b"),
     "Novedad": ("Presenta algo nuevo: lanzamiento o apertura",
-                r"\b(nuev[oa]s?|estren[a-z]*|lanzamiento|apertura|abrimos|ya disponible|recien llegad[oa]s?)\b"),
+                r"\b(nuev[oa]s?|novedad(es)?|estren[a-z]*|lanzamiento|apertura|abrimos|ya disponible|recien llegad[oa]s?|"
+                r"presentamos|por fin|ya esta aqui)\b"),
     "Comunidad": ("Invita a formar parte o cita a otros clientes",
-                  r"\b(comunidad|unete|miles de|socios|ya confian|personas ya|como tu)\b"),
+                  r"\b(comunidad|unete|forma parte|miles de|millones de (clientes|personas|usuarios|viajeros|socios)|socios|"
+                  r"ya confian|personas ya|como tu)\b"),
     "Resultados": ("Promete un logro o una mejora",
-                   r"\b(resultados?|consigue|transforma[a-z]*|tus objetivos|tu objetivo|mejora tu|se notan?)\b"),
+                   r"\b(resultados?|consigue|logra|transforma[a-z]*|tus objetivos|tu objetivo|mejora tu|se notan?|"
+                   r"rendimiento|antes y despues)\b"),
     "Calidad": ("Destaca el producto o su calidad",
-                r"\b(calidad|premium|disenad[oa]s?|artesan[a-z]*|los mejores|el mejor|la mejor|ultima generacion)\b"),
+                r"\b(calidad|premium|disenad[oa]s?|artesan[a-z]*|los mejores|el mejor|la mejor|las mejores|ultima generacion|"
+                r"excelencia|materiales|seleccionad[oa]s?|premiad[oa]s?|galardonad[oa]s?|exclusiv[oa]s?|lujo|autentic[oa]s?)\b"),
     "Comodidad": ("Fácil, rápido, cerca o desde el móvil",
-                  r"\b(app|facil[a-z]*|en minutos|cuando quieras|donde quieras|online|a domicilio|cerca de ti|24 horas|24h|sin colas)\b"),
+                  r"\b(app|facil[a-z]*|en minutos|cuando quieras|donde quieras|online|a domicilio|cerca de ti|24 horas|24h|"
+                  r"sin colas|sin estres|nos encargamos|todo incluido|en un clic|rapid[oa]s?|comod[oa]s?|flexib[a-z]*|"
+                  r"desde casa|sin papeleos?|sin complicaciones|sin preocupaciones)\b"),
     "Confianza": ("Garantías, opiniones o experiencia",
-                  r"\b(garantia[a-z]*|devolvemos|opiniones|valorad[oa]s?|anos de experiencia|expertos?|desde (18|19)\d\d)\b"),
+                  r"\b(garantia[a-z]*|garantizad[oa]s?|devolvemos|opiniones|resenas|valoracion(es)?|valorad[oa]s?|estrellas|"
+                  r"anos de experiencia|expertos?|desde (18|19|20)\d\d|confia[a-z]*|confianza|confiad[oa]s?|lideres|"
+                  r"numero 1|certificad[oa]s?|avalad[oa]s?|nos avalan)\b"),
+    "Inspiración": ("Hace soñar: experiencias, emociones, momentos",
+                    r"\b(suenos?|vive|vivir|experiencias?|inolvidables?|escapadas?|aventuras?|disfruta[a-z]*|emocion[a-z]*|"
+                    r"sumergete|magia|magic[oa]s?|encanto|momentos?|imagina|descubre (la|el|los|las|tu)|rincones|"
+                    r"paisajes?|recuerdos?)\b"),
+    "Testimonio": ("Habla un cliente o un creador en primera persona",
+                   r"(\bpubli\b|#ad\b|#publi|\ben mi caso\b|\bos (enseno|cuento|dejo|traigo)\b|\bte (dejo|cuento|enseno)\b|"
+                   r"\bmi experiencia\b|\blo he probado\b|\bnos encanto\b|\bme encanta\b|\bnuestros clientes (dicen|opinan)\b|"
+                   r"\btestimonio|\basi lo cuenta|\bguardate este video\b|\bfui con\b)"),
 }
 _ARGUMENTOS = {nombre: re.compile(patron) for nombre, (_, patron) in ARGUMENTOS.items()}
 _PRECIO = re.compile(r"\d(?:[.,]\d+)?\s?(?:€|eur\b|euros?\b)|\d\s?%\s?(?:de )?(?:descuento|dto)|[-−]\s?\d{1,2}\s?%", re.I)
@@ -72,7 +91,7 @@ _COSAS_GRATIS = {
     "primera semana": "Primera semana", "clase de prueba": "Clase de prueba", "dia de prueba": "Día de prueba",
     "prueba": "Prueba", "diagnostico": "Diagnóstico", "estudio": "Estudio", "consulta": "Consulta",
     "presupuesto": "Presupuesto", "valoracion": "Valoración", "revision": "Revisión", "parking": "Parking",
-    "montaje": "Montaje",
+    "montaje": "Montaje", "cancelacion": "Cancelación", "entrada": "Entrada", "actividad": "Actividad",
 }
 _ALT = "|".join(sorted((re.escape(k) for k in _COSAS_GRATIS), key=len, reverse=True))
 _ENTRE = r"(?:\s+(?:y|de|totalmente|completamente|es|sale|te sale|incluid[oa]|100\s?%)){0,3}\s+"
@@ -157,11 +176,19 @@ def ofertas(texto: str) -> list[tuple[str, str]]:
         halladas.append(("Precio", f"{desde}{_importe(m.group(1))} €"))
 
     for patron, etiqueta in ((r"\bsin permanencia\b", "Sin permanencia"), (r"\bsin matricula\b", "Sin matrícula"),
-                             (r"\bsin comisiones\b", "Sin comisiones"), (r"\bsin intereses\b", "Sin intereses")):
+                             (r"\bsin comisiones\b", "Sin comisiones"), (r"\bsin intereses\b", "Sin intereses"),
+                             (r"\bsin compromiso\b", "Sin compromiso"), (r"\bsin cuota\b", "Sin cuota"),
+                             (r"\bprecio (minimo )?garantizado\b", "Precio garantizado"),
+                             (r"\b(pago a plazos|paga a plazos|paga en \d{1,2} plazos|financiacion)\b", "Pago a plazos"),
+                             (r"\b(codigo|cupon)( promocional| descuento| de descuento)?:? (?=[a-z]*\d)[a-z0-9]{4,}\b", "Código de descuento"),
+                             (r"\bcashback\b", "Cashback")):
         if re.search(patron, n):
             halladas.append(("Condiciones", etiqueta))
     for patron, etiqueta in ((r"\bblack\s?friday\b", "Black Friday"), (r"\bcyber\s?monday\b", "Cyber Monday"),
-                             (r"\brebajas de (enero|verano|invierno)\b", "Rebajas")):
+                             (r"\brebajas de (enero|verano|invierno)\b", "Rebajas"), (r"\bnavidad(es)?\b", "Navidad"),
+                             (r"\bsan valentin\b", "San Valentín"), (r"\bvuelta al cole\b", "Vuelta al cole"),
+                             (r"\bdia de la madre\b", "Día de la Madre"), (r"\bdia del padre\b", "Día del Padre"),
+                             (r"\bsingles day\b", "Singles Day")):
         if re.search(patron, n):
             halladas.append(("Campaña", etiqueta))
 

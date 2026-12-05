@@ -4,7 +4,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import analisis, informe, metricas
+import os
+
+from . import analisis, informe, metricas, sector_ia
 from .sectores import buscar_sector
 from .seguridad import ocultar
 from .solicitud import Solicitud
@@ -30,11 +32,13 @@ def generar_informe(sol: Solicitud, fuente: str, usar_ia: bool | None, carpeta: 
     avisos: list[str] = []
     sin_anuncios: list[str] = []
     no_localizadas: list[str] = []
+    historial: dict = {}
     if fuente == "meta":
         from .meta_api import recolectar
         recogida = recolectar(sol, log=lambda m: log("  " + m))
         anuncios, avisos = recogida.anuncios, recogida.avisos
         sin_anuncios, no_localizadas = recogida.sin_anuncios, recogida.no_localizadas
+        historial = recogida.historial
     else:
         from .ejemplo import anuncios_de_ejemplo
         anuncios = anuncios_de_ejemplo(sol)
@@ -43,9 +47,20 @@ def generar_informe(sol: Solicitud, fuente: str, usar_ia: bool | None, carpeta: 
 
     log(f"  calculando métricas de {len(anuncios)} anuncios…")
     # En el sector del empleo, las ofertas de trabajo son justo lo que se analiza
-    met = metricas.calcular(anuncios, sol.fecha, apartar_empleo=buscar_sector(sol.industria) not in ("Empleo", "Franquicias"))
+    met = metricas.calcular(anuncios, sol.fecha, apartar_empleo=buscar_sector(sol.industria) not in ("Empleo", "Franquicias"),
+                            historial=historial, pais=sol.pais)
     met["avisos"] = avisos
     met["sin_anuncios"], met["no_localizadas"] = sin_anuncios, no_localizadas
+    if usar_ia is None:
+        usar_ia = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    # Cada sector tiene su lenguaje: la IA construye sus categorías y clasifica los mensajes
+    leido = False
+    if usar_ia:
+        log("  leyendo el sector con IA…")
+        leido = sector_ia.enriquecer(sol.industria, sol.nombre_pais, met, log=lambda m: log(m))
+    if not leido:  # sin IA (o si falla), el motor experto construye el mapa del sector
+        from .experto import taxonomia
+        taxonomia.enriquecer(met, sol.industria, log=log)
     an = analisis.analizar(sol, met, usar_ia)
     log(f"  análisis hecho con: {an['fuente']}")
     ejemplo = fuente != "meta"

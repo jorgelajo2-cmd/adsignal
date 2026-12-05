@@ -356,7 +356,8 @@ class Informe(ConEntorno):
         met = metricas.calcular([anuncio("1", malo, 1, malo) | limpio], sol.fecha)
         html = informe.generar(sol, met, analisis.analizar(sol, met, False), False, self.tmp).read_text(encoding="utf-8")
         self.assertNotIn("<img src=x", html)
-        self.assertIn("\\u003c/script>", html)
+        self.assertEqual(html.count("<script"), 1)  # solo el script propio del informe
+        self.assertNotIn("</script><img", html)
 
 
 class Portada(unittest.TestCase):
@@ -545,3 +546,160 @@ class Flujo(ConEntorno):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VariedadDeTextos(unittest.TestCase):
+    def relato(self, industria):
+        from datetime import date
+
+        from motor import sintesis
+        from motor.ejemplo import anuncios_de_ejemplo
+        sol = Solicitud.desde_texto(industria)
+        sol.fecha = date(2026, 12, 1)
+        met = metricas.calcular(anuncios_de_ejemplo(sol), sol.fecha)
+        return sintesis.construir(sol, met, analisis.analizar(sol, met, False), "1 de diciembre de 2026")
+
+    def test_el_mismo_informe_dice_siempre_lo_mismo(self):
+        a, b = self.relato("Gimnasios"), self.relato("Gimnasios")
+        self.assertEqual([c["titulo"] for c in a["capitulos"]], [c["titulo"] for c in b["capitulos"]])
+
+    def test_sectores_distintos_no_repiten_los_mismos_titulos(self):
+        sectores = ("Gimnasios", "Moda", "Seguros de coche", "Bancos", "Perfumes", "Viajes")
+        titulos = [[c["titulo"] for c in self.relato(s)["capitulos"]] for s in sectores]
+        # ningún título puede salir igual en la mitad o más de los informes
+        from collections import Counter
+        cuenta = Counter(t for lista in titulos for t in set(lista))
+        self.assertLess(max(cuenta.values()), len(sectores) / 2, cuenta.most_common(3))
+
+
+class MotorExperto(unittest.TestCase):
+    """El análisis sin IA de pago: específico de cada modelo de negocio y con cifras comprobables."""
+    SECTORES = ("Gimnasios", "Moda", "Seguros de coche", "Bancos", "Viajes", "Clínicas dentales", "Academias de inglés", "Concesionarios")
+
+    @classmethod
+    def setUpClass(cls):
+        from datetime import date
+
+        from motor import sintesis
+        from motor.ejemplo import anuncios_de_ejemplo
+        from motor.experto import taxonomia
+        cls.casos = {}
+        for ind in cls.SECTORES:
+            sol = Solicitud.desde_texto(ind)
+            sol.fecha = date(2026, 12, 1)
+            met = metricas.calcular(anuncios_de_ejemplo(sol), sol.fecha)
+            taxonomia.enriquecer(met, ind, log=lambda m: None)
+            an = analisis.analizar(sol, met, False)
+            cls.casos[ind] = (sol, met, an, sintesis.construir(sol, met, an, "1 de diciembre de 2026"))
+
+    def test_el_analisis_sale_del_motor_experto(self):
+        for ind, (_, met, an, _) in self.casos.items():
+            self.assertEqual(an["fuente"], "experto", ind)
+            self.assertEqual(met["categorias"]["fuente"], "experto", ind)
+            self.assertGreaterEqual(len(an["resumen"]), 3, ind)
+            self.assertTrue(an["recomendaciones"], ind)
+            self.assertTrue(an["carta"], ind)
+
+    def test_las_tesis_cambian_entre_modelos_de_negocio(self):
+        tipos = [an["portada"]["tipo"] for _, _, an, _ in self.casos.values()]
+        self.assertGreaterEqual(len(set(tipos)), 3, tipos)
+        titulares = [an["titular"] for _, _, an, _ in self.casos.values()]
+        self.assertEqual(len(set(titulares)), len(titulares), titulares)
+
+    def test_las_categorias_son_propias_de_cada_sector(self):
+        productos = {ind: set(met["categorias"]["productos"]) for ind, (_, met, _, _) in self.casos.items()}
+        self.assertNotEqual(productos["Bancos"], productos["Moda"])
+        self.assertTrue(productos["Bancos"] & {"Cuenta", "Hipoteca", "Tarjeta"}, productos["Bancos"])
+
+    def test_la_inversion_es_una_horquilla_creible(self):
+        for ind, (_, met, an, rel) in self.casos.items():
+            inv = an["inversion"]
+            self.assertLess(inv["lo"], inv["hi"], ind)
+            self.assertTrue(inv["texto"].startswith("entre "), inv["texto"])
+            cap = next(c for c in rel["capitulos"] if c["id"] == "inversion")
+            self.assertIn("estimación", cap["lectura"])
+            self.assertAlmostEqual(sum(m["inversion"]["cuota"] for m in met["marcas"]), 100, delta=len(met["marcas"]))
+
+    def test_los_capitulos_llevan_la_lectura_experta(self):
+        for ind, (_, _, _, rel) in self.casos.items():
+            self.assertTrue(any(c.get("experto") for c in rel["capitulos"]), ind)
+
+    def test_sin_alcance_no_se_inventa_inversion(self):
+        from motor.experto import inversion
+        self.assertIsNone(inversion.estimar({"alcance_total": 0, "marcas": []}, "gimnasios"))
+
+    def test_los_textos_no_dicen_cosas_imposibles(self):
+        for ind, (_, _, an, _) in self.casos.items():
+            todo = json.dumps(an, ensure_ascii=False)
+            self.assertNotIn("solo el 0 %", todo, ind)
+            self.assertNotIn("None", todo, ind)
+
+
+class LecturaDelSectorConIA(unittest.TestCase):
+    """La IA define las categorías del sector; el código calcula las cifras."""
+
+    @staticmethod
+    def _respuesta_simulada(sector, pais, filas):
+        productos, formatos = ["Plan mensual", "Clases dirigidas", "Entrenador personal"], ["Catálogo y precio", "Creador", "Marca"]
+        propuestas = ["Sin permanencia", "Ambiente de comunidad", "Resultados visibles", "Precio bajo"]
+        return {
+            "como_se_compite": "Se compite por precio y por comunidad.",
+            "productos": [{"nombre": p, "descripcion": f"Anuncios de {p.lower()}."} for p in productos],
+            "propuestas": [{"nombre": p, "descripcion": f"Promete {p.lower()}."} for p in propuestas],
+            "ganchos": [{"nombre": "Precio desde", "descripcion": "Un precio de entrada."}],
+            "formatos": [{"nombre": f, "descripcion": f"Contado como {f.lower()}."} for f in formatos],
+            "mensajes": [{"id": f["id"], "producto": productos[i % 3], "propuestas": [propuestas[i % 4]],
+                          "gancho": "Precio desde" if i % 2 else "", "oferta": "Desde 19 €" if i % 2 else "",
+                          "formato": formatos[i % 3], "etapa": ["Descubrimiento", "Consideración", "Conversión"][i % 3]}
+                         for i, f in enumerate(filas)],
+        }
+
+    def _generar(self, respuesta):
+        from motor import pipeline, sector_ia
+        sol = Solicitud.desde_texto("gimnasios")
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(sector_ia, "_llamar", side_effect=respuesta), \
+                mock.patch.object(analisis, "_por_claude", side_effect=RuntimeError("sin IA")), \
+                mock.patch("motor.pdf.generar_pdf", side_effect=RuntimeError("sin PDF")):
+            r = pipeline.generar_informe(sol, "ejemplo", True, Path(tmp), log=lambda m: None)
+            html = Path(r.archivo).read_text(encoding="utf-8")
+            datos = json.loads(Path(r.archivo).with_suffix(".json").read_text(encoding="utf-8")) \
+                if Path(r.archivo).with_suffix(".json").exists() else None
+        return html, datos
+
+    def test_las_categorias_del_sector_llegan_al_informe(self):
+        html, _ = self._generar(self._respuesta_simulada)
+        self.assertIn('id="sector"', html)
+        self.assertIn("Se compite por precio y por comunidad.", html)
+        self.assertIn("Entrenador personal", html)
+        self.assertIn("Creador", html)  # un formato definido por la IA
+        # las categorías genéricas de las reglas ya no aparecen como argumentos
+        self.assertNotIn('"Confianza"', html)
+
+    def test_si_la_ia_falla_sale_con_las_reglas(self):
+        html, _ = self._generar(RuntimeError("sin conexión"))
+        # sin IA, el motor experto construye el mapa del sector por su cuenta
+        self.assertIn("Cómo se cuentan los anuncios", html)
+        self.assertNotIn("Se compite por precio y por comunidad.", html)
+        self.assertIn('id="mensajes"', html)
+
+    def test_clasificacion_incompleta_se_descarta(self):
+        from motor import sector_ia
+        met = {"marcas": [{"page_id": "1", "nombre": "A", "mensajes": [
+            {"titulo": "t", "texto": f"texto {i}", "alcance": 10, "dias": 3, "sin_texto": False} for i in range(10)]}]}
+        filas, por_id = sector_ia._entrada("gimnasios", met)
+        res = self._respuesta_simulada("gimnasios", "España", filas[:5])  # solo la mitad clasificada
+        self.assertFalse(sector_ia.aplicar(met, res, por_id))
+        self.assertNotIn("categorias", met)
+
+    def test_mapa_suma_cien_por_dimension(self):
+        from motor import ejemplo, sector_ia
+        sol = Solicitud.desde_texto("gimnasios")
+        met = metricas.calcular(ejemplo.anuncios_de_ejemplo(sol), sol.fecha)
+        filas, por_id = sector_ia._entrada("gimnasios", met)
+        self.assertTrue(sector_ia.aplicar(met, self._respuesta_simulada("gimnasios", "España", filas), por_id))
+        for dim in ("productos", "formatos", "etapas"):
+            total = sum(v["pct"] for v in met["sector"][dim]["total"].values())
+            self.assertAlmostEqual(total, 100, delta=2)
+        self.assertEqual(met["categorias"]["fuente"], "ia")
+        self.assertTrue(all(set(m["argumentos"]) <= set(met["categorias"]["argumentos"]) for m in met["marcas"]))

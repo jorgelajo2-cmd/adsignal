@@ -10,6 +10,8 @@ Para procesar automáticamente las solicitudes de la hoja: python -m motor.proce
 from __future__ import annotations
 
 import argparse
+import getpass
+import os
 import sys
 from pathlib import Path
 
@@ -37,6 +39,9 @@ def main(argv=None) -> int:
     print(f"Informe de «{sol.industria}» en {sol.nombre_pais}")
     if a.fuente == "meta":
         pedir_token_si_falta()
+    if a.ia == "si" and not os.environ.get("ANTHROPIC_API_KEY") and sys.stdin.isatty():
+        clave = getpass.getpass("Pega tu clave de Anthropic y pulsa Enter (no se verá nada): ")
+        os.environ["ANTHROPIC_API_KEY"] = "".join(c for c in clave if c.isprintable()).strip()
     try:
         r = generar_informe(sol, a.fuente, {"auto": None, "si": True, "no": False}[a.ia], Path(a.salida))
     except SinAnuncios as e:

@@ -46,6 +46,7 @@ CAMPOS = ",".join([
     "id", "page_id", "page_name", "ad_creation_time", "ad_delivery_start_time", "ad_delivery_stop_time",
     "ad_creative_bodies", "ad_creative_link_titles", "ad_creative_link_descriptions", "ad_creative_link_captions",
     "publisher_platforms", "languages", "eu_total_reach", "target_ages", "target_gender", "target_locations",
+    "age_country_gender_reach_breakdown",
     "ad_snapshot_url",
 ])
 VERSION_POR_DEFECTO = "v23.0"
@@ -53,6 +54,8 @@ MAX_MARCAS = 8
 MIN_MARCAS = 3  # con menos marcas líderes con anuncios, se completa buscando
 MIN_ALCANCE = 10_000  # al descubrir anunciantes, por debajo de esto no son un referente
 MAX_POR_MARCA = 500
+MAX_HISTORIAL = 2000  # anuncios de las últimas 12 semanas, también los ya apagados
+SEMANAS_HISTORIAL = 12
 TAMANO_PAGINA = 100
 MAX_POR_BUSQUEDA = 300
 MAX_AL_BUSCAR_MARCA = 500  # en una sola petición: solo se piden id y nombre
@@ -290,12 +293,22 @@ def anuncios_de_pagina(page_id: str, pais: str, max_anuncios: int = MAX_POR_MARC
     return consultar(params, max_anuncios)
 
 
+def historial_de_pagina(page_id: str, pais: str, desde: str, max_anuncios: int = MAX_HISTORIAL) -> list[dict]:
+    """Inicio y fin de todos los anuncios servidos desde «desde» (AAAA-MM-DD), sigan activos o no."""
+    params = {"search_page_ids": json.dumps([page_id]), "ad_reached_countries": json.dumps([pais]),
+              "ad_active_status": "ALL", "ad_delivery_date_min": desde,
+              "fields": "id,ad_delivery_start_time,ad_delivery_stop_time", "limit": 500}
+    ads, _ = consultar(params, max_anuncios)
+    return [{"inicio": ad.get("ad_delivery_start_time"), "fin": ad.get("ad_delivery_stop_time")} for ad in ads]
+
+
 @dataclass
 class Recogida:
     anuncios: list[dict] = field(default_factory=list)
     avisos: list[str] = field(default_factory=list)  # lo que quien lee el informe debe saber
     sin_anuncios: list[str] = field(default_factory=list)  # página localizada, nada activo
     no_localizadas: list[str] = field(default_factory=list)  # la búsqueda no dio con su página
+    historial: dict[str, list[dict]] = field(default_factory=dict)  # page_id → inicio y fin de sus anuncios
 
 
 def _anadir_pagina(r: Recogida, page_id: str, nombre: str, pais: str, max_por_marca: int, log) -> bool:
@@ -313,7 +326,29 @@ def _anadir_pagina(r: Recogida, page_id: str, nombre: str, pais: str, max_por_ma
     return True
 
 
-def recolectar(sol: Solicitud, max_marcas: int = MAX_MARCAS, max_por_marca: int = MAX_POR_MARCA, log=print) -> Recogida:
+def _anadir_historial(r: Recogida, sol: Solicitud, log) -> None:
+    """Opcional: si Meta no lo da, el informe sale igual (y avisa de que compara solo lo activo)."""
+    from datetime import timedelta
+    desde = (sol.fecha - timedelta(days=7 * SEMANAS_HISTORIAL)).isoformat()
+    for pid in dict.fromkeys(ad.get("page_id") for ad in r.anuncios if ad.get("page_id")):
+        try:
+            r.historial[pid] = historial_de_pagina(pid, sol.pais, desde)
+        except ErrorMeta as e:
+            log(f"  historial no disponible ({type(e).__name__}): se comparan solo anuncios activos")
+            r.historial = {}
+            return
+    log(f"  historial de 12 semanas: {sum(len(v) for v in r.historial.values())} anuncios")
+
+
+def recolectar(sol: Solicitud, max_marcas: int = MAX_MARCAS, max_por_marca: int = MAX_POR_MARCA, log=print,
+               con_historial: bool = True) -> Recogida:
+    r = _recolectar(sol, max_marcas, max_por_marca, log)
+    if con_historial and r.anuncios:
+        _anadir_historial(r, sol, log)
+    return r
+
+
+def _recolectar(sol: Solicitud, max_marcas: int, max_por_marca: int, log) -> Recogida:
     r = Recogida()
     usadas: set[str] = set()
     if sol.marcas:
@@ -322,7 +357,7 @@ def recolectar(sol: Solicitud, max_marcas: int = MAX_MARCAS, max_por_marca: int 
             log(f"  marca «{m}» → {hallada[1] + ' (' + hallada[0] + ')' if hallada else 'no encontrada'}")
             if not hallada:
                 r.no_localizadas.append(m)
-                r.avisos.append(f"No hemos encontrado anuncios activos de una página llamada «{m}» en {sol.nombre_pais}.")
+                r.avisos.append(f"No hemos encontrado anuncios activos de una página llamada «{m}».")
             elif hallada[0] not in usadas:
                 usadas.add(hallada[0])
                 _anadir_pagina(r, hallada[0], hallada[1], sol.pais, max_por_marca, log)

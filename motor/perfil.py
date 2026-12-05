@@ -80,6 +80,71 @@ def publico(ads: list[dict]) -> dict:
     }
 
 
+def _tramo_de(rango: str) -> int | None:
+    """«25-34» o «65+» → índice en TRAMOS_EDAD."""
+    m = re.search(r"\d+", str(rango))
+    if not m:
+        return None
+    edad = int(m.group())
+    return next((i for i, (_, lo, hi) in enumerate(TRAMOS_EDAD) if lo <= edad <= hi), None)
+
+
+def entrega(ads: list[dict], pais: str = "ES") -> dict | None:
+    """
+    A quién LLEGARON de verdad sus anuncios (no a quién apuntaban): Meta da, para los anuncios
+    servidos en la UE, el alcance por edad y sexo. Se suma el de todos los anuncios de la marca.
+    """
+    edades, sexos = [0] * len(TRAMOS_EDAD), Counter()
+    for ad in ads:
+        for pais_dato in ad.get("age_country_gender_reach_breakdown") or []:
+            if not isinstance(pais_dato, dict) or str(pais_dato.get("country", pais)).upper() != pais.upper():
+                continue
+            for b in pais_dato.get("age_gender_breakdowns") or []:
+                if not isinstance(b, dict):
+                    continue
+                h, m, d = (int(b.get(k) or 0) for k in ("male", "female", "unknown"))
+                i = _tramo_de(b.get("age_range", ""))
+                if i is not None:
+                    edades[i] += h + m + d
+                sexos.update({"hombres": h, "mujeres": m, "otros": d})
+    total = sum(edades)
+    if not total:
+        return None
+    conocido = sexos["hombres"] + sexos["mujeres"]
+    return {
+        "alcance": total,
+        "edades": [_pct(v, total) for v in edades],
+        "mujeres": _pct(sexos["mujeres"], conocido) if conocido else None,
+        "hombres": _pct(sexos["hombres"], conocido) if conocido else None,
+    }
+
+
+_APPS = ("play.google", "apps.apple", "itunes.apple", "app.adjust", "onelink.me", "app.link")
+_MENSAJERIA = ("wa.me", "whatsapp", "m.me", "messenger")
+
+
+def destinos(ads: list[dict]) -> dict:
+    """Adónde lleva el clic: web propia, tienda de apps o conversación (dominio que muestra el anuncio)."""
+    tipos, dominios, con_dato = Counter(), Counter(), 0
+    for ad in ads:
+        enlaces = [str(c).strip().lower() for c in ad.get("ad_creative_link_captions") or [] if c]
+        if not enlaces:
+            continue
+        con_dato += 1
+        d = enlaces[0].removeprefix("https://").removeprefix("http://").removeprefix("www.").split("/")[0]
+        if any(a in d for a in _APPS):
+            tipos["App"] += 1
+        elif any(a in d for a in _MENSAJERIA):
+            tipos["Mensajería"] += 1
+        else:
+            tipos["Web"] += 1
+            if "." in d and " " not in d:
+                dominios[d] += 1
+    return {"con_dato": con_dato,
+            "tipos": [{"nombre": k, "pct": _pct(v, con_dato)} for k, v in tipos.most_common()],
+            "dominios": [{"nombre": k, "anuncios": v} for k, v in dominios.most_common(3)]}
+
+
 def lugares(ads: list[dict], maximo: int = 10) -> dict:
     """Dónde apuntan: % de anuncios que incluyen toda España y las zonas concretas más repetidas."""
     cuenta, con_dato, todo_el_pais = Counter(), 0, 0

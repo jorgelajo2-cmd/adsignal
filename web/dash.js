@@ -1,6 +1,6 @@
 /* AdSignal: gráficos interactivos de las tarjetas de dashboard.
    Cada gráfico se declara en el HTML con data-chart y sus datos en JSON:
-     data-chart="stems"  data-values="[0,2,1,…]"             actividad diaria
+     data-chart="area"   data-values="[0,2,1,…]"             actividad (línea suave)
      data-chart="ring"   data-items='[["Marca",30],…]'        cuota
      data-chart="bars"   data-items='[["Marca",111],…]'       comparativa
    Sin puntero (PDF, impresión) se queda en su estado por defecto. */
@@ -24,101 +24,87 @@
     p.style.top = (y - 7) + "px";
   }
 
-  /* --- tallos con rastro de luz --- */
-  function stems(chart) {
+  /* --- área suave: la línea sigue al puntero --- */
+  function curva(pts) {
+    // interpolación monótona: suave y sin pasarse de los datos
+    const n = pts.length, dx = [], m = [];
+    for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / dx[i]); }
+    const t = [m[0]];
+    for (let i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2);
+    t.push(m[n - 2]);
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3, [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+      d += ` C${x0 + h},${y0 + t[i] * h} ${x1 - h},${y1 - t[i + 1] * h} ${x1},${y1}`;
+    }
+    return d;
+  }
+  function area(chart) {
     const vals = json(chart, "values", []);
+    if (vals.length < 2) return () => {};
     const unidad = chart.dataset.unit || "";
-    const max = Math.max(1, ...vals);
-    const caja = mk("div", "stems", chart);
-    const cols = vals.map((v, i) => {
-      const c = mk("div", "stem" + (v ? "" : " z"), caja);
-      mk("i", "", c).style.setProperty("--h", (v / max * 100).toFixed(1) + "%");
-      c.firstChild.style.setProperty("--d", i * 14 + "ms");
-      return c;
-    });
+    const W = 300, H = 120, top = 14, max = Math.max(1, ...vals);
+    const pts = vals.map((v, i) => [i * W / (vals.length - 1), top + (H - top - 4) * (1 - v / max)]);
+    const caja = mk("div", "area", chart);
+    const id = "ag" + Math.random().toString(36).slice(2, 7);
+    caja.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D63FF" stop-opacity=".45"/><stop offset="1" stop-color="#3D63FF" stop-opacity="0"/></linearGradient></defs>
+      <path d="${curva(pts)} L${W},${H} L0,${H} Z" fill="url(#${id})"/>
+      <path class="area-ln" d="${curva(pts)}" vector-effect="non-scaling-stroke"/></svg>
+      <i class="area-guia"></i><i class="area-punto"></i>`;
+    const guia = caja.querySelector(".area-guia"), punto = caja.querySelector(".area-punto");
     const ej = json(chart, "axis", null);
-    if (ej) { const a = mk("div", "stems-axis", chart); ej.forEach((t) => (mk("span", "", a).textContent = t)); }
-    let def = vals.lastIndexOf(max);
-    function activa(idx, trail) {
-      cols.forEach((c, i) => {
-        const d = Math.abs(i - idx);
-        c.style.setProperty("--o", trail ? Math.max(.22, 1 - d / 5).toFixed(2) : (d === 0 ? 1 : .3));
-        c.classList.toggle("on", i === idx);
-      });
-      const v = vals[idx];
-      ponPill(chart, cols[idx].firstChild, v ? `${fmt(v)} ${unidad}`.trim() : "0");
+    if (ej) { const a = mk("div", "area-ejes", chart); ej.forEach((t) => (mk("span", "", a).textContent = t)); }
+    const def = vals.length - 1;
+    function activa(i) {
+      const x = pts[i][0] / W * 100, y = pts[i][1] / H * 100;
+      guia.style.left = punto.style.left = x + "%";
+      punto.style.top = y + "%";
+      const p = pill(chart);
+      p.textContent = `${fmt(vals[i])} ${unidad}`.trim();
+      // que la pastilla no se salga de la tarjeta por los bordes
+      const mitad = p.offsetWidth / 2, px = caja.offsetLeft + caja.offsetWidth * x / 100;
+      p.style.left = Math.min(Math.max(px, mitad + 2), chart.offsetWidth - mitad - 2) + "px";
+      p.style.top = (caja.offsetTop + caja.offsetHeight * y / 100 - 12) + "px";
     }
-    function desdePuntero(e) {
+    caja.addEventListener("pointermove", (e) => {
       const r = caja.getBoundingClientRect();
-      return Math.max(0, Math.min(vals.length - 1, Math.floor((e.clientX - r.left) / r.width * vals.length)));
-    }
-    caja.addEventListener("pointermove", (e) => activa(desdePuntero(e), true));
-    caja.addEventListener("pointerleave", () => activa(def, false));
-    return () => activa(def, false);
+      activa(Math.max(0, Math.min(vals.length - 1, Math.round((e.clientX - r.left) / r.width * (vals.length - 1)))));
+    });
+    caja.addEventListener("pointerleave", () => activa(def));
+    return () => activa(def);
   }
 
-  /* --- anillo de marcas --- */
+  /* --- anillo por tramos: el tramo señalado se ilumina --- */
   function ring(chart) {
     const items = json(chart, "items", []).filter((x) => x[1] > 0);
-    const total = items.reduce((s, x) => s + x[1], 0) || 1;
-    const N = 96, R0 = 58, cx = 100, cy = 100;
+    if (!items.length) return () => {};
+    const total = items.reduce((s, x) => s + x[1], 0);
+    const R = 74, G = 13, C = 2 * Math.PI * R, hueco = 5 + G;
+    const AZUL = ["#3D63FF", "#7D96FF", "#B4C3FF", "#DCE3FF", "rgba(255,255,255,.22)"];
     const wrap = mk("div", "ring", chart);
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 200 200");
-    wrap.appendChild(svg);
+    let ini = 0;
+    const arcos = items.map((x, k) => {
+      const largo = x[1] / total * C, a = { k, ini, largo };
+      ini += largo; return a;
+    });
+    wrap.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="${G}"/>` +
+      arcos.map((a) => `<circle data-k="${a.k}" cx="100" cy="100" r="${R}" fill="none" stroke="${AZUL[Math.min(a.k, 4)]}" stroke-width="${G}" stroke-linecap="round"
+        stroke-dasharray="${Math.max(a.largo - hueco, .01).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-(a.ini + hueco / 2)).toFixed(2)}" transform="rotate(-90 100 100)"/>`).join("") + "</svg>";
     const centro = mk("div", "ring-c", wrap);
-    const cLbl = mk("span", "", centro), cVal = mk("b", "", centro);
+    const cVal = mk("b", "", centro), cLbl = mk("span", "", centro);
+    const segs = wrap.querySelectorAll("circle[data-k]");
     const leyenda = chart.closest(".hc")?.querySelectorAll(".hc-legend [data-i]") || [];
-    // reparte los ticks entre marcas según su cuota
-    const dueño = [];
-    let acum = 0;
-    items.forEach((x, k) => { acum += x[1]; while (dueño.length < Math.round(acum / total * N)) dueño.push(k); });
-    while (dueño.length < N) dueño.push(items.length - 1);
-    const maxV = Math.max(...items.map((x) => x[1]));
-    const base = dueño.map((k, i) => 9 + 15 * (items[k][1] / maxV) + 3 * Math.sin(i * 1.7) * Math.cos(i * .6));
-    const ticks = base.map(() => { const l = document.createElementNS(NS, "line"); svg.appendChild(l); return l; });
-    const ext = base.map(() => 0), meta = base.map(() => 0);
-    let act = 0, ang = null, vivo = false;
-
-    function pinta() {
-      let sigue = false;
-      ticks.forEach((l, i) => {
-        ext[i] += (meta[i] - ext[i]) * (quieto() ? 1 : .18);
-        if (Math.abs(meta[i] - ext[i]) > .05) sigue = true;
-        const a = (i / N) * Math.PI * 2 - Math.PI / 2, len = base[i] + ext[i];
-        const c = Math.cos(a), s = Math.sin(a);
-        l.setAttribute("x1", (cx + c * R0).toFixed(2)); l.setAttribute("y1", (cy + s * R0).toFixed(2));
-        l.setAttribute("x2", (cx + c * (R0 + len)).toFixed(2)); l.setAttribute("y2", (cy + s * (R0 + len)).toFixed(2));
-        const on = dueño[i] === act;
-        l.setAttribute("stroke", on ? `rgba(238,242,255,${(.82 + ext[i] / 60).toFixed(2)})` : `rgba(160,175,215,${(.2 + ext[i] / 40).toFixed(2)})`);
-      });
-      if (sigue) requestAnimationFrame(pinta); else vivo = false;
-    }
-    function anima() { if (quieto()) return pinta(); if (!vivo) { vivo = true; requestAnimationFrame(pinta); } }
     function marca(k) {
-      act = k;
+      segs.forEach((s) => s.classList.toggle("off", +s.dataset.k !== k));
+      cVal.textContent = Math.round(items[k][1] / total * 100) + " %";
       cLbl.textContent = items[k][0];
-      cVal.textContent = Math.round(items[k][1] / total * 100) + "%";
       leyenda.forEach((el) => el.classList.toggle("on", +el.dataset.i === k));
     }
-    function objetivo() {
-      meta.forEach((_, i) => {
-        if (ang === null) { meta[i] = 0; return; }
-        let d = Math.abs(i - ang); d = Math.min(d, N - d);
-        meta[i] = 16 * Math.exp(-(d * d) / 18);
-      });
-    }
-    wrap.addEventListener("pointermove", (e) => {
-      const r = svg.getBoundingClientRect();
-      let a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) + Math.PI / 2;
-      if (a < 0) a += Math.PI * 2;
-      ang = a / (Math.PI * 2) * N;
-      marca(dueño[Math.floor(ang) % N]); objetivo(); anima();
-    });
-    wrap.addEventListener("pointerleave", () => { ang = null; marca(0); objetivo(); anima(); });
-    leyenda.forEach((el) => el.addEventListener("pointerenter", () => { marca(+el.dataset.i); anima(); }));
-    if (!items.length) return () => {};
-    return () => { marca(0); objetivo(); anima(); };
+    segs.forEach((s) => s.addEventListener("pointerenter", () => marca(+s.dataset.k)));
+    leyenda.forEach((el) => el.addEventListener("pointerenter", () => marca(+el.dataset.i)));
+    wrap.addEventListener("pointerleave", () => marca(0));
+    return () => marca(0);
   }
 
   /* --- barras --- */
@@ -154,7 +140,7 @@
     el.textContent = "0"; requestAnimationFrame(paso);
   }
 
-  const TIPOS = { stems, ring, bars };
+  const TIPOS = { area, stems: area, ring, bars };
   function iniciar() {
     document.querySelectorAll(".hc").forEach((c) => c.addEventListener("pointermove", (e) => {
       const r = c.getBoundingClientRect();

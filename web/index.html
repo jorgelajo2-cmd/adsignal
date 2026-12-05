@@ -7,8 +7,8 @@
   <meta name="description" content="Ad intelligence: descubre qué anuncia tu competencia en Meta sin pasar horas investigando. Informe gratuito por sector, con datos de España.">
   <meta name="theme-color" content="#05070D">
   <link rel="icon" href="logo.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="brand.css?v=5">
-  <link rel="stylesheet" href="dash.css?v=2">
+  <link rel="stylesheet" href="brand.css?v=7">
+  <link rel="stylesheet" href="dash.css?v=4">
   <style>
     /* ---------- hero: luz desde arriba ---------- */
     .hero { position: relative; isolation: isolate; text-align: center; padding: 9.5rem 24px 5.5rem; }
@@ -92,10 +92,9 @@
     .fc.hot h3 { color: #fff; }
     .fc.hot p { color: rgba(255,255,255,.82); }
     .fc .viz { margin-top: auto; padding-top: 1.6rem; }
-    .pairs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; align-items: end; height: 120px; }
-    .pairs i { display: flex; flex-direction: column; height: var(--h); border-radius: 7px; overflow: hidden; transform: scaleY(0); transform-origin: bottom; transition: transform 1s var(--flow) var(--d); }
-    .pairs i::before { content: ""; height: var(--k); background: rgba(6,9,20,.82); }
-    .pairs i::after { content: ""; flex: 1; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.4)); }
+    .pairs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: end; height: 120px; padding: 0 6px; }
+    .pairs i { display: block; height: var(--h); border-radius: 99px; background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.18)); transform: scaleY(0); transform-origin: bottom; transition: transform 1s var(--flow) var(--d); }
+    .pairs i:nth-child(5) { background: linear-gradient(180deg, #fff, rgba(255,255,255,.65)); box-shadow: 0 0 24px -4px rgba(255,255,255,.7); }
     .in .pairs i { transform: none; }
     .donut { display: block; width: 120px; height: 120px; margin: 0 auto; }
     .donut circle.arc { stroke-dasharray: 0 252; transition: stroke-dasharray 1.6s var(--flow) .2s; }
@@ -115,7 +114,7 @@
     .sc { position: relative; flex: 0 0 var(--sw); height: 230px; border-radius: 20px; padding: 4px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 30px 50px -30px rgba(0,0,0,.9); text-decoration: none; color: inherit; opacity: .6; cursor: pointer; transition: flex-basis .8s var(--flow), height .8s var(--flow), opacity .5s var(--ease), box-shadow .5s; }
     .sc:hover { opacity: .85; }
     .sc.on { flex-basis: var(--sa); height: 300px; opacity: 1; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 40px 70px -30px rgba(40,70,220,.55); }
-    .sc-img { position: absolute; inset: 4px; overflow: hidden; border-radius: 16px; background: radial-gradient(130% 80% at 30% -10%, hsl(var(--h) 95% 66% / .95), transparent 62%), radial-gradient(90% 70% at 100% 100%, hsl(calc(var(--h) + 30) 80% 45% / .45), transparent 70%), linear-gradient(180deg, hsl(var(--h) 55% 16%), #05070D); }
+    .sc-img { position: absolute; inset: 4px; overflow: hidden; border-radius: 16px; background: radial-gradient(130% 80% at 30% -10%, hsl(var(--h) 95% 66% / .95), transparent 62%), radial-gradient(90% 70% at 100% 100%, hsl(calc(var(--h) + 8) 80% 45% / .35), transparent 70%), linear-gradient(180deg, hsl(var(--h) 55% 16%), #05070D); }
     .sc-img svg { position: absolute; left: 50%; bottom: 0; width: 320px; height: 58%; margin-left: -160px; }
     .sc-tag { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 2px 8px; border-radius: 6px; font-size: .62rem; font-weight: 600; letter-spacing: .06em; color: rgba(255,255,255,.85); background: rgba(5,7,13,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
     .sc-cap { position: absolute; left: 4px; right: 4px; bottom: 4px; padding: 48px 16px 18px; border-radius: 0 0 16px 16px; text-align: center; background: linear-gradient(180deg, transparent, rgba(5,7,13,.88) 60%); opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .6s var(--flow); pointer-events: none; }
@@ -209,19 +208,19 @@
       </div>
       <div class="trio">
         <article class="hc">
-          <div class="hc-head"><div><h3 class="hc-t">Actividad</h3><p class="hc-s">Anuncios nuevos al día <span class="delta">22 esta semana</span></p></div><span class="hc-go"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5l5-5M3.5 2.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="hc-chart" data-chart="stems" data-unit="nuevos" data-values="[4, 0, 7, 3, 3, 3, 5, 1, 0, 1, 1, 6, 3, 0, 5, 3, 4, 8, 5, 11, 1, 4, 3, 0, 2, 3, 5, 1, 3, 8]" data-axis='["30 días","15","Hoy"]'></div>
-          <div class="hc-foot"><div><span>Últimos 30 días</span><b>103</b></div><div><span>Activos hoy</span><b>306</b></div></div>
+          <div class="hc-head"><div><h3 class="hc-t">Actividad</h3><p class="hc-s">Nuevos al día, media de 7 días <span class="delta">103 esta semana</span></p></div><span class="hc-go"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5l5-5M3.5 2.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="hc-chart" data-chart="area" data-unit="al día" data-values="[2.0, 2.3, 2.6, 2.1, 2.0, 1.9, 2.1, 2.0, 2.4, 2.4, 3.0, 3.7, 3.9, 3.7, 4.3, 4.1, 5.0, 8.9, 10.1, 12.1, 12.9, 13.6, 13.4, 14.7]" data-axis='["Hace 24 días","12","Hoy"]'></div>
+          <div class="hc-foot"><div><span>Últimos 30 días</span><b>174</b></div><div><span>Activos hoy</span><b>237</b></div></div>
         </article>
         <article class="hc">
           <div class="hc-head"><div><h3 class="hc-t">Cuota</h3><p class="hc-s">Alcance por marca <span class="delta">8 marcas</span></p></div><span class="hc-go"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5l5-5M3.5 2.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="hc-chart" data-chart="ring" data-items='[["Nova", 42], ["Atlas", 24], ["Brío", 10], ["Kora", 9], ["Resto", 15]]'></div>
-          <div class="hc-foot"><div class="hc-legend"><div data-i="0"><i></i><span>Nova</span><em>42%</em></div><div data-i="1"><i></i><span>Atlas</span><em>24%</em></div><div data-i="2"><i></i><span>Brío</span><em>10%</em></div><div data-i="3"><i></i><span>Kora</span><em>9%</em></div></div></div>
+          <div class="hc-chart" data-chart="ring" data-items='[["Ritmo", 59], ["Vértice", 18], ["Alba", 7], ["Pulso", 7], ["Resto", 9]]'></div>
+          <div class="hc-foot"><div class="hc-legend"><div data-i="0"><i></i><span>Ritmo</span><em>59%</em></div><div data-i="1"><i></i><span>Vértice</span><em>18%</em></div><div data-i="2"><i></i><span>Alba</span><em>7%</em></div><div data-i="3"><i></i><span>Pulso</span><em>7%</em></div></div></div>
         </article>
         <article class="hc">
-          <div class="hc-head"><div><h3 class="hc-t">Longevidad</h3><p class="hc-s">Su anuncio más duradero <span class="delta">mediana 45 d</span></p></div><span class="hc-go"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5l5-5M3.5 2.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="hc-chart" data-chart="bars" data-unit="días" data-items='[["Vértice", 138], ["Brío", 127], ["Alba", 118], ["Nova", 117], ["Lumen", 111]]'></div>
-          <div class="hc-foot"><div><span>Mediana</span><b>45<small>días</small></b></div><div><span>Récord</span><b>138<small>días</small></b></div></div>
+          <div class="hc-head"><div><h3 class="hc-t">Longevidad</h3><p class="hc-s">Su anuncio más duradero <span class="delta">mediana 9 d</span></p></div><span class="hc-go"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5l5-5M3.5 2.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="hc-chart" data-chart="bars" data-unit="días" data-items='[["Vértice", 160], ["Núcleo", 81], ["Atlas", 68], ["Brío", 66], ["Ritmo", 63]]'></div>
+          <div class="hc-foot"><div><span>Mediana</span><b>9<small>días</small></b></div><div><span>Récord</span><b>160<small>días</small></b></div></div>
         </article>
       </div>
     </section>
@@ -256,9 +255,9 @@
             <p>Quién acelera y qué argumentos se repiten.</p>
             <div class="viz">
               <svg class="step" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
-                <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-                <path d="M0 108 H20 V102 H40 V104 H60 V96 H80 V98 H100 V88 H120 V92 H140 V80 H160 V84 H180 V70 H200 V74 H220 V58 H240 V64 H260 V44 H280 V30 H300 V120 H0 Z" fill="url(#sg)"/>
-                <path class="ln" d="M0 108 H20 V102 H40 V104 H60 V96 H80 V98 H100 V88 H120 V92 H140 V80 H160 V84 H180 V70 H200 V74 H220 V58 H240 V64 H260 V44 H280 V30 H300" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+                <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D63FF" stop-opacity=".45"/><stop offset="1" stop-color="#3D63FF" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 104 C30 102 50 98 75 96 C100 94 115 90 140 84 C165 78 185 76 205 68 C230 58 250 50 270 38 C282 31 292 26 300 22 L300 120 L0 120 Z" fill="url(#sg)"/>
+                <path class="ln" d="M0 104 C30 102 50 98 75 96 C100 94 115 90 140 84 C165 78 185 76 205 68 C230 58 250 50 270 38 C282 31 292 26 300 22" fill="none" stroke="#8AA4FF" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
               </svg>
             </div>
           </article>
@@ -293,7 +292,7 @@
 
   <footer class="site"><span>AdSignal, un proyecto de Jorge Lajo</span><a href="privacidad.html">Privacidad</a></footer>
 
-  <script src="dash.js?v=1" defer></script>
+  <script src="dash.js?v=2" defer></script>
   <script src="sectores.js?v=1"></script>
   <script>
     const FORM_ENDPOINT = "https://hook.eu1.make.com/mlf50s47ydunrvysunubbgbmowe8cc8i";
@@ -428,10 +427,10 @@
 
     // --- Carrusel de sectores: la tarjeta central se abre y muestra su informe
     const SPOT = [
-      ["Moda", 228, "informes/moda-es-2026-12-01.html"],
+      ["Moda", 272, "informes/moda-es-2026-12-01.html"],
       ["Cosmética", 330, null],
-      ["Gimnasios", 222, "informes/gimnasios-es-2026-12-01.html"],
-      ["Seguros de coche", 200, "informes/seguros-de-coche-es-2026-12-01.html"],
+      ["Gimnasios", 237, "informes/gimnasios-es-2026-12-01.html"],
+      ["Seguros de coche", 123, "informes/seguros-de-coche-es-2026-12-01.html"],
       ["Viajes", 190, null],
       ["Bancos", 248, null],
       ["Clínicas dentales", 262, null],
@@ -454,7 +453,7 @@
       const a = document.createElement("a");
       a.className = "sc"; a.href = url || "#pedir"; a.dataset.i = i;
       a.setAttribute("aria-label", `${sector} en España`);
-      a.innerHTML = `<div class="sc-img" style="--h:${tono}">${miniGrafico(i + 3)}<span class="sc-tag">ES</span></div>
+      a.innerHTML = `<div class="sc-img" style="--h:${222 + ((i * 7) % 15) - 7}">${miniGrafico(i + 3)}<span class="sc-tag">ES</span></div>
         <div class="sc-cap"><b>${esc(sector)}</b><span>${esc(categoria)}</span><em>${url ? "Ver informe" : "Pedir este informe"} <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5L8 5 5.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></em></div>`;
       track.appendChild(a);
       const d = document.createElement("button");
