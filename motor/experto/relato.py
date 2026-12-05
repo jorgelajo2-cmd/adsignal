@@ -155,7 +155,7 @@ def construir(sol, met: dict, hallazgos: list[Hallazgo], base_marcas: dict, inv:
         "recomendaciones": recos,
         "tendencias": [{"titulo": r["titulo"], "detalle": r["texto"]} for r in resumen[:3]],
         "titulos": titulos,
-        "carta": _carta(sol, tesis, elegidos, met, semilla),
+        "carta": _carta(sol, tesis, elegidos + [h for h in hallazgos if h.hueco and h not in elegidos], met, semilla),
         "marcas": marcas,
         "inversion": inv,
         "lecturas": {h.clave: h.porque for h in elegidos if h.porque},

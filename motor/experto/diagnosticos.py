@@ -169,7 +169,7 @@ def estructura(c: Contexto) -> list[Hallazgo]:
             [f"{top['nombre']} y {seg['nombre']}, codo con codo", f"Duelo por la atención: {top['nombre']} contra {seg['nombre']}",
              f"Dos marcas suman {_fraccion(a + b)} de la atención", f"{top['nombre']} y {seg['nombre']} se reparten el sector"],
             f"Duelo entre {top['nombre']} y {seg['nombre']}",
-            f"Tienen el {_p(a)} y el {_p(b)} {medida}: entre las dos suman el {_p(a + b)}.",
+            f"{top['nombre']} tiene el {_p(a)} {medida} y {seg['nombre']}, el {_p(b)}: entre las dos suman el {_p(a + b)}.",
             porque="Cuando dos marcas se reparten la atención, cada movimiento de una suele responderse con otro de la otra.",
             implica="El resto compite por las migajas, pero también puede colarse en lo que ninguna de las dos cuida.",
             reco=("Vigila el duelo", f"Lo que lancen {top['nombre']} y {seg['nombre']} marcará el precio de la atención: "
